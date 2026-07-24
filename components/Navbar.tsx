@@ -202,17 +202,17 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Progress Bar — brand gradient */}
+      {/* Progress Bar — editorial accent */}
       <div
         className="fixed top-0 left-0 right-0 z-50 h-[2px]"
-        style={{ background: 'rgba(124,107,196,0.12)' }}
+        style={{ background: 'var(--hairline)' }}
         suppressHydrationWarning={true}
       >
         <motion.div
           className="h-full origin-left"
           style={{
             scaleX: scrollProgress / 100,
-            background: 'linear-gradient(90deg, #7C6BC4 0%, #C87B5A 60%, #FF6B35 100%)',
+            background: 'var(--accent)',
           }}
           suppressHydrationWarning={true}
         />
