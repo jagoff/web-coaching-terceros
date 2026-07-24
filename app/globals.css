@@ -5,7 +5,7 @@
    ============================================================ */
 
 @import "../styles/fluid-typography.css";
-@import "./globals-theme.css";
+@import "../styles/tokens.css";
 @import "../styles/mobile-optimization.css";
 @import "../styles/particles.css";
 
@@ -19,56 +19,6 @@
    ============================================================ */
 
 :root {
-  /* --- Fondos --- */
-  --dark-base:       #0C0A12;
-  --dark-surface:    #14121D;
-  --dark-elevated:   #1D1A2A;
-  --dark-border:     #302A40;
-  --dark-footer:     #09080E;
-
-  /* --- Deep Violet (primario) --- */
-  --gold-primary:    #7C6BC4;
-  --gold-light:      #9D8FD8;
-  --gold-dark:       #5B4A9E;
-  --gold-muted:      rgba(124, 107, 196, 0.15);
-  --gold-border:     rgba(124, 107, 196, 0.20);
-  --gold-border-hover: rgba(124, 107, 196, 0.50);
-
-  /* --- Terracotta (secundario) --- */
-  --amber-primary:   #C87B5A;
-  --amber-light:     #DFA080;
-  --amber-dark:      #A8603E;
-
-  /* --- CTA Naranja Energético --- */
-  --cta-primary:     #FF6B35;
-  --cta-hover:       #FF8555;
-  --cta-glow:        rgba(255, 107, 53, 0.15);
-  --cta-glow-hover:  rgba(255, 107, 53, 0.25);
-
-  /* --- Texto --- */
-  --text-primary:    #EDE8F0;
-  --text-secondary:  #CEC8D6;
-  --text-muted:      #C5C5D0; /* WCAG AA compliant - ratio 4.6:1 */
-  --text-disabled:   #4C4858;
-
-  /* --- Gradientes --- */
-  --gradient-gold:    linear-gradient(135deg, #7C6BC4 0%, #C87B5A 50%, #7C6BC4 100%);
-  --gradient-gold-h:  linear-gradient(90deg,  #7C6BC4 0%, #C87B5A 100%);
-  --gradient-web:     linear-gradient(90deg, #FF6B35 0%, #7C6BC4 50%, #00D4FF 100%);
-  --gradient-hero:
-    radial-gradient(ellipse at 20% 50%, rgba(124,107,196,0.14) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 20%, rgba(200,123,90,0.09) 0%, transparent 50%),
-    linear-gradient(180deg, #0C0A12 0%, #14121D 100%);
-  --gradient-glow:    radial-gradient(ellipse at center, rgba(124,107,196,0.18) 0%, transparent 70%);
-
-  /* --- Sombras --- */
-  --shadow-sm:        0 2px 8px rgba(0, 0, 0, 0.40);
-  --shadow-md:        0 8px 32px rgba(0, 0, 0, 0.50);
-  --shadow-lg:        0 20px 60px rgba(0, 0, 0, 0.60);
-  --shadow-gold-sm:   0 4px 12px rgba(124, 107, 196, 0.12);
-  --shadow-gold-md:   0 8px 24px rgba(124, 107, 196, 0.18);
-  --shadow-gold-lg:   0 12px 40px rgba(124, 107, 196, 0.22);
-
   /* --- Tipografía --- */
   --font-heading:    var(--font-fraunces), Georgia, 'Times New Roman', serif;
   --font-body:       var(--font-geist), system-ui, -apple-system, sans-serif;
