@@ -1,0 +1,45 @@
+/* Hero editorial: line-by-line signature reveal + flat restyle of the
+   rotating pain-point card (no violet glow, no rainbow underline). */
+
+.hero-line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-line-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line-inner {
+    transform: none !important;
+  }
+}
+
+/* Rotating pain-point quote: flat theme-aware surface, no glow. */
+.hero-quote-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+}
+
+/* Underline restyle (hero only): thin solid accent, no rainbow gradient / wave. */
+#inicio .web-underline,
+#inicio .web-underline-orange {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+
+#inicio .web-underline::before,
+#inicio .web-underline-orange::before {
+  height: 1px;
+  background: var(--accent);
+  animation: none;
+}
+
+#inicio .web-underline:hover::before,
+#inicio .web-underline-orange:hover::before {
+  height: 1px;
+  animation-duration: 0s;
+}

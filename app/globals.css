@@ -13,6 +13,7 @@
 @import "../styles/mobile-optimization.css";
 @import "../styles/components/theme-toggle.css";
 @import "../styles/components/navbar.css";
+@import "../styles/components/hero.css";
 
 @tailwind base;
 

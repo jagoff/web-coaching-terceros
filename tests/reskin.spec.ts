@@ -64,3 +64,11 @@ test('navbar editorial: wordmark en serif', async ({ page }) => {
   const font = await brand.evaluate(el => getComputedStyle(el).fontFamily)
   expect(font.toLowerCase()).toContain('fraunces')
 })
+
+test('hero: titular en .display y CTA visible', async ({ page }) => {
+  await page.goto('/')
+  await expect(
+    page.locator('.hero-section .display, section:first-of-type .display').first()
+  ).toBeVisible()
+  await expect(page.getByRole('link', { name: /diagnóstico|agendar|contacto/i }).first()).toBeVisible()
+})
