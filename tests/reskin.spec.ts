@@ -47,3 +47,13 @@ test('no hay gradiente en los títulos (.text-gradient es sólido)', async ({ pa
     expect(bgImage).toBe('none')
   }
 })
+
+test('no hay orbs en el hero, ni partículas, ni cursor glow', async ({ page }) => {
+  await page.goto('/')
+  // .orb is scoped to #inicio (hero): Results/Contact/CalBookingSimple still
+  // render their own decorative .orb elements — out of scope for this task
+  // (removed only from ClientLayout/HeroClient/particles.css per task brief).
+  await expect(
+    page.locator('#inicio .orb, .particle, .floating-particle, .cursor-glow')
+  ).toHaveCount(0)
+})

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState, useRef } from 'react'
-import { motion, useScroll, useTransform, AnimatePresence, type Variants } from 'framer-motion'
+import { motion, AnimatePresence, type Variants } from 'framer-motion'
 import { scrollToElement } from '@/lib/scroll'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { Language } from '@/lib/translations'
@@ -39,7 +39,6 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
   const { language, t } = useLanguage()
   const [mounted, setMounted] = useState(false)
   const [phraseIndex, setPhraseIndex] = useState(0)
-  const [isDesktop, setIsDesktop] = useState(false)
 
   // Use `language` from context after mount; fall back to ssrLanguage during SSR/hydration
   const displayLanguage = mounted ? language : ssrLanguage
@@ -47,16 +46,8 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
   const rotatingPhrases = t.hero?.rotatingPhrases || []
   const sectionRef = useRef<HTMLElement>(null)
 
-  // Parallax only on desktop — useScroll always attached to sectionRef to avoid re-init
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  })
-  const orbY1 = useTransform(scrollYProgress, [0, 1], [0, isDesktop ? -100 : 0])
-
   useEffect(() => {
     setMounted(true)
-    setIsDesktop(window.innerWidth >= 768)
   }, [])
 
   useEffect(() => {
@@ -83,30 +74,6 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
       aria-label="Sección principal"
     >
       {/* Remove CoachingWordsBackground for FCP optimization */}
-
-      {/* Simplified orbs - reduced from 3 to 1 for FCP */}
-      <motion.div
-        style={{
-          y: orbY1,
-          willChange: isDesktop ? 'transform' : 'auto',
-          contain: 'layout style paint',
-        }}
-        className="absolute inset-0 pointer-events-none"
-        aria-hidden="true"
-      >
-        <div
-          className="orb orb-gold animate-float-slow"
-          style={{
-            width: 'clamp(300px, 50vw, 700px)',
-            height: 'clamp(300px, 50vw, 700px)',
-            top: '10%',
-            left: '-5%',
-            opacity: 0.6,
-          }}
-        />
-      </motion.div>
-
-      {/* No particles for performance optimization */}
 
       {/* Main content */}
       <div className="container relative z-10 flex flex-col items-center text-center">

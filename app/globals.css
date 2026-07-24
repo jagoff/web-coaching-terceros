@@ -11,7 +11,6 @@
 @import "../styles/editorial.css";
 @import "../styles/components.css";
 @import "../styles/mobile-optimization.css";
-@import "../styles/particles.css";
 @import "../styles/components/theme-toggle.css";
 
 @tailwind base;
@@ -390,19 +389,6 @@ p {
     transform: none !important;
   }
   
-  /* Optimize particle effects */
-  .particle {
-    opacity: 0.3 !important;
-    animation: none !important;
-  }
-  
-  /* Reduce glow effects */
-  .animate-glow {
-    animation: none !important;
-    background: var(--cta-primary) !important;
-    box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3) !important;
-  }
-  
   /* Mobile-specific iframe optimizations */
   .calcom-widget-container {
     transform: translateZ(0);
@@ -440,10 +426,6 @@ p {
 
 .orb-gold {
   background: radial-gradient(circle, rgba(124, 107, 196, 0.08) 0%, transparent 70%);
-}
-
-.orb-amber {
-  background: radial-gradient(circle, rgba(200, 123, 90, 0.06) 0%, transparent 70%);
 }
 
 /* ---- Stat / Número de impacto ---- */
@@ -571,49 +553,6 @@ p {
 .form-textarea {
   resize: vertical;
   min-height: 120px;
-}
-
-
-/* ============================================================
-   @KEYFRAMES
-   ============================================================ */
-
-/* Float — elementos decorativos sube/baja */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-16px);
-  }
-}
-
-/* Glow pulsante */
-@keyframes glow {
-  0%, 100% {
-    box-shadow: 0 0 12px rgba(124, 107, 196, 0.10),
-                0 0 20px rgba(124, 107, 196, 0.05);
-  }
-  50% {
-    box-shadow: 0 0 20px rgba(124, 107, 196, 0.18),
-                0 0 36px rgba(124, 107, 196, 0.08);
-  }
-}
-
-/* ============================================================
-   CLASES DE ANIMACIÓN APLICADAS
-   ============================================================ */
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-float-slow {
-  animation: float 9s ease-in-out infinite;
-}
-
-.animate-glow {
-  animation: glow 3s ease-in-out infinite alternate;
 }
 
 
@@ -1934,46 +1873,6 @@ html {
 
 .force-color {
   filter: none !important;
-}
-
-/* ============================================================
-   CURSOR GLOW — radial spotlight following mouse
-   ============================================================ */
-
-.cursor-glow {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-  contain: layout style paint;
-}
-
-.cursor-glow::before {
-  content: '';
-  position: absolute;
-  width: 600px;
-  height: 600px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(124,107,196,0.07) 0%,
-    rgba(124,107,196,0.03) 30%,
-    transparent 70%
-  );
-  transform: translate(-50%, -50%) translateZ(0);
-  left: var(--glow-x, -200px);
-  top: var(--glow-y, -200px);
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-/* Hide on touch devices */
-@media (hover: none) {
-  .cursor-glow { display: none; }
 }
 
 /* ============================================================
