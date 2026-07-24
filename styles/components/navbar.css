@@ -1,0 +1,28 @@
+/* Navbar — editorial, flat, theme-aware. No glass, no rounded bottom.
+   See components/Navbar.tsx for markup. */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1rem 0 0.69rem 0;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--hairline);
+  transition: background var(--transition-base), padding var(--transition-base);
+}
+
+.navbar.scrolled {
+  background: var(--bg-surface);
+  padding: 0.75rem 0;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.75rem 0;
+  }
+
+  .navbar.scrolled {
+    padding: 0.625rem 0;
+  }
+}

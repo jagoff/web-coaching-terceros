@@ -57,3 +57,10 @@ test('no hay orbs en el hero, ni partículas, ni cursor glow', async ({ page }) 
     page.locator('#inicio .orb, .particle, .floating-particle, .cursor-glow')
   ).toHaveCount(0)
 })
+
+test('navbar editorial: wordmark en serif', async ({ page }) => {
+  await page.goto('/')
+  const brand = page.locator('nav a').first()
+  const font = await brand.evaluate(el => getComputedStyle(el).fontFamily)
+  expect(font.toLowerCase()).toContain('fraunces')
+})

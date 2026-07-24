@@ -236,7 +236,7 @@ export default function Navbar() {
                 {/* Logo */}
                 <motion.a
                   href="#"
-                  className="relative flex flex-col items-center group"
+                  className="relative flex flex-col items-center group font-heading"
                   aria-label="ELEVA CONSULTORIA — inicio"
                   onClick={e => {
                     e.preventDefault()
@@ -254,7 +254,7 @@ export default function Navbar() {
                   </span>
                   <span
                     className="text-[0.5rem] font-semibold uppercase tracking-[0.2em] text-muted -mt-[calc(0.4rem+16px)]"
-                    style={{ opacity: 0.85, lineHeight: '0.8' }}
+                    style={{ opacity: 0.85, lineHeight: '0.8', fontFamily: 'var(--font-body)' }}
                   >
                     {language === 'es' ? 'CONSULTORIA' : 'CONSULTING'}
                   </span>
@@ -309,7 +309,7 @@ export default function Navbar() {
                   <div className="hidden lg:flex items-center">
                     <button
                       id="navbar-cta-primary"
-                      className="navbar-cta-primary"
+                      className="btn-primary"
                       onClick={() => handleLinkClick('/#contacto')}
                       aria-label="Agendar sesión gratuita de coaching"
                     >
