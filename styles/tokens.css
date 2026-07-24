@@ -19,9 +19,16 @@
   /* gradientes neutralizados (se conservan nombres para no romper referencias) */
   --gradient-gold: none; --gradient-gold-h: none; --gradient-web: none;
   --gradient-hero: var(--bg-primary); --gradient-glow: none;
+  /* Sombras neutralizadas — dirección editorial plana (evita vars colgadas) */
+  --shadow-sm: none; --shadow-md: none; --shadow-lg: none;
+  --shadow-gold-sm: none; --shadow-gold-md: none; --shadow-gold-lg: none;
   color-scheme: light;
 }
 
+/* Nota: --bg-secondary y --bg-surface invierten su dirección de luminancia
+   entre claro y oscuro a propósito — una "secondary surface" es más oscura
+   que el fondo en claro (recesada) y más clara en oscuro (elevada).
+   Es correcto: NO alinear. El QA visual de dark (Task 20) lo valida. */
 [data-theme='dark'] {
   --bg-primary: #14110D; --bg-secondary: #1C1813; --bg-surface: #24201A;
   --dark-footer: #100D0A;
