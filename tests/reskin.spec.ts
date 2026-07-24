@@ -72,3 +72,26 @@ test('hero: titular en .display y CTA visible', async ({ page }) => {
   ).toBeVisible()
   await expect(page.getByRole('link', { name: /diagnóstico|agendar|contacto/i }).first()).toBeVisible()
 })
+
+test('la grilla compone col-span con col-start (regresión)', async ({ page }) => {
+  await page.goto('/')
+  const cols = await page.evaluate(() => {
+    const grid = document.createElement('div'); grid.className = 'editorial-grid'
+    const child = document.createElement('div'); child.className = 'col-span-4 col-start-9'
+    grid.appendChild(child); document.body.appendChild(grid)
+    const cs = getComputedStyle(child)
+    const res = { start: cs.gridColumnStart, end: cs.gridColumnEnd }
+    grid.remove(); return res
+  })
+  expect(cols.start).toBe('9')
+  expect(cols.end).toContain('span 4') // must NOT be 'auto' (the pre-fix bug)
+})
+
+test('hero respeta prefers-reduced-motion (heading estático)', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const inner = page.locator('.hero-line-inner').first()
+  await expect(inner).toBeVisible()
+  const t = await inner.evaluate(el => getComputedStyle(el).transform)
+  expect(t === 'none' || t === 'matrix(1, 0, 0, 1, 0, 0)').toBe(true)
+})
