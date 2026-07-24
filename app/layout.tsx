@@ -146,10 +146,10 @@ export default function RootLayout({
             .container{max-width:1200px;margin:0 auto;padding:0 1rem}
             .section{padding:clamp(3rem,6vw,5rem) 0}
             .heading-xl{font-family:var(--font-heading);font-size:clamp(1.75rem,5vw,3.5rem);font-weight:700;line-height:1.2}
-            .text-gradient{background:linear-gradient(135deg,#7C6BC4 0%,#C87B5A 55%,#9D8FD8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-            .badge{display:inline-flex;align-items:center;padding:.5rem 1.25rem;background:linear-gradient(135deg,rgba(124,107,196,.25) 0%,rgba(200,123,90,.15) 100%);border:1px solid rgba(124,107,196,.5);border-radius:9999px;color:#C87B5A;font-size:.875rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-            .glass-card{background:rgba(20,18,29,.80);border:1px solid rgba(124,107,196,.3);border-radius:1rem}
-            .hero-section{min-height:100svh;display:flex;align-items:center;background:radial-gradient(ellipse at 50% 100%,rgba(124,107,196,.08) 0%,transparent 60%),#0C0A12}
+            .text-gradient{background:none;-webkit-text-fill-color:currentColor;color:var(--accent);font-style:italic}
+            .badge{display:inline-flex;align-items:center;color:var(--text-muted);text-transform:uppercase;letter-spacing:.14em;font-size:.8125rem}
+            .glass-card{background:var(--bg-surface);border:1px solid var(--hairline);border-radius:1rem}
+            .hero-section{min-height:100svh;display:flex;align-items:center;background:var(--bg-primary)}
             .text-center{text-align:center}
             .flex{display:flex}
             .items-center{align-items:center}

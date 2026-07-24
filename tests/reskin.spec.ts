@@ -38,3 +38,12 @@ test('la grilla editorial y el kicker existen y aplican', async ({ page }) => {
   })
   expect(gridDisplay).toBe('grid')
 })
+
+test('no hay gradiente en los títulos (.text-gradient es sólido)', async ({ page }) => {
+  await page.goto('/')
+  const grad = page.locator('.text-gradient').first()
+  if (await grad.count()) {
+    const bgImage = await grad.evaluate(el => getComputedStyle(el).backgroundImage)
+    expect(bgImage).toBe('none')
+  }
+})

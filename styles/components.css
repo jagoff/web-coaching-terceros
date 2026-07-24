@@ -1,0 +1,48 @@
+/* Énfasis: sólido acento + itálica, nunca gradiente */
+.text-gradient { background: none; -webkit-text-fill-color: currentColor; color: var(--accent); font-style: italic; }
+
+/* Badge → kicker sobrio, sin pill */
+.badge {
+  display: inline-flex; align-items: center; gap: .5rem; padding: 0;
+  background: none; border: 0; color: var(--text-muted);
+  font-family: var(--font-body); font-size: .8125rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; box-shadow: none;
+}
+
+/* Glass/card → superficie plana con hairline */
+.glass-card, .card, .glass-card-sm {
+  background: var(--bg-surface); backdrop-filter: none; -webkit-backdrop-filter: none;
+  border: 1px solid var(--hairline); border-radius: var(--radius-md);
+  box-shadow: none; transition: border-color .25s ease, transform .25s ease;
+}
+.glass-card::before, .card::before { display: none; }
+.glass-card:hover, .card:hover { border-color: var(--gold-border-hover); transform: translateY(-2px); box-shadow: none; }
+
+/* Divider → regla hairline */
+.divider-gold, .divider-gold-left { width: 64px; height: 1px; background: var(--hairline); border-radius: 0; }
+
+/* Botones sobrios (sin shimmer) */
+button::before { display: none; }
+.btn-primary {
+  background: var(--accent); color: #FBF9F4; border: 1px solid transparent;
+  box-shadow: none; text-transform: none; letter-spacing: 0; font-family: var(--font-body);
+  font-weight: 600; border-radius: var(--radius-pill);
+}
+.btn-primary:hover { background: var(--cta-hover); transform: translateY(-1px); box-shadow: none; }
+.btn-secondary {
+  background: transparent; color: var(--text-primary);
+  border: 1px solid var(--hairline); text-transform: none; letter-spacing: 0; font-weight: 600;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+
+/* Inputs editoriales (font-size ≥ 1rem anti-zoom iOS) */
+input, textarea, select {
+  background: var(--bg-surface) !important; border: 1px solid var(--hairline) !important;
+  backdrop-filter: none !important; border-radius: var(--radius-sm) !important;
+  color: var(--text-primary); font-size: 1rem;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--cta-glow) !important; }
+
+/* Cards de sección planas */
+.testimonial-card, .pricing-card { background: var(--bg-surface); border: 1px solid var(--hairline); box-shadow: none; }
+.testimonial-card::before { color: var(--accent); opacity: .18; }
