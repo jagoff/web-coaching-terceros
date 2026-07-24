@@ -366,7 +366,6 @@ p {
 
 .btn-secondary:hover {
   transform: scale(1.02) translateY(-1px);
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.08);
 }
 
 .btn-secondary:active {
@@ -918,8 +917,8 @@ p {
 }
 
 .pricing-card:hover {
-  border-color: rgba(124, 107, 196, 0.30);
-  
+  border-color: var(--gold-border-hover);
+
 }
 
 .pricing-card.featured {
