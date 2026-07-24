@@ -135,3 +135,14 @@ test('about (en): kicker 04', async ({ page }) => {
   await page.goto('/en')
   await expect(page.locator('.kicker__num', { hasText: '04' }).first()).toBeVisible()
 })
+
+test('process (es): kicker 05 + sticky', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.kicker__num', { hasText: '05' }).first()).toBeVisible()
+  const sticky = await page.locator('.process-sticky').first().evaluate(el => getComputedStyle(el).position)
+  expect(sticky).toBe('sticky')
+})
+test('process (en): kicker 05', async ({ page }) => {
+  await page.goto('/en')
+  await expect(page.locator('.kicker__num', { hasText: '05' }).first()).toBeVisible()
+})

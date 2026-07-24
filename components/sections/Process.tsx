@@ -1,29 +1,36 @@
 'use client'
 
-import { useRef } from 'react'
-import { motion, useInView, type Variants } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } from 'framer-motion'
 import { Search, Compass, Zap, Star } from 'lucide-react'
-import { headerStagger, blurUp, dividerGrow } from '@/lib/animations'
+import { blurUp } from '@/lib/animations'
 import { useLanguage } from '@/contexts/LanguageContext'
 
 const stepReveal: Variants = {
-  hidden: { opacity: 0, y: 50, rotateY: -8 },
+  hidden: { opacity: 0, y: 40 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    rotateY: 0,
-    transition: {
-      duration: 0.7,
-      delay: 0.35 + i * 0.15,
-      ease: [0.22, 1, 0.36, 1],
-    },
+    transition: { duration: 0.6, delay: 0.1 * i, ease: [0.22, 1, 0.36, 1] },
   }),
+}
+
+const numeralSwap: Variants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } },
+  exit: { opacity: 0, y: -12, transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] } },
 }
 
 export default function Process() {
   const { t } = useLanguage()
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-80px' })
+  const prefersReducedMotion = useReducedMotion()
+
+  const [activeStep, setActiveStep] = useState(0)
+  const stepRefs = useRef<(HTMLDivElement | null)[]>([])
+  const pinContainerRef = useRef<HTMLDivElement>(null)
+  const pinContentRef = useRef<HTMLDivElement>(null)
 
   const steps = [
     {
@@ -52,148 +59,222 @@ export default function Process() {
     },
   ]
 
+  // Active-step detection: a thin observation band around the viewport's
+  // vertical center. Whichever step crosses it becomes "active" and drives
+  // the pinned numeral. Skipped entirely under prefers-reduced-motion, where
+  // the section renders a plain static list instead (no scroll-driven swap).
+  useEffect(() => {
+    if (prefersReducedMotion) return
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return
+          const idx = stepRefs.current.findIndex(el => el === entry.target)
+          if (idx !== -1) setActiveStep(idx)
+        })
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+    )
+
+    stepRefs.current.forEach(el => el && observer.observe(el))
+    return () => observer.disconnect()
+  }, [prefersReducedMotion])
+
+  // Manual scroll-linked pin (compositor-friendly transform, rAF-throttled
+  // scroll listener). native position:sticky is declared on .process-sticky
+  // for forward-compat, but it can't actually engage — see the CSS comment
+  // in styles/components/process.css. This clamp reproduces the exact same
+  // "stick at `top`, then release once the column runs out of room" math a
+  // working position:sticky would do, driven off the pinned column's own
+  // (unaffected) natural flow position.
+  useEffect(() => {
+    if (prefersReducedMotion) return
+    let ticking = false
+
+    const updatePin = () => {
+      ticking = false
+      const container = pinContainerRef.current
+      const content = pinContentRef.current
+      if (!container || !content) return
+      // content is position:absolute, so it contributes no height to
+      // container by default. On the ≤767px grid collapse the pinned
+      // column no longer shares a row with the (taller) steps column, so
+      // without this the container would collapse to ~0 height and the
+      // pinned numeral would overlap the steps list below it. Reserving
+      // the content's own height also naturally caps its travel range to
+      // ~0 there, degrading to a plain static heading — matching the
+      // "simple stacked list" mobile fallback with no extra branching.
+      container.style.minHeight = `${content.offsetHeight}px`
+      const topOffset = parseFloat(getComputedStyle(container).top) || 96
+      const rect = container.getBoundingClientRect()
+      const maxOffset = Math.max(0, rect.height - content.offsetHeight)
+      const offset = Math.min(Math.max(topOffset - rect.top, 0), maxOffset)
+      content.style.transform = `translateY(${offset}px)`
+    }
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(updatePin)
+      }
+    }
+
+    updatePin()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [prefersReducedMotion])
+
+  const active = steps[activeStep]
+  const ActiveIcon = active.icon
+
   return (
     <section id="proceso" className="section section-surface section-gold-border-top" ref={ref}>
-      <div className="container">
-        {/* Header */}
-        <motion.div
-          variants={headerStagger}
+      {/* Kicker */}
+      <div className="editorial-grid" style={{ marginBottom: '1.5rem' }}>
+        <div className="col-span-12">
+          <p className="kicker">
+            <span className="kicker__num">05</span> {t.process.badge}
+          </p>
+        </div>
+      </div>
+      <hr className="rule" style={{ marginBottom: 'clamp(2rem, 5vw, 3rem)' }} />
+
+      {/* Heading + subtitle */}
+      <div className="editorial-grid" style={{ marginBottom: 'clamp(2.5rem, 6vw, 4rem)' }}>
+        <motion.h2
+          variants={blurUp}
           initial="hidden"
           animate={isInView ? 'visible' : 'hidden'}
-          className="text-center mb-8 md:mb-12 max-w-3xl mx-auto"
+          className="heading-xl col-span-7"
+          style={{ fontFamily: 'var(--font-heading)' }}
         >
-          <motion.div variants={blurUp} className="flex justify-center mb-6">
-            <span className="badge">{t.process.badge}</span>
-          </motion.div>
-          <motion.h2
-            variants={blurUp}
-            className="heading-xl mb-4"
-            style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.5rem, 3.5vw, 2.3rem)' }}
-          >
-            {t.process.title}
-            <br />
-            <span className="text-gradient">{t.process.title2}</span> {t.process.title3}
-          </motion.h2>
-          <motion.p
-            variants={blurUp}
-            className="lead-text text-center px-4 mx-auto"
-            style={{ maxWidth: '600px' }}
-          >
-            {t.process.subtitle}
-          </motion.p>
-          <motion.div variants={dividerGrow} className="divider-gold mt-6" />
-        </motion.div>
+          {t.process.title} <em className="italic-accent">{t.process.title2}</em> {t.process.title3}
+        </motion.h2>
 
-        {/* Steps — desktop horizontal / mobile vertical */}
-        <div className="relative">
-          {/* Connector line (desktop only) */}
-          <div
-            className="absolute top-[4.5rem] left-0 right-0 hidden lg:block"
-            aria-hidden="true"
-            style={{ zIndex: 0 }}
-          >
-            <motion.div
-              initial={{ scaleX: 0 }}
-              animate={isInView ? { scaleX: 1 } : {}}
-              transition={{
-                duration: 1.2,
-                delay: 0.6,
-                ease: [0, 0, 0.2, 1] as [number, number, number, number],
-              }}
-              className="step-connector mx-auto"
-              style={{
-                width: 'calc(100% - 120px)',
-                marginLeft: '60px',
-                transformOrigin: 'left',
-              }}
-            />
-          </div>
+        <motion.p
+          variants={blurUp}
+          initial="hidden"
+          animate={isInView ? 'visible' : 'hidden'}
+          className="lead-text col-span-4 col-start-9"
+          style={{ alignSelf: 'end' }}
+        >
+          {t.process.subtitle}
+        </motion.p>
+      </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-8 relative z-10">
-            {steps.map((step, i) => {
-              const Icon = step.icon
-              return (
-                <motion.div
-                  key={step.number}
-                  custom={i}
-                  variants={stepReveal}
-                  initial="hidden"
-                  animate={isInView ? 'visible' : 'hidden'}
-                  className="process-step glass-card-sm group p-6"
-                  style={{ perspective: '600px' }}
-                  whileHover={{ y: -8 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                >
-                  {/* Ghost number */}
-                  <span
-                    className="step-number"
-                    aria-hidden="true"
-                    style={{
-                      background:
-                        i === 0
-                          ? 'linear-gradient(135deg, #7C6BC4 0%, #C87B5A 55%, #9D8FD8 100%)'
-                          : i === 1
-                            ? 'linear-gradient(135deg, #8B7BD4 0%, #D4956A 55%, #A89FE8 100%)'
-                            : i === 2
-                              ? 'linear-gradient(135deg, #9A8BE4 0%, #E0A57A 55%, #B3AFF8 100%)'
-                              : 'linear-gradient(135deg, #A99BF4 0%, #ECB58A 55%, #BEBFFF 100%)',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      backgroundClip: 'text',
-                    }}
-                  >
+      {prefersReducedMotion ? (
+        /* Reduced motion: plain static numbered list — no pin, no scroll-driven swap. */
+        <div className="editorial-grid" style={{ rowGap: 'clamp(2rem, 5vw, 3rem)' }}>
+          {steps.map(step => {
+            const Icon = step.icon
+            return (
+              <div
+                key={step.number}
+                className="col-span-12"
+                style={{
+                  display: 'flex',
+                  gap: '1.5rem',
+                  alignItems: 'flex-start',
+                  borderTop: '1px solid var(--hairline)',
+                  paddingTop: '1.5rem',
+                }}
+              >
+                <Icon
+                  size={24}
+                  strokeWidth={1.5}
+                  style={{ color: 'var(--accent)', flexShrink: 0, marginTop: '0.25rem' }}
+                  aria-hidden="true"
+                />
+                <div>
+                  <span className="eyebrow" style={{ color: 'var(--accent)' }}>
                     {step.number}
                   </span>
-
-                  {/* Icon circle */}
-                  <motion.div
-                    className="step-icon group"
-                    whileHover={{ scale: 1.15, rotate: -5 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 12 }}
-                  >
-                    <Icon
-                      size={22}
-                      strokeWidth={1.5}
-                      className="transition-all duration-300 group-hover:text-[var(--gold-primary)] group-hover:drop-shadow-[0_0_12px_rgba(255,107,53,0.8)] group-hover:drop-shadow-[0_0_20px_rgba(255,123,90,0.4)]"
-                    />
-                  </motion.div>
-
                   <h3
-                    className="text-lg font-semibold mb-5"
-                    style={{ fontFamily: 'var(--font-heading)', color: 'var(--text-primary)' }}
+                    className="heading-md"
+                    style={{ fontFamily: 'var(--font-heading)', margin: '0.5rem 0 0.75rem' }}
                   >
                     {step.title}
                   </h3>
-
-                  <p
-                    className="leading-relaxed"
-                    style={{
-                      fontFamily: 'var(--font-roboto)',
-                      fontWeight: 400,
-                      color: 'var(--text-muted)',
-                      lineHeight: '2.0',
-                      fontSize: '24px',
-                    }}
+                  <p className="body-text">{step.description}</p>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      ) : (
+        /* Sticky scrollytelling: pinned active numeral (left) + steps that scroll past (right). */
+        <div className="editorial-grid" style={{ rowGap: 'clamp(2.5rem, 6vw, 3.5rem)' }}>
+          <div className="col-span-5 process-sticky" ref={pinContainerRef}>
+            <div ref={pinContentRef} style={{ position: 'absolute', top: 0, left: 0, right: 0 }}>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active.number}
+                  variants={numeralSwap}
+                  initial="hidden"
+                  animate="visible"
+                  exit="exit"
+                >
+                  <ActiveIcon
+                    size={28}
+                    strokeWidth={1.5}
+                    style={{ color: 'var(--accent)', marginBottom: '1rem' }}
+                    aria-hidden="true"
+                  />
+                  <span className="display" style={{ display: 'block', color: 'var(--accent)' }}>
+                    {active.number}
+                  </span>
+                  <h3
+                    className="heading-lg"
+                    style={{ fontFamily: 'var(--font-heading)', marginTop: '0.5rem' }}
                   >
-                    {step.description}
-                  </p>
-
-                  {/* Mobile connector */}
-                  {i < steps.length - 1 && (
-                    <div
-                      className="sm:hidden mx-auto mt-4 w-px h-8 opacity-30"
-                      style={{
-                        background: 'linear-gradient(180deg, var(--gold-primary), transparent)',
-                      }}
-                      aria-hidden="true"
-                    />
-                  )}
+                    {active.title}
+                  </h3>
                 </motion.div>
-              )
-            })}
+              </AnimatePresence>
+            </div>
+          </div>
+
+          <div
+            className="col-span-6 col-start-7"
+            style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(4rem, 10vw, 7rem)' }}
+          >
+            {steps.map((step, i) => (
+              <motion.div
+                key={step.number}
+                ref={el => {
+                  stepRefs.current[i] = el
+                }}
+                custom={i}
+                variants={stepReveal}
+                initial="hidden"
+                animate={isInView ? 'visible' : 'hidden'}
+                style={{
+                  borderTop: '1px solid var(--hairline)',
+                  paddingTop: '1.5rem',
+                  opacity: activeStep === i ? 1 : 0.5,
+                  transition: 'opacity 0.3s ease',
+                }}
+              >
+                <span className="eyebrow" style={{ color: 'var(--accent)' }}>
+                  {step.number}
+                </span>
+                <h3
+                  className="heading-md"
+                  style={{ fontFamily: 'var(--font-heading)', margin: '0.5rem 0 0.75rem' }}
+                >
+                  {step.title}
+                </h3>
+                <p className="body-text">{step.description}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
-      </div>
+      )}
     </section>
   )
 }
