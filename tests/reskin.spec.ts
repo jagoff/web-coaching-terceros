@@ -109,3 +109,17 @@ for (const [path, label] of [['/', 'es'], ['/en', 'en']] as const) {
     await expect(page.locator('.kicker__num', { hasText: '02' }).first()).toBeVisible()
   })
 }
+
+test('services (es): bento kicker 03 + span asimétrico', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.kicker__num', { hasText: '03' }).first()).toBeVisible()
+  // at least one direct grid child spans fewer than 12 cols (asymmetry)
+  const spans = await page.locator('[data-services-grid] > *').evaluateAll(
+    els => els.map(e => getComputedStyle(e).gridColumnEnd)
+  )
+  expect(spans.some(s => /span [1-9]\b|span 1[01]\b/.test(s))).toBe(true)
+})
+test('services (en): kicker 03', async ({ page }) => {
+  await page.goto('/en')
+  await expect(page.locator('.kicker__num', { hasText: '03' }).first()).toBeVisible()
+})
