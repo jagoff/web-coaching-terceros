@@ -28,7 +28,11 @@ interface ThemeProviderProps {
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>('system')
-  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('dark')
+  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>(() =>
+    typeof document !== 'undefined'
+      ? ((document.documentElement.dataset.theme as 'light' | 'dark') ?? 'light')
+      : 'light'
+  )
 
   // Initialize theme from localStorage or system preference
   useEffect(() => {

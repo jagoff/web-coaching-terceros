@@ -130,7 +130,7 @@ export default function RootLayout({
           suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||((!t||t==='system')&&matchMedia('(prefers-color-scheme:dark)').matches);var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}})();",
+              "(function(){try{var t=localStorage.getItem('theme');var matches=matchMedia('(prefers-color-scheme:dark)').matches;var d=t==='dark'||(t!=='light'&&matches);var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}})();",
           }}
         />
 
