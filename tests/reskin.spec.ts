@@ -95,3 +95,10 @@ test('hero respeta prefers-reduced-motion (heading estático)', async ({ page })
   const t = await inner.evaluate(el => getComputedStyle(el).transform)
   expect(t === 'none' || t === 'matrix(1, 0, 0, 1, 0, 0)').toBe(true)
 })
+
+for (const [path, label] of [['/', 'es'], ['/en', 'en']] as const) {
+  test(`clients (${label}): kicker 01`, async ({ page }) => {
+    await page.goto(path)
+    await expect(page.locator('.kicker__num', { hasText: '01' }).first()).toBeVisible()
+  })
+}
