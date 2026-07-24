@@ -102,3 +102,10 @@ for (const [path, label] of [['/', 'es'], ['/en', 'en']] as const) {
     await expect(page.locator('.kicker__num', { hasText: '01' }).first()).toBeVisible()
   })
 }
+
+for (const [path, label] of [['/', 'es'], ['/en', 'en']] as const) {
+  test(`forwho (${label}): kicker 02`, async ({ page }) => {
+    await page.goto(path)
+    await expect(page.locator('.kicker__num', { hasText: '02' }).first()).toBeVisible()
+  })
+}
