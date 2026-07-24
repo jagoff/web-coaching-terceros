@@ -123,3 +123,15 @@ test('services (en): kicker 03', async ({ page }) => {
   await page.goto('/en')
   await expect(page.locator('.kicker__num', { hasText: '03' }).first()).toBeVisible()
 })
+
+test('about (es): kicker 04 + sin overflow horizontal mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 })
+  await page.goto('/')
+  await expect(page.locator('.kicker__num', { hasText: '04' }).first()).toBeVisible()
+  const ok = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)
+  expect(ok).toBe(true)
+})
+test('about (en): kicker 04', async ({ page }) => {
+  await page.goto('/en')
+  await expect(page.locator('.kicker__num', { hasText: '04' }).first()).toBeVisible()
+})

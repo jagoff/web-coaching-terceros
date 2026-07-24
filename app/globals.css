@@ -1067,68 +1067,18 @@ p {
   overflow-x: clip;
 }
 
-/* Mobile text overflow prevention - Only for About section */
-@media (max-width: 768px) {
-  .about-section .lead-text {
-    font-size: 0.85rem !important;
-    line-height: 1.6 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-    max-width: 100% !important;
-    word-wrap: break-word !important;
-    word-break: break-word !important;
-    box-sizing: border-box !important;
-    width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    position: relative !important;
-  }
-  
-  .about-section .lead-text * {
-    max-width: 100% !important;
-    overflow-wrap: break-word !important;
-    word-wrap: break-word !important;
-    word-break: break-word !important;
-    box-sizing: border-box !important;
-    width: 100% !important;
-  }
-  
-  .about-section .lead-text div {
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    overflow: hidden !important;
-  }
-  
-  .about-section .lead-text p {
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 0 !important;
-    margin: 0 0 1rem 0 !important;
-    overflow: hidden !important;
-  }
-  
-  .about-section .lead-text span {
-    max-width: 100% !important;
-    word-wrap: break-word !important;
-    word-break: break-word !important;
-    display: inline-block !important;
-    width: fit-content !important;
-    max-width: 100% !important;
-  }
-  
-  /* Specific rules for web-underline spans */
-  .about-section .lead-text span.web-underline {
-    display: inline !important;
-    width: auto !important;
-  }
-  
-  /* Additional rule for web-underline in about sections */
-  .about-section h3 span.web-underline {
-    display: inline !important;
-    width: auto !important;
-  }
+/* Editorial: neutralize the legacy animated rainbow .web-underline (blue/white/gold
+   wave) inside About's bio copy (t.about.intro, dangerouslySetInnerHTML — copy text
+   itself is not touched). Single terracotta accent, no gradient, matches the rest of
+   the reskin. .web-underline's own rule uses !important, so overriding it requires
+   matching that here — this is a color/motion override, not a sizing/overflow hack. */
+.about-section .web-underline {
+  color: var(--accent) !important;
+  -webkit-text-fill-color: var(--accent) !important;
+}
+.about-section .web-underline::before {
+  background: var(--accent) !important;
+  animation: none !important;
 }
 
 .label-text {
