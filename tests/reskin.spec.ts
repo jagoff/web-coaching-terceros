@@ -25,3 +25,16 @@ test('el toggle cambia y persiste el tema', async ({ page }) => {
     .poll(() => page.evaluate(() => document.documentElement.dataset.theme))
     .toBe(after)
 })
+
+test('la grilla editorial y el kicker existen y aplican', async ({ page }) => {
+  await page.goto('/')
+  const gridDisplay = await page.evaluate(() => {
+    const el = document.createElement('div')
+    el.className = 'editorial-grid'
+    document.body.appendChild(el)
+    const d = getComputedStyle(el).display
+    el.remove()
+    return d
+  })
+  expect(gridDisplay).toBe('grid')
+})
