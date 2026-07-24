@@ -3,6 +3,7 @@ import { Fraunces, Geist } from 'next/font/google'
 import './globals.css'
 import '../styles/scrollbar.css'
 import { LanguageProvider } from '@/contexts/LanguageContext'
+import { ThemeProvider } from '@/contexts/ThemeContext'
 import ClientLayout from '@/components/ClientLayout'
 import AnalyticsScripts from '@/components/AnalyticsScripts'
 import Hreflang from '@/components/Hreflang'
@@ -110,8 +111,6 @@ export const metadata: Metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0f0f0f',
-  colorScheme: 'dark',
 }
 
 export default function RootLayout({
@@ -126,6 +125,15 @@ export default function RootLayout({
       suppressHydrationWarning={true}
     >
       <head suppressHydrationWarning>
+        {/* Anti-flash: resolve + apply theme before first paint */}
+        <script
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||((!t||t==='system')&&matchMedia('(prefers-color-scheme:dark)').matches);var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}})();",
+          }}
+        />
+
         {/* Critical CSS inline — prevents FOUC before main stylesheet loads */}
         <style
           suppressHydrationWarning
@@ -133,7 +141,8 @@ export default function RootLayout({
             __html: `
             *,*::before,*::after{box-sizing:border-box}
             html{line-height:1.15;-webkit-text-size-adjust:100%;scroll-behavior:auto!important;overflow-anchor:none}
-            body{margin:0;background:#0C0A12;color:#fff;font-family:var(--font-body);-webkit-font-smoothing:antialiased;overflow-anchor:none}
+            body{margin:0;background:#F4F0E8;color:#1A1712;font-family:var(--font-body);-webkit-font-smoothing:antialiased;overflow-anchor:none}
+            html[data-theme='dark'] body{background:#14110D;color:#EDE6D8}
             .container{max-width:1200px;margin:0 auto;padding:0 1rem}
             .section{padding:clamp(3rem,6vw,5rem) 0}
             .heading-xl{font-family:var(--font-heading);font-size:clamp(1.75rem,5vw,3.5rem);font-weight:700;line-height:1.2}
@@ -166,20 +175,20 @@ export default function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="format-detection" content="telephone=no" />
         <meta name="msapplication-tap-highlight" content="no" />
-        <meta name="theme-color" content="#0f0f0f" />
-        <meta name="color-scheme" content="dark" />
 
         {/* Analytics and JSON-LD moved to client components to prevent hydration issues */}
       </head>
       <body className="antialiased" suppressHydrationWarning>
         <LangAttribute />
-        <LanguageProvider>
-          <ClientLayout>
-            <AnalyticsScripts />
-            {children}
-            <Analytics />
-          </ClientLayout>
-        </LanguageProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            <ClientLayout>
+              <AnalyticsScripts />
+              {children}
+              <Analytics />
+            </ClientLayout>
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { resolveTheme } from '@/lib/theme/resolve'
 
 type Theme = 'light' | 'dark' | 'system'
 
@@ -40,14 +41,8 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   // Update resolved theme when theme changes
   useEffect(() => {
     const updateResolvedTheme = () => {
-      if (theme === 'system') {
-        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light'
-        setResolvedTheme(systemTheme)
-      } else {
-        setResolvedTheme(theme)
-      }
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+      setResolvedTheme(resolveTheme(theme === 'system' ? null : theme, systemDark))
     }
 
     updateResolvedTheme()
@@ -62,24 +57,8 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
 
   // Apply theme to document
   useEffect(() => {
-    const root = document.documentElement
-    root.classList.remove('light', 'dark')
-    root.classList.add(resolvedTheme)
-
-    // Update CSS custom properties for theme
-    if (resolvedTheme === 'dark') {
-      root.style.setProperty('--bg-primary', '#0C0A12')
-      root.style.setProperty('--bg-secondary', '#131220')
-      root.style.setProperty('--text-primary', '#FFFFFF')
-      root.style.setProperty('--text-secondary', '#A8A8B3')
-      root.style.setProperty('--text-muted', '#6B6B7B')
-    } else {
-      root.style.setProperty('--bg-primary', '#FFFFFF')
-      root.style.setProperty('--bg-secondary', '#F8F9FA')
-      root.style.setProperty('--text-primary', '#1A1A1A')
-      root.style.setProperty('--text-secondary', '#4B5563')
-      root.style.setProperty('--text-muted', '#9CA3AF')
-    }
+    document.documentElement.dataset.theme = resolvedTheme
+    document.documentElement.style.colorScheme = resolvedTheme
   }, [resolvedTheme])
 
   const handleSetTheme = (newTheme: Theme) => {
