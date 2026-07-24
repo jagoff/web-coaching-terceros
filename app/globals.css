@@ -70,9 +70,9 @@
   --shadow-gold-lg:   0 12px 40px rgba(124, 107, 196, 0.22);
 
   /* --- Tipografía --- */
-  --font-heading:    var(--font-space-grotesk), var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-body:       var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-modern:     var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  --font-heading:    var(--font-fraunces), Georgia, 'Times New Roman', serif;
+  --font-body:       var(--font-geist), system-ui, -apple-system, sans-serif;
+  --font-modern:     var(--font-geist), system-ui, sans-serif;
 
   /* --- Transiciones --- */
   --ease-smooth:     cubic-bezier(0.4, 0, 0.2, 1);

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, Space_Grotesk } from 'next/font/google'
+import { Fraunces, Geist } from 'next/font/google'
 import './globals.css'
 import '../styles/scrollbar.css'
 import { LanguageProvider } from '@/contexts/LanguageContext'
@@ -9,20 +9,21 @@ import Hreflang from '@/components/Hreflang'
 import LangAttribute from '@/components/LangAttribute'
 import { Analytics } from '@vercel/analytics/react'
 
-const inter = Inter({
-  variable: '--font-inter',
+const fraunces = Fraunces({
+  variable: '--font-fraunces',
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  preload: true,
+})
+
+const geist = Geist({
+  variable: '--font-geist',
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   display: 'swap',
-  preload: true, // Preload primary font to prevent FOIT
-})
-
-const spaceGrotesk = Space_Grotesk({
-  variable: '--font-space-grotesk',
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  display: 'swap',
-  preload: true, // Preload heading font to prevent FOIT on h1/h2
+  preload: true,
 })
 
 const isStaging = process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
@@ -119,7 +120,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" suppressHydrationWarning={true}>
+    <html
+      lang="es"
+      className={`${fraunces.variable} ${geist.variable}`}
+      suppressHydrationWarning={true}
+    >
       <head suppressHydrationWarning>
         {/* Critical CSS inline — prevents FOUC before main stylesheet loads */}
         <style
@@ -128,10 +133,10 @@ export default function RootLayout({
             __html: `
             *,*::before,*::after{box-sizing:border-box}
             html{line-height:1.15;-webkit-text-size-adjust:100%;scroll-behavior:auto!important;overflow-anchor:none}
-            body{margin:0;background:#0C0A12;color:#fff;font-family:system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-anchor:none}
+            body{margin:0;background:#0C0A12;color:#fff;font-family:var(--font-body);-webkit-font-smoothing:antialiased;overflow-anchor:none}
             .container{max-width:1200px;margin:0 auto;padding:0 1rem}
             .section{padding:clamp(3rem,6vw,5rem) 0}
-            .heading-xl{font-size:clamp(1.75rem,5vw,3.5rem);font-weight:700;line-height:1.2}
+            .heading-xl{font-family:var(--font-heading);font-size:clamp(1.75rem,5vw,3.5rem);font-weight:700;line-height:1.2}
             .text-gradient{background:linear-gradient(135deg,#7C6BC4 0%,#C87B5A 55%,#9D8FD8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
             .badge{display:inline-flex;align-items:center;padding:.5rem 1.25rem;background:linear-gradient(135deg,rgba(124,107,196,.25) 0%,rgba(200,123,90,.15) 100%);border:1px solid rgba(124,107,196,.5);border-radius:9999px;color:#C87B5A;font-size:.875rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
             .glass-card{background:rgba(20,18,29,.80);border:1px solid rgba(124,107,196,.3);border-radius:1rem}
@@ -166,10 +171,7 @@ export default function RootLayout({
 
         {/* Analytics and JSON-LD moved to client components to prevent hydration issues */}
       </head>
-      <body
-        className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}
-        suppressHydrationWarning
-      >
+      <body className="antialiased" suppressHydrationWarning>
         <LangAttribute />
         <LanguageProvider>
           <ClientLayout>
