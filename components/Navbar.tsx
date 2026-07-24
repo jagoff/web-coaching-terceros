@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { scrollToElement, scrollToTop } from '@/lib/scroll'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import logger from '@/lib/logger'
 
 const SECTION_IDS = [
@@ -300,56 +301,60 @@ export default function Navbar() {
                   })}
                 </ul>
 
-                {/* Desktop CTA */}
-                <div className="hidden lg:flex items-center">
-                  {/* Desktop CTA Button */}
-                  <button
-                    id="navbar-cta-primary"
-                    className="navbar-cta-primary"
-                    onClick={() => handleLinkClick('/#contacto')}
-                    aria-label="Agendar sesión gratuita de coaching"
-                  >
-                    {t.nav.sesionGratuita}
-                  </button>
-                </div>
+                {/* Theme toggle + Desktop CTA / Mobile hamburger */}
+                <div className="flex items-center gap-4">
+                  <ThemeToggle />
 
-                {/* Mobile hamburger + language */}
-                <div className="lg:hidden flex items-center gap-8">
-                  {/* Mobile language button - BACKUP */}
-                  <button
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-lg border-2"
-                    style={{
-                      background: 'rgba(124,107,196,0.2)',
-                      borderColor: 'rgba(124,107,196,0.5)',
-                      color: 'var(--text-secondary)',
-                      fontSize: '13px',
-                      fontWeight: '700',
-                      minWidth: '85px',
-                      height: '44px',
-                      boxShadow: '0 2px 8px rgba(124,107,196,0.3)',
-                      textShadow: '0 1px 2px rgba(0,0,0,0.3)',
-                    }}
-                    onClick={() => setLanguage(language === 'es' ? 'en' : 'es')}
-                    aria-label={
-                      language === 'es' ? 'Cambiar idioma a inglés' : 'Change language to Spanish'
-                    }
-                  >
-                    <span style={{ fontSize: '16px' }}>{language === 'es' ? '🇺🇸' : '🇪🇸'}</span>
-                    <span style={{ fontSize: '12px', fontWeight: '800' }}>
-                      {language === 'es' ? 'EN' : 'ES'}
-                    </span>
-                  </button>
+                  {/* Desktop CTA */}
+                  <div className="hidden lg:flex items-center">
+                    <button
+                      id="navbar-cta-primary"
+                      className="navbar-cta-primary"
+                      onClick={() => handleLinkClick('/#contacto')}
+                      aria-label="Agendar sesión gratuita de coaching"
+                    >
+                      {t.nav.sesionGratuita}
+                    </button>
+                  </div>
 
-                  <button
-                    className="flex items-center justify-center rounded-lg transition-colors w-12 h-12 bg-transparent border-0"
-                    style={{ color: 'var(--text-secondary)' }}
-                    onClick={() => setMobileOpen(!mobileOpen)}
-                    aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
-                    aria-expanded={mobileOpen}
-                    aria-controls="mobile-menu"
-                  >
-                    {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-                  </button>
+                  {/* Mobile hamburger + language */}
+                  <div className="lg:hidden flex items-center gap-8">
+                    {/* Mobile language button - BACKUP */}
+                    <button
+                      className="flex items-center gap-2 px-4 py-2.5 rounded-lg border-2"
+                      style={{
+                        background: 'rgba(124,107,196,0.2)',
+                        borderColor: 'rgba(124,107,196,0.5)',
+                        color: 'var(--text-secondary)',
+                        fontSize: '13px',
+                        fontWeight: '700',
+                        minWidth: '85px',
+                        height: '44px',
+                        boxShadow: '0 2px 8px rgba(124,107,196,0.3)',
+                        textShadow: '0 1px 2px rgba(0,0,0,0.3)',
+                      }}
+                      onClick={() => setLanguage(language === 'es' ? 'en' : 'es')}
+                      aria-label={
+                        language === 'es' ? 'Cambiar idioma a inglés' : 'Change language to Spanish'
+                      }
+                    >
+                      <span style={{ fontSize: '16px' }}>{language === 'es' ? '🇺🇸' : '🇪🇸'}</span>
+                      <span style={{ fontSize: '12px', fontWeight: '800' }}>
+                        {language === 'es' ? 'EN' : 'ES'}
+                      </span>
+                    </button>
+
+                    <button
+                      className="flex items-center justify-center rounded-lg transition-colors w-12 h-12 bg-transparent border-0"
+                      style={{ color: 'var(--text-secondary)' }}
+                      onClick={() => setMobileOpen(!mobileOpen)}
+                      aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
+                      aria-expanded={mobileOpen}
+                      aria-controls="mobile-menu"
+                    >
+                      {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>

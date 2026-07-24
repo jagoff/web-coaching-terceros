@@ -8,6 +8,7 @@
 @import "../styles/tokens.css";
 @import "../styles/mobile-optimization.css";
 @import "../styles/particles.css";
+@import "../styles/components/theme-toggle.css";
 
 @tailwind base;
 

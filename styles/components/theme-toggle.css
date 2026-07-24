@@ -1,0 +1,40 @@
+/* Theme toggle button — both icons render always; visibility is driven
+   by html[data-theme] so server/client markup stays identical (no
+   hydration mismatch). See components/ui/ThemeToggle.tsx. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.theme-toggle__sun {
+  display: none;
+}
+
+.theme-toggle__moon {
+  display: inline-block;
+}
+
+html[data-theme='dark'] .theme-toggle__sun {
+  display: inline-block;
+}
+
+html[data-theme='dark'] .theme-toggle__moon {
+  display: none;
+}

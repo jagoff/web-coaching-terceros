@@ -9,3 +9,19 @@ test('h1 usa Fraunces y el body usa Geist', async ({ page }) => {
   const bodyFont = await page.evaluate(() => getComputedStyle(document.body).fontFamily)
   expect(bodyFont.toLowerCase()).toContain('geist')
 })
+
+test('el toggle cambia y persiste el tema', async ({ page }) => {
+  await page.goto('/')
+  const toggle = page.getByRole('button', { name: /tema|theme/i })
+  await expect(toggle).toBeVisible()
+  const before = await page.evaluate(() => document.documentElement.dataset.theme)
+  await toggle.click()
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.dataset.theme))
+    .not.toBe(before)
+  const after = await page.evaluate(() => document.documentElement.dataset.theme)
+  await page.reload()
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.dataset.theme))
+    .toBe(after)
+})
