@@ -26,3 +26,16 @@
     padding: 0.625rem 0;
   }
 }
+
+/* Narrow phones: keep wordmark + toggle + language + menu on one row */
+@media (max-width: 480px) {
+  .navbar a[aria-label^="ELEVA"] span:first-child { font-size: 1.5rem !important; }
+  .navbar a[aria-label^="ELEVA"] span:last-child { font-size: 0.625rem; letter-spacing: 0.12em; }
+}
+
+/* Mobile-only flex containers. `.flex` (unlayered, globals.css) beats Tailwind's
+   layered `lg:hidden`, so the breakpoint is handled here with higher specificity. */
+div.mobile-only-flex { display: flex; }
+@media (min-width: 1024px) {
+  div.mobile-only-flex { display: none; }
+}

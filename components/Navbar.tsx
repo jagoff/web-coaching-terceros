@@ -232,11 +232,11 @@ export default function Navbar() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="container">
-              <div className="flex items-center justify-between gap-8">
+              <div className="flex items-center justify-between gap-4 lg:gap-8">
                 {/* Logo */}
                 <motion.a
                   href="#"
-                  className="relative flex flex-col items-center group font-heading"
+                  className="relative flex shrink-0 flex-col items-center group font-heading"
                   aria-label="ELEVA CONSULTORIA — inicio"
                   onClick={e => {
                     e.preventDefault()
@@ -302,7 +302,7 @@ export default function Navbar() {
                 </ul>
 
                 {/* Theme toggle + Desktop CTA / Mobile hamburger */}
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2 sm:gap-4">
                   <ThemeToggle />
 
                   {/* Desktop CTA */}
@@ -318,20 +318,18 @@ export default function Navbar() {
                   </div>
 
                   {/* Mobile hamburger + language */}
-                  <div className="lg:hidden flex items-center gap-8">
-                    {/* Mobile language button - BACKUP */}
+                  <div className="flex items-center gap-2">
+                    {/* Language switch (all sizes); the menu button below is mobile-only */}
                     <button
-                      className="flex items-center gap-2 px-4 py-2.5 rounded-lg border-2"
+                      className="flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-lg border-2"
                       style={{
-                        background: 'rgba(124,107,196,0.2)',
-                        borderColor: 'rgba(124,107,196,0.5)',
+                        background: 'transparent',
+                        borderColor: 'var(--hairline)',
                         color: 'var(--text-secondary)',
                         fontSize: '13px',
                         fontWeight: '700',
-                        minWidth: '85px',
-                        height: '44px',
-                        boxShadow: '0 2px 8px rgba(124,107,196,0.3)',
-                        textShadow: '0 1px 2px rgba(0,0,0,0.3)',
+                        minWidth: '64px',
+                        height: '48px',
                       }}
                       onClick={() => setLanguage(language === 'es' ? 'en' : 'es')}
                       aria-label={
@@ -344,16 +342,18 @@ export default function Navbar() {
                       </span>
                     </button>
 
-                    <button
-                      className="flex items-center justify-center rounded-lg transition-colors w-12 h-12 bg-transparent border-0"
-                      style={{ color: 'var(--text-secondary)' }}
-                      onClick={() => setMobileOpen(!mobileOpen)}
-                      aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
-                      aria-expanded={mobileOpen}
-                      aria-controls="mobile-menu"
-                    >
-                      {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-                    </button>
+                    <div className="mobile-only-flex items-center">
+                      <button
+                        className="flex items-center justify-center rounded-lg transition-colors w-11 sm:w-12 h-12 bg-transparent border-0"
+                        style={{ color: 'var(--text-secondary)' }}
+                        onClick={() => setMobileOpen(!mobileOpen)}
+                        aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
+                        aria-expanded={mobileOpen}
+                        aria-controls="mobile-menu"
+                      >
+                        {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -371,7 +371,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
-            className="fixed inset-0 flex flex-col lg:hidden"
+            className="mobile-only-flex fixed inset-0 flex-col"
             style={{
               background: 'rgba(12, 10, 18, 0.95)',
               backdropFilter: 'blur(8px)',

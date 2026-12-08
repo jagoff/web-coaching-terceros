@@ -10,6 +10,9 @@
 }
 .contact-heading {
   margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  /* "Transformación" must fit the 5-col column without breaking mid-word */
+  font-size: clamp(2rem, 3.1vw, 2.75rem) !important;
+  overflow-wrap: normal;
 }
 
 .contact-form__panel {
@@ -69,16 +72,27 @@
 }
 .contact-stamp__copy { letter-spacing: 0.04em; }
 .contact-stamp__ig {
+  /* 48px hit area; the visible 2rem circle is drawn by ::before */
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 3rem;
+  height: 3rem;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+.contact-stamp__ig::before {
+  content: '';
+  position: absolute;
+  inset: 0.5rem;
   border: 1px solid var(--hairline);
   border-radius: 9999px;
-  color: var(--text-muted);
-  transition: color 0.2s, border-color 0.2s;
+  transition: border-color 0.2s;
 }
+.contact-stamp__ig > svg { position: relative; }
+.contact-stamp__ig:hover::before,
+.contact-stamp__ig:focus-visible::before { border-color: var(--accent); }
 .contact-stamp__ig:hover,
 .contact-stamp__ig:focus-visible {
   color: var(--accent);
@@ -108,16 +122,27 @@
 }
 .site-footer__copy { white-space: nowrap; letter-spacing: 0.04em; }
 .site-footer__ig {
+  /* 48px hit area; the visible 2rem circle is drawn by ::before */
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 3rem;
+  height: 3rem;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+.site-footer__ig::before {
+  content: '';
+  position: absolute;
+  inset: 0.5rem;
   border: 1px solid var(--hairline);
   border-radius: 9999px;
-  color: var(--text-muted);
-  transition: color 0.2s, border-color 0.2s;
+  transition: border-color 0.2s;
 }
+.site-footer__ig > svg { position: relative; }
+.site-footer__ig:hover::before,
+.site-footer__ig:focus-visible::before { border-color: var(--accent); }
 .site-footer__ig:hover,
 .site-footer__ig:focus-visible { color: var(--accent); border-color: var(--accent); }
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
+import { MotionConfig } from 'framer-motion'
 
 const DynamicNavbar = dynamic(() => import('@/components/Navbar'), {
   loading: () => null, // Navbar is position:fixed — no skeleton needed
@@ -49,13 +50,13 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   }, [])
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <div className="noise-overlay" aria-hidden="true" />
       <DynamicNavbar />
       {children}
       {isLoaded && typeof window !== 'undefined' && !document.querySelector('.whatsapp-fab') && (
         <WhatsAppButton />
       )}
-    </>
+    </MotionConfig>
   )
 }

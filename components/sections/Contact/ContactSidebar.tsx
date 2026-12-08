@@ -158,7 +158,7 @@ export default function ContactSidebar() {
                 className={`h-1 rounded-full transition-all duration-300 ${
                   index === currentTestimonial
                     ? 'w-6 bg-[var(--accent)]'
-                    : 'w-1 bg-gray-600'
+                    : 'w-1 bg-[var(--text-muted)] opacity-50'
                 }`}
               />
             ))}
