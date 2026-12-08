@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
+import { usePathname } from 'next/navigation'
 import { Language, translations } from '@/lib/translations'
 
 interface LanguageContextType {
@@ -26,13 +27,17 @@ function detectClientLanguage(): Language {
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  // First render must equal the server render ('es') or hydration mismatches
-  // on /en. The real language is applied right after hydration.
-  const [language, setLanguage] = useState<Language>('es')
+  // The pathname is available during static render and on the client, so the
+  // URL-derived language is identical on server and first client render.
+  // localStorage is only consulted after mount (effect) for non-/en URLs.
+  const pathname = usePathname()
+  const [language, setLanguage] = useState<Language>(
+    pathname?.startsWith('/en') ? 'en' : 'es'
+  )
 
   useEffect(() => {
     const detected = detectClientLanguage()
-    if (detected !== 'es') setLanguage(detected)
+    setLanguage((current) => (current === detected ? current : detected))
   }, [])
 
   // Update URL and persist preference when language changes
