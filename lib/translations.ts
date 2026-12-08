@@ -364,7 +364,7 @@ export const translations: Record<Language, Translations> = {
     nav: {
       sobreMi: 'Sobre mí',
       servicios: 'Servicios',
-      metodo: '¡Tenes que vivirlo!',
+      metodo: '¡Tenés que vivirlo!',
       testimonios: 'Testimonios',
       precios: 'Planes',
       sesionGratuita: 'Comenzar ahora',
@@ -437,12 +437,12 @@ export const translations: Record<Language, Translations> = {
 
     services: {
       badge: 'Servicios',
-      title: 'Deja de apagar incendios',
+      title: 'Dejá de apagar incendios',
       subtitle:
         'Cada organización es única. Yo adapto mis servicios a tus necesidades específicas, combinando frameworks probados con enfoque personalizado.',
       personalizedServices: 'Servicios Personalizados',
       viewMore: 'Ver más',
-      knowMore: '¿Queres saber más?',
+      knowMore: '¿Querés saber más?',
       startHere: 'Empezá por acá',
       items: {
         liderazgo: {
@@ -499,7 +499,7 @@ export const translations: Record<Language, Translations> = {
     },
 
     process: {
-      badge: '¡Tenes que vivirlo!',
+      badge: '¡Tenés que vivirlo!',
       title: 'Estos son mis 4 pasos hacia',
       title2: 'la transformación positiva',
       title3: '',
@@ -539,7 +539,7 @@ export const translations: Record<Language, Translations> = {
 
     pricing: {
       badge: 'Planes',
-      title: 'Encuentra tu',
+      title: 'Encontrá tu',
       title2: 'plan ideal',
       subtitle:
         'Cada plan está diseñado para diferentes necesidades. Yo te ayudo a encontrar cuál se adapta mejor a vos.',
@@ -556,7 +556,7 @@ export const translations: Record<Language, Translations> = {
             'Evaluación 360° inicial',
             'Plan de desarrollo personalizado',
             'Material y recursos exclusivos',
-            'Soporte por Whatsapp entre sesiones',
+            'Soporte por WhatsApp entre sesiones',
           ],
           cta: 'Comenzar ahora',
         },
@@ -617,8 +617,8 @@ export const translations: Record<Language, Translations> = {
       limitedSpotsText: 'este mes para acompañamiento personalizado',
       submitButton: 'AGENDA GRATIS TU SESIÓN',
       booking: {
-        title: 'Agenda tu sesión gratuita',
-        subtitle: 'Selecciona el horario que mejor te convenga y confirma en 2 minutos.',
+        title: 'Agendá tu sesión gratuita',
+        subtitle: 'Seleccioná el horario que mejor te convenga y confirmá en 2 minutos.',
         calendly: 'Agendar con Calendly',
         instantBooking: 'Agenda instantánea',
         instantBookingDesc: 'Sin esperas, confirmación inmediata',
@@ -642,7 +642,7 @@ export const translations: Record<Language, Translations> = {
         },
         servicio: {
           label: '¿Qué estás buscando? *',
-          placeholder: 'Selecciona una opción',
+          placeholder: 'Seleccioná una opción',
           options: {
             liderazgo: 'Coaching de Liderazgo',
             organizacional: 'Consultoría Organizacional',
@@ -653,7 +653,7 @@ export const translations: Record<Language, Translations> = {
         },
         mensaje: {
           label: 'Mensaje',
-          placeholder: 'Cuéntame más sobre tu situación...',
+          placeholder: 'Contame más sobre tu situación...',
         },
         submit: 'Enviar mensaje',
       },
@@ -737,7 +737,7 @@ export const translations: Record<Language, Translations> = {
       navLinks: {
         sobreMi: 'Sobre mí',
         servicios: 'Servicios',
-        metodo: '¡Tenes que vivirlo!',
+        metodo: '¡Tenés que vivirlo!',
         testimonios: 'Testimonios',
         precios: 'Planes',
         preguntasFrecuentes: 'Preguntas Frecuentes',
@@ -822,7 +822,7 @@ export const translations: Record<Language, Translations> = {
 
     whatsapp: {
       message:
-        'Hola! Quiero agendar una sesión gratuita de coaching. ¿Qué fechas y horarios tienes disponibles?',
+        'Hola! Quiero agendar una sesión gratuita de coaching. ¿Qué fechas y horarios tenés disponibles?',
       buttonText: 'Agendar por WhatsApp',
       ariaLabel: 'Agendar sesión por WhatsApp',
     },
@@ -936,7 +936,7 @@ export const translations: Record<Language, Translations> = {
       title2: 'to transforming',
       title3: 'organizations.',
       intro:
-        '<div style="line-height: 1.6; font-size: 0.85rem; max-width: 100%; overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; hyphens: auto; margin: 0; padding: 0 0.5rem; box-sizing: border-box; width: 100%;"><p style="margin-bottom: 1.2rem; max-width: 100%; overflow-wrap: break-word;"><span style="font-family: var(--font-modern); font-weight: 600; background: linear-gradient(135deg, #ff6b35, #f7931e, #ffcc00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 1rem; display: block; margin-bottom: 0.5rem;">I\'m Fernando Ferrari.</span></p><p style="margin-bottom: 1rem; max-width: 100%; overflow-wrap: break-word;"><span style="font-family: var(--font-modern); font-weight: 500; display: block;">I\'ve been in technology for over 20 years — from infrastructure and operations to strategic leadership and cultural transformation.</span></p><p style="margin-bottom: 1rem; max-width: 100%; overflow-wrap: break-word;"><span style="font-family: var(--font-modern); font-weight: 500; display: block;">I\'ve been technician, sysadmin, Tech Lead, CTO, Advanced Scrum Master, Product Owner, PM, Operations Director.</span></p><p style="margin-bottom: 1rem; max-width: 100%; overflow-wrap: break-word;"><span style="font-family: var(--font-modern); font-weight: 500; display: block;">I\'ve led teams in companies with more than <span style="color: var(--accent); font-weight: 700;">2500 people</span> as well as 4-person companies, helping startups scale without losing their identity.</span></p><p style="margin-bottom: 1rem; max-width: 100%; overflow-wrap: break-word;"><span style="font-family: var(--font-modern); font-weight: 500; display: block;">Today I am the CEO of <span style="color: var(--accent); font-weight: 700;">Nodok.AI</span>, where I lead AI projects, and have +10 years as an independent agile consultant.</span></p><p style="margin-top: 1.2rem; padding-left: 0.8rem; border-left: 3px solid var(--gold-primary); max-width: 100%; overflow-wrap: break-word;"><span style="font-family: var(--font-heading); font-style: italic; color: var(--text-primary); display: block;">I help you build <span style="font-weight: 700;">autonomous teams</span>, <span style="font-weight: 700;">scalable processes</span>, and a <span style="font-weight: 700;">culture that retains talent</span>.</span></p></div>',
+        '<div style="line-height: 1.6; font-size: 0.85rem; max-width: 100%; overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; hyphens: auto; margin: 0; padding: 0 0.5rem; box-sizing: border-box; width: 100%;"><p style="margin-bottom: 1.2rem; max-width: 100%; overflow-wrap: break-word;"><span style="font-family: var(--font-modern); font-weight: 600; background: linear-gradient(135deg, #ff6b35, #f7931e, #ffcc00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 1rem; display: block; margin-bottom: 0.5rem;">I\'m Fernando Ferrari.</span></p><p style="margin-bottom: 1rem; max-width: 100%; overflow-wrap: break-word;"><span style="font-family: var(--font-modern); font-weight: 500; display: block;">I\'ve been in technology for over 20 years — from infrastructure and operations to strategic leadership and cultural transformation.</span></p><p style="margin-bottom: 1rem; max-width: 100%; overflow-wrap: break-word;"><span style="font-family: var(--font-modern); font-weight: 500; display: block;">I\'ve been a technician, sysadmin, Tech Lead, manager, CTO, Advanced Scrum Master, Product Owner, PM, Operations Director.</span></p><p style="margin-bottom: 1rem; max-width: 100%; overflow-wrap: break-word;"><span style="font-family: var(--font-modern); font-weight: 500; display: block;">I\'ve led teams in companies with more than <span style="color: var(--accent); font-weight: 700;">2500 people</span> as well as 4-person companies, helping startups scale without losing their identity.</span></p><p style="margin-bottom: 1rem; max-width: 100%; overflow-wrap: break-word;"><span style="font-family: var(--font-modern); font-weight: 500; display: block;">Today I am the CEO of <span style="color: var(--accent); font-weight: 700;">Nodok.AI</span>, where I lead AI projects, and have +10 years as an independent agile consultant.</span></p><p style="margin-top: 1.2rem; padding-left: 0.8rem; border-left: 3px solid var(--gold-primary); max-width: 100%; overflow-wrap: break-word;"><span style="font-family: var(--font-heading); font-style: italic; color: var(--text-primary); display: block;">I help you build <span style="font-weight: 700;">autonomous teams</span>, <span style="font-weight: 700;">scalable processes</span>, and a <span style="font-weight: 700;">culture that retains talent</span>.</span></p></div>',
       approach: '',
       certificaciones: 'Verifiable international certifications',
       stats: {
@@ -972,7 +972,7 @@ export const translations: Record<Language, Translations> = {
         organizacional: {
           title: 'Organizational Consulting',
           description:
-            'For startups and companies that need to professionalize operations, adopt real agility, and build a culture that scales with the business. I accompany you in this process.',
+            'For startups and companies that need to professionalize operations, adopt real agility, and build a culture that scales with the business. I\'ll guide you through it.',
           benefits: [
             'Custom agile transformation',
             'Scalable process design',
@@ -1054,7 +1054,7 @@ export const translations: Record<Language, Translations> = {
       title: 'Find your',
       title2: 'ideal plan',
       subtitle: 'Each plan is designed for different needs. I help you find the best fit for you.',
-      consultPlan: 'Consult plan',
+      consultPlan: 'Ask about this plan',
       mostPopular: 'Most Popular',
       plans: {
         liderazgo: {
@@ -1067,7 +1067,7 @@ export const translations: Record<Language, Translations> = {
             'Initial 360° assessment',
             'Personalized development plan',
             'Exclusive materials and resources',
-            'Whatsapp support between sessions',
+            'WhatsApp support between sessions',
           ],
           cta: 'Get started now',
         },
@@ -1181,8 +1181,8 @@ export const translations: Record<Language, Translations> = {
 
     faq: {
       badge: 'Frequently Asked Questions',
-      title: 'Resolve your',
-      title2: 'doubts',
+      title: 'Your questions,',
+      title2: 'answered',
       items: [
         {
           question: 'Who is this service for?',

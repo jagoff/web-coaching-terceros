@@ -218,7 +218,7 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
 
           <motion.p variants={revealUp} className="lead-text mb-8 sm:mb-10" suppressHydrationWarning={true}>
             {displayLanguage === 'es'
-              ? 'Te acompaño a construir equipos autónomos, procesos que escalen, y una cultura que retenga y desafie al talento.'
+              ? 'Te acompaño a construir equipos autónomos, procesos que escalen, y una cultura que retenga y desafíe al talento.'
               : 'I help you build teams that work without you micromanaging, processes that scale, and a culture where people want to stay.'}
           </motion.p>
 
@@ -256,7 +256,7 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
                   : 'Learn about coaching method - Go to process section'
               }
             >
-              {displayLanguage === 'es' ? 'Conocé mi método ↓' : 'Know my method ↓'}
+              {displayLanguage === 'es' ? 'Conocé mi método ↓' : 'See my method ↓'}
             </motion.button>
           </motion.div>
         </motion.div>
