@@ -2,8 +2,8 @@
 
 import { useState, useEffect, useMemo, useCallback } from 'react'
 import { motion, PanInfo } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Star, Quote } from 'lucide-react'
-import { headerStagger, blurUp, dividerGrow } from '@/lib/animations'
+import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
+import { blurUp } from '@/lib/animations'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { haptics } from '@/lib/haptics'
 
@@ -130,217 +130,108 @@ export default function TestimonialsSimple() {
   )
 
   return (
-    <section
-      id="testimonios"
-      className="section section-dark"
-      style={{ position: 'relative', padding: '1rem 0.5rem' }}
-    >
-      <div className="container" style={{ maxWidth: '90%', padding: '0', margin: '0 auto' }}>
-        {/* Header */}
-        <motion.div
-          variants={headerStagger}
+    <section id="testimonios" className="section section-dark testimonials-section">
+      {/* Kicker */}
+      <div className="editorial-grid" style={{ marginBottom: '1.5rem' }}>
+        <div className="col-span-12">
+          <p className="kicker">
+            <span className="kicker__num">07</span> {language === 'es' ? 'Testimonios' : 'Testimonials'}
+          </p>
+        </div>
+      </div>
+      <hr className="rule" style={{ marginBottom: 'clamp(2rem, 5vw, 3rem)' }} />
+
+      {/* Heading */}
+      <div className="editorial-grid" style={{ marginBottom: 'clamp(2rem, 5vw, 3.5rem)' }}>
+        <motion.h2
+          id="titulo-testimonios"
+          variants={blurUp}
           initial="hidden"
           animate="visible"
-          className="text-center mb-8 md:mb-12 max-w-3xl mx-auto"
+          className="heading-xl col-span-8"
+          style={{ fontFamily: 'var(--font-heading)' }}
         >
-          <motion.div variants={blurUp} className="flex justify-center mb-6">
-            <span className="badge">{language === 'es' ? 'Testimonios' : 'Testimonials'}</span>
-          </motion.div>
-          <motion.h2
-            id="titulo-testimonios"
-            variants={blurUp}
-            className="heading-xl mb-4 text-center px-4"
-            style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(1.5rem, 5vw, 2.5rem)',
-              lineHeight: 1.2,
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-            }}
-          >
-            <span className="text-gradient">{t.testimonials.title}</span>
-          </motion.h2>
-          <motion.div variants={dividerGrow} className="divider-gold mt-6" />
-        </motion.div>
+          <span className="text-gradient">{t.testimonials.title}</span>
+        </motion.h2>
+      </div>
 
-        {/* Testimonial Carousel */}
-        <div
-          className="max-w-md mx-auto"
-          style={{ width: '100%', padding: '0 0.5rem', minHeight: '320px' }}
+      {/* Quote (8 cols) + attribution & controls (4 cols) */}
+      <div className="editorial-grid testimonials-grid">
+        <motion.figure
+          key={currentIndex}
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5 }}
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.2}
+          onDragEnd={handleDragEnd}
+          className="testimonial-card col-span-8 cursor-grab active:cursor-grabbing"
         >
-          <div className="relative" style={{ minHeight: '320px' }}>
-            {/* Testimonial Card */}
-            <motion.div
-              key={currentIndex}
-              initial={{ opacity: 0, x: 100 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -100 }}
-              transition={{ duration: 0.5 }}
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.2}
-              onDragEnd={handleDragEnd}
-              className="glass-card p-4 md:p-6 text-center cursor-grab active:cursor-grabbing relative"
-              style={{
-                minHeight: '160px',
-                height: 'auto',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'flex-start',
-                alignItems: 'center',
-              }}
-            >
-              {/* Rating - Centered */}
-              <div className="flex gap-1 mb-4 mt-2 justify-center flex-shrink-0">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    size={18}
-                    className={i < 4 ? 'fill-current' : ''}
-                    style={{ color: '#FFD700', flexShrink: 0 }}
-                  />
-                ))}
-              </div>
+          <blockquote suppressHydrationWarning>
+            <p className="testimonial-quote heading-lg" suppressHydrationWarning>
+              {currentTestimonial.quote}
+            </p>
+          </blockquote>
+        </motion.figure>
 
-              {/* Quote Icon */}
-              <div
-                className="flex justify-center mb-3 flex-shrink-0"
-                style={{ marginTop: '-0.5rem' }}
-              >
-                <Quote
-                  size={32}
-                  style={{ color: 'var(--gold-primary)', flexShrink: 0 }}
-                  aria-hidden="true"
-                />
-              </div>
-
-              {/* Quote */}
-              <blockquote
-                className="mb-5 text-center px-4 md:px-6 flex-grow"
-                suppressHydrationWarning
-              >
-                <p
-                  className="text-xs md:text-sm mb-4 mx-auto"
-                  style={{
-                    color: 'var(--text-secondary)',
-                    textAlign: 'center',
-                    lineHeight: '1.6',
-                    maxWidth: '100%',
-                    wordWrap: 'break-word',
-                    overflowWrap: 'break-word',
-                    hyphens: 'auto',
-                    fontSize: 'calc(0.7rem - 2pt)',
-                  }}
-                  suppressHydrationWarning
-                >
-                  "{currentTestimonial.quote}"
-                </p>
-              </blockquote>
-
-              {/* Author */}
-              <div className="flex flex-col items-center justify-center flex-shrink-0">
-                <div className="text-center">
-                  <h3
-                    className="font-semibold text-lg"
-                    style={{
-                      color: 'var(--text-primary)',
-                      wordWrap: 'break-word',
-                      overflowWrap: 'break-word',
-                      maxWidth: '100%',
-                    }}
-                    suppressHydrationWarning
-                  >
-                    {currentTestimonial.name}
-                  </h3>
-                  <p
-                    className="text-sm"
-                    style={{
-                      color: 'var(--text-muted)',
-                      wordWrap: 'break-word',
-                      overflowWrap: 'break-word',
-                      maxWidth: '100%',
-                    }}
-                    suppressHydrationWarning
-                  >
-                    {currentTestimonial.role}
-                  </p>
-                  <p
-                    className="text-xs"
-                    style={{
-                      color: 'var(--text-muted)',
-                      wordWrap: 'break-word',
-                      overflowWrap: 'break-word',
-                      maxWidth: '100%',
-                    }}
-                    suppressHydrationWarning
-                  >
-                    {currentTestimonial.company}
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Navigation */}
-            <div className="flex justify-between items-center mt-8 mb-4">
-              <button
-                onClick={goToPrevious}
-                className="p-3 rounded-full"
-                style={{
-                  background: 'linear-gradient(135deg, #7C6BC4 0%, #C87B5A 50%, #FF6B35 100%)',
-                  boxShadow: '0 4px 12px rgba(124, 107, 196, 0.3)',
-                  border: '2px solid rgba(255, 255, 255, 0.1)',
-                }}
-                aria-label="Previous testimonial"
-                suppressHydrationWarning
-              >
-                <ChevronLeft
-                  size={24}
-                  className="text-white"
-                  style={{
-                    filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.3))',
-                  }}
-                  suppressHydrationWarning
-                />
-              </button>
-
-              {/* Dots Indicator */}
-              <div className="flex gap-2">
-                {testimonials.map((testimonial, index) => (
-                  <button
-                    key={`testimonial-dot-${testimonial.name}-${index}`}
-                    onClick={() => setCurrentIndex(index)}
-                    className={`w-2 h-2 rounded-full transition-all ${
-                      index === currentIndex ? 'bg-gold-primary' : 'bg-text-muted opacity-50'
-                    }`}
-                    aria-label={`Go to testimonial ${index + 1}`}
-                  />
-                ))}
-              </div>
-
-              <button
-                onClick={goToNext}
-                className="p-3 rounded-full"
-                style={{
-                  background: 'linear-gradient(135deg, #7C6BC4 0%, #C87B5A 50%, #FF6B35 100%)',
-                  boxShadow: '0 4px 12px rgba(124, 107, 196, 0.3)',
-                  border: '2px solid rgba(255, 255, 255, 0.1)',
-                }}
-                aria-label="Next testimonial"
-                suppressHydrationWarning
-              >
-                <ChevronRight
-                  size={24}
-                  className="text-white"
-                  style={{
-                    filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.3))',
-                  }}
-                  suppressHydrationWarning
-                />
-              </button>
-            </div>
+        <aside className="testimonial-meta col-span-4">
+          <div className="testimonial-stars" role="img" aria-label="4 / 5">
+            {[...Array(5)].map((_, i) => (
+              <Star
+                key={i}
+                size={18}
+                fill={i < 4 ? 'currentColor' : 'none'}
+                style={{ color: 'var(--accent)', flexShrink: 0 }}
+                aria-hidden="true"
+              />
+            ))}
           </div>
-        </div>
+
+          <div suppressHydrationWarning>
+            <p className="testimonial-meta__name" suppressHydrationWarning>
+              {currentTestimonial.name}
+            </p>
+            <p className="eyebrow" suppressHydrationWarning>
+              {currentTestimonial.role}
+            </p>
+            <p className="testimonial-meta__company" suppressHydrationWarning>
+              {currentTestimonial.company}
+            </p>
+          </div>
+
+          <div className="testimonial-controls">
+            <button
+              onClick={goToPrevious}
+              className="testimonial-nav"
+              aria-label="Previous testimonial"
+              suppressHydrationWarning
+            >
+              <ChevronLeft size={22} aria-hidden="true" />
+            </button>
+
+            <div className="flex gap-2">
+              {testimonials.map((testimonial, index) => (
+                <button
+                  key={`testimonial-dot-${testimonial.name}-${index}`}
+                  onClick={() => setCurrentIndex(index)}
+                  className="testimonial-dot"
+                  aria-current={index === currentIndex}
+                  aria-label={`Go to testimonial ${index + 1}`}
+                />
+              ))}
+            </div>
+
+            <button
+              onClick={goToNext}
+              className="testimonial-nav"
+              aria-label="Next testimonial"
+              suppressHydrationWarning
+            >
+              <ChevronRight size={22} aria-hidden="true" />
+            </button>
+          </div>
+        </aside>
       </div>
     </section>
   )

@@ -173,3 +173,29 @@ test('results respeta prefers-reduced-motion (valor final directo)', async ({ pa
   // Un-reduced the count-up takes ~2s; reduced must show the final value almost at once.
   await expect(stat).toHaveText('+20', { timeout: 800 })
 })
+
+test('testimonials (es): kicker 07 + cita en Fraunces itálica', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.kicker__num', { hasText: '07' }).first()).toBeVisible()
+  const quote = page.locator('.testimonial-quote').first()
+  await quote.scrollIntoViewIfNeeded()
+  const style = await quote.evaluate(el => {
+    const cs = getComputedStyle(el)
+    return { family: cs.fontFamily.toLowerCase(), fontStyle: cs.fontStyle }
+  })
+  expect(style.family).toContain('fraunces')
+  expect(style.fontStyle).toBe('italic')
+})
+test('testimonials (en): kicker 07', async ({ page }) => {
+  await page.goto('/en')
+  await expect(page.locator('.kicker__num', { hasText: '07' }).first()).toBeVisible()
+})
+test('testimonials: estrellas y controles sin violeta ni celeste', async ({ page }) => {
+  await page.goto('/')
+  const section = page.locator('#testimonios')
+  await section.scrollIntoViewIfNeeded()
+  const html = await section.evaluate(el => el.outerHTML.toLowerCase())
+  expect(html).not.toContain('7c6bc4')
+  expect(html).not.toContain('124, 107, 196')
+  expect(html).not.toContain('#ffd700')
+})

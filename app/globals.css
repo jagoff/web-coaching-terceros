@@ -17,6 +17,7 @@
 @import "../styles/components/clients.css";
 @import "../styles/components/process.css";
 @import "../styles/components/results.css";
+@import "../styles/components/testimonials.css";
 
 @tailwind base;
 
@@ -733,13 +734,14 @@ p {
 }
 
 .testimonial-card::before {
-  content: '';
+  content: '\201C';
   position: absolute;
   top: 1.5rem;
   left: 2rem;
   font-family: var(--font-heading);
   font-size: 5rem;
   line-height: 1;
+  color: var(--accent);
   pointer-events: none;
 }
 
@@ -752,7 +754,7 @@ p {
 .stars {
   display: flex;
   gap: 2px;
-  color: #87CEEB; /* Celeste claro */
+  color: var(--accent);
 }
 
 /* ============================================================
