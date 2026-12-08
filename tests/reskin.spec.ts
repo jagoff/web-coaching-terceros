@@ -257,3 +257,32 @@ test('faq (en): kicker 09 y sin violeta', async ({ page }) => {
   expect(html).not.toContain('124, 107, 196')
   expect(html).not.toContain('7c6bc4')
 })
+
+test('contact (es): kicker 10, wizard y sello footer', async ({ page }) => {
+  await page.goto('/')
+  const contact = page.locator('#contacto, [data-section="contact"]').first()
+  await contact.scrollIntoViewIfNeeded()
+  await expect(page.locator('.kicker__num', { hasText: '10' }).first()).toBeVisible()
+  // sello nano footer (logo/copyright) dentro de contact
+  await expect(contact.getByText(/©|ELEVA/i).first()).toBeVisible()
+  // wizard: paso 1 acepta nombre y avanza
+  const nombre = contact.locator('input[type="text"]').first()
+  await nombre.fill('Test Persona')
+  await nombre.press('Enter')
+  await expect(contact.locator('input[type="email"]')).toBeVisible()
+  // sin violeta residual en el contact
+  const html = await contact.evaluate(el => el.outerHTML.toLowerCase())
+  expect(html).not.toContain('7c6bc4')
+  expect(html).not.toContain('124, 107, 196')
+})
+
+test('contact (es): la pagina no salta al fondo al cargar (sin autoFocus en paso 1)', async ({ page }) => {
+  await page.goto('/')
+  await page.waitForTimeout(1500)
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
+})
+
+test('contact (en): kicker 10', async ({ page }) => {
+  await page.goto('/en')
+  await expect(page.locator('.kicker__num', { hasText: '10' }).first()).toBeVisible()
+})

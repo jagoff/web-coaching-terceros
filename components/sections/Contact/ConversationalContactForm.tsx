@@ -289,12 +289,12 @@ export default function ConversationalContactForm() {
                   style={{
                     background:
                       step >= s
-                        ? 'linear-gradient(135deg, #FF6B35 0%, #FF8555 100%)'
-                        : 'rgba(255, 255, 255, 0.05)',
+                        ? 'var(--accent)'
+                        : 'var(--bg-surface)',
                     border:
                       step >= s
-                        ? '2px solid rgba(255, 107, 53, 0.3)'
-                        : '2px solid rgba(255, 255, 255, 0.1)',
+                        ? '2px solid color-mix(in srgb, var(--accent) 30%, transparent)'
+                        : '2px solid var(--hairline)',
                   }}
                 >
                   {step > s ? (
@@ -310,8 +310,8 @@ export default function ConversationalContactForm() {
                   style={{
                     background:
                       step > s
-                        ? 'linear-gradient(90deg, #FF6B35 0%, #FF8555 100%)'
-                        : 'rgba(255, 255, 255, 0.1)',
+                        ? 'var(--accent)'
+                        : 'var(--hairline)',
                   }}
                 />
               )}
@@ -322,24 +322,13 @@ export default function ConversationalContactForm() {
 
       {/* Form Container */}
       <motion.div
-        className="relative rounded-3xl overflow-hidden"
+        className="relative contact-form__panel overflow-hidden"
         style={{
-          background: 'rgba(255, 255, 255, 0.03)',
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
-          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)',
+          background: 'var(--bg-secondary)',
+          border: '1px solid var(--hairline)',
           minHeight: '400px',
         }}
       >
-        {/* Gradient overlay */}
-        <div
-          className="absolute inset-0 opacity-30 pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(135deg, rgba(255, 107, 53, 0.05) 0%, rgba(124, 107, 196, 0.05) 100%)',
-          }}
-        />
 
         <div className="relative z-10 p-8 md:p-10">
           <AnimatePresence mode="wait">
@@ -353,17 +342,12 @@ export default function ConversationalContactForm() {
               {/* Step Title */}
               <div className="mb-8">
                 <h3
-                  className="text-2xl md:text-3xl font-bold mb-2"
-                  style={{
-                    background: 'linear-gradient(135deg, #FF6B35 0%, #C87B5A 50%, #7C6BC4 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text',
-                  }}
+                  className="text-2xl md:text-3xl mb-2 cf-title"
+                  style={{ fontFamily: 'var(--font-heading)', color: 'var(--text-primary)' }}
                 >
                   {getStepTitle()}
                 </h3>
-                <p className="text-gray-400 text-sm md:text-base">{getStepSubtitle()}</p>
+                <p className="cf-muted text-sm md:text-base">{getStepSubtitle()}</p>
               </div>
 
               {/* Step Content */}
@@ -376,12 +360,12 @@ export default function ConversationalContactForm() {
                       onChange={e => setFormData(prev => ({ ...prev, nombre: e.target.value }))}
                       onKeyPress={e => e.key === 'Enter' && handleNext()}
                       placeholder={es ? 'Tu nombre completo' : 'Your full name'}
-                      className="w-full px-4 py-4 rounded-md text-white placeholder-gray-500 transition-all duration-300 focus:outline-none"
+                      className="w-full px-4 py-4 rounded-md cf-ink cf-placeholder transition-all duration-300 focus:outline-none"
                       style={{
-                        background: 'rgba(255, 255, 255, 0.05)',
+                        background: 'var(--bg-surface)',
                         border: errors.nombre
-                          ? '2px solid #ef4444'
-                          : '2px solid rgba(255, 255, 255, 0.1)',
+                          ? '2px solid var(--accent-mark)'
+                          : '2px solid var(--hairline)',
                         fontSize: '1rem',
                       }}
                     />
@@ -389,7 +373,7 @@ export default function ConversationalContactForm() {
                       <motion.p
                         initial={{ opacity: 0, y: -5 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-red-400 text-sm mt-2 ml-1"
+                        className="cf-error text-sm mt-2 ml-1"
                       >
                         {errors.nombre}
                       </motion.p>
@@ -398,7 +382,7 @@ export default function ConversationalContactForm() {
                     <motion.p
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      className="text-gray-500 text-sm mt-6 ml-1"
+                      className="cf-muted text-sm mt-6 ml-1"
                     >
                       {getHelperText()}
                     </motion.p>
@@ -415,12 +399,12 @@ export default function ConversationalContactForm() {
                       onChange={e => setFormData(prev => ({ ...prev, email: e.target.value }))}
                       onKeyPress={e => e.key === 'Enter' && handleNext()}
                       placeholder="email@ejemplo.com"
-                      className="w-full px-4 py-4 rounded-md text-white placeholder-gray-500 transition-all duration-300 focus:outline-none"
+                      className="w-full px-4 py-4 rounded-md cf-ink cf-placeholder transition-all duration-300 focus:outline-none"
                       style={{
-                        background: 'rgba(255, 255, 255, 0.05)',
+                        background: 'var(--bg-surface)',
                         border: errors.email
-                          ? '2px solid #ef4444'
-                          : '2px solid rgba(255, 255, 255, 0.1)',
+                          ? '2px solid var(--accent-mark)'
+                          : '2px solid var(--hairline)',
                         fontSize: '1rem',
                       }}
                       autoFocus
@@ -429,7 +413,7 @@ export default function ConversationalContactForm() {
                       <motion.p
                         initial={{ opacity: 0, y: -5 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-red-400 text-sm mt-2 ml-1"
+                        className="cf-error text-sm mt-2 ml-1"
                       >
                         {errors.email}
                       </motion.p>
@@ -440,7 +424,7 @@ export default function ConversationalContactForm() {
                       animate={{ opacity: 1 }}
                       className="mt-3 space-y-2"
                     >
-                      <p className="text-gray-500 text-sm mt-6 ml-1">{getHelperText()}</p>
+                      <p className="cf-muted text-sm mt-6 ml-1">{getHelperText()}</p>
                       {getPrivacyNotice() && (
                         <p className="text-blue-400 text-xs ml-1 flex items-center gap-1">
                           {getPrivacyNotice()}
@@ -455,7 +439,7 @@ export default function ConversationalContactForm() {
                 <div className="space-y-6">
                   {/* Design for Generative Variability: Multiple outputs visualization */}
                   <div className="mb-6">
-                    <p className="text-sm text-gray-400 mb-3">
+                    <p className="text-sm cf-muted mb-3">
                       {es
                         ? 'Cada desafío abre una conversación diferente. Explora las opciones:'
                         : 'Each challenge opens a different conversation. Explore the options:'}
@@ -471,42 +455,42 @@ export default function ConversationalContactForm() {
                         <motion.button
                           key={challenge.value}
                           onClick={() => handleChallengeSelect(challenge.value)}
-                          className="relative group text-left p-5 rounded-2xl transition-all duration-300"
+                          className="relative group text-left p-5 rounded-md transition-all duration-300"
                           style={{
                             background: isSelected
-                              ? 'linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, rgba(255, 107, 53, 0.15) 100%)'
-                              : 'rgba(255, 255, 255, 0.04)',
+                              ? 'color-mix(in srgb, var(--accent) 20%, transparent)'
+                              : 'var(--bg-surface)',
                             border: isSelected
-                              ? '2px solid rgba(255, 107, 53, 0.5)'
-                              : '2px solid rgba(255, 255, 255, 0.1)',
+                              ? '2px solid color-mix(in srgb, var(--accent) 50%, transparent)'
+                              : '2px solid var(--hairline)',
                             boxShadow: isSelected
-                              ? '0 8px 32px rgba(255, 107, 53, 0.15)'
+                              ? '0 8px 32px color-mix(in srgb, var(--accent) 15%, transparent)'
                               : '0 4px 16px rgba(0, 0, 0, 0.1)',
                           }}
                           whileHover={{
                             scale: 1.02,
                             boxShadow: isSelected
-                              ? '0 12px 40px rgba(255, 107, 53, 0.2)'
+                              ? '0 12px 40px color-mix(in srgb, var(--accent) 20%, transparent)'
                               : '0 8px 24px rgba(0, 0, 0, 0.15)',
                           }}
                           whileTap={{ scale: 0.98 }}
                         >
                           <div className="flex items-center gap-4">
                             <div
-                              className="p-3 rounded-xl flex-shrink-0"
+                              className="p-3 rounded-md flex-shrink-0"
                               style={{
                                 background: isSelected
-                                  ? 'linear-gradient(135deg, rgba(255, 107, 53, 0.3) 0%, rgba(255, 107, 53, 0.2) 100%)'
-                                  : 'rgba(255, 255, 255, 0.08)',
+                                  ? 'color-mix(in srgb, var(--accent) 30%, transparent)'
+                                  : 'var(--bg-surface)',
                                 border: isSelected
-                                  ? '1px solid rgba(255, 107, 53, 0.4)'
-                                  : '1px solid rgba(255, 255, 255, 0.15)',
+                                  ? '1px solid color-mix(in srgb, var(--accent) 40%, transparent)'
+                                  : '1px solid var(--hairline)',
                               }}
                             >
-                              <Icon size={24} className="text-white" />
+                              <Icon size={24} className="cf-ink" />
                             </div>
                             <div className="flex-1">
-                              <span className="text-white font-semibold text-lg block">
+                              <span className="cf-ink font-semibold text-lg block">
                                 {challenge.label}
                               </span>
                               {/* Design for Generative Variability: Show conversation path preview */}
@@ -518,8 +502,8 @@ export default function ConversationalContactForm() {
                                 }}
                                 className="overflow-hidden"
                               >
-                                <div className="text-sm text-gray-400 mt-2 space-y-1">
-                                  <p className="text-xs text-purple-300">
+                                <div className="text-sm cf-muted mt-2 space-y-1">
+                                  <p className="text-xs cf-muted">
                                     {getConversationPath(challenge.value)}
                                   </p>
                                 </div>
@@ -528,7 +512,7 @@ export default function ConversationalContactForm() {
                                 <motion.span
                                   initial={{ opacity: 0, y: -5 }}
                                   animate={{ opacity: 1, y: 0 }}
-                                  className="text-sm text-gray-400 block mt-1"
+                                  className="text-sm cf-muted block mt-1"
                                 >
                                   {es
                                     ? 'Seleccionado - listo para enviar'
@@ -546,8 +530,8 @@ export default function ConversationalContactForm() {
                                 <div
                                   className="w-8 h-8 rounded-full flex items-center justify-center"
                                   style={{
-                                    background: 'linear-gradient(135deg, #FF6B35 0%, #FF8555 100%)',
-                                    boxShadow: '0 4px 12px rgba(255, 107, 53, 0.3)',
+                                    background: 'var(--accent)',
+                                    boxShadow: '0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent)',
                                   }}
                                 >
                                   <CheckCircle2 size={20} className="text-white" />
@@ -568,13 +552,13 @@ export default function ConversationalContactForm() {
                       className="relative"
                     >
                       <div
-                        className="p-4 rounded-xl"
+                        className="p-4 rounded-md"
                         style={{
-                          background: 'rgba(255, 255, 255, 0.02)',
-                          border: '1px solid rgba(255, 255, 255, 0.08)',
+                          background: 'var(--bg-surface)',
+                          border: '1px solid var(--hairline)',
                         }}
                       >
-                        <p className="text-sm text-gray-400 mb-3">
+                        <p className="text-sm cf-muted mb-3">
                           {es
                             ? 'Cuéntame más sobre tu desafío personalizado:'
                             : 'Tell me more about your custom challenge:'}
@@ -590,12 +574,12 @@ export default function ConversationalContactForm() {
                               : 'Describe your specific situation...'
                           }
                           rows={4}
-                          className="w-full p-4 pt-5 rounded-md text-white placeholder-gray-500 resize-none transition-all duration-300 focus:outline-none"
+                          className="w-full p-4 pt-5 rounded-md cf-ink cf-placeholder resize-none transition-all duration-300 focus:outline-none"
                           style={{
-                            background: 'rgba(255, 255, 255, 0.05)',
+                            background: 'var(--bg-surface)',
                             border: errors.mensaje
-                              ? '2px solid #ef4444'
-                              : '2px solid rgba(255, 255, 255, 0.1)',
+                              ? '2px solid var(--accent-mark)'
+                              : '2px solid var(--hairline)',
                             fontSize: '1rem',
                           }}
                           autoFocus
@@ -604,7 +588,7 @@ export default function ConversationalContactForm() {
                           <motion.p
                             initial={{ opacity: 0, y: -5 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="text-red-400 text-sm mt-2 ml-1"
+                            className="cf-error text-sm mt-2 ml-1"
                           >
                             {errors.mensaje}
                           </motion.p>
@@ -613,7 +597,7 @@ export default function ConversationalContactForm() {
                         <motion.p
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
-                          className="text-gray-500 text-sm mt-3"
+                          className="cf-muted text-sm mt-3"
                         >
                           {es
                             ? '💡 Cuantos más detalles compartas, mejor podré ayudarte.'
@@ -627,16 +611,16 @@ export default function ConversationalContactForm() {
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="mt-6 p-3 rounded-lg bg-purple-500/10 border border-purple-500/20"
+                    className="mt-6 p-3 rounded-lg cf-note"
                   >
-                    <p className="text-xs text-purple-300">{getVariabilityExplanation()}</p>
+                    <p className="text-xs cf-muted">{getVariabilityExplanation()}</p>
                   </motion.div>
 
                   {errors.desafio && (
                     <motion.p
                       initial={{ opacity: 0, y: -5 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="text-red-400 text-sm ml-1"
+                      className="cf-error text-sm ml-1"
                     >
                       {errors.desafio}
                     </motion.p>
@@ -653,9 +637,9 @@ export default function ConversationalContactForm() {
                     >
                       <Loader2
                         className="w-16 h-16 mx-auto mb-4 animate-spin"
-                        style={{ color: '#FF6B35' }}
+                        style={{ color: 'var(--accent)' }}
                       />
-                      <p className="text-gray-400">
+                      <p className="cf-muted">
                         {es ? 'Enviando tu mensaje...' : 'Sending your message...'}
                       </p>
                     </motion.div>
@@ -669,21 +653,21 @@ export default function ConversationalContactForm() {
                       <div
                         className="w-20 h-20 mx-auto mb-6 rounded-full flex items-center justify-center"
                         style={{
-                          background: 'linear-gradient(135deg, #10b981 0%, #14b8a6 100%)',
+                          background: 'var(--accent)',
                         }}
                       >
                         <CheckCircle2 className="w-10 h-10 text-white" />
                       </div>
-                      <p className="text-lg text-gray-300 mb-6">
+                      <p className="text-lg cf-muted mb-6">
                         {es
                           ? '¡Gracias por contactarme! Revisaré tu mensaje y te responderé pronto.'
                           : 'Thanks for reaching out! I will review your message and get back to you soon.'}
                       </p>
                       <button
                         onClick={resetForm}
-                        className="px-6 py-3 rounded-xl font-medium text-white transition-all duration-300"
+                        className="px-6 py-3 rounded-md font-medium text-white transition-all duration-300"
                         style={{
-                          background: 'linear-gradient(135deg, #FF6B35 0%, #FF8555 100%)',
+                          background: 'var(--accent)',
                         }}
                       >
                         {es ? 'Enviar otro mensaje' : 'Send another message'}
@@ -699,22 +683,22 @@ export default function ConversationalContactForm() {
                       <div
                         className="w-20 h-20 mx-auto mb-6 rounded-full flex items-center justify-center"
                         style={{
-                          background: 'rgba(239, 68, 68, 0.2)',
-                          border: '2px solid rgba(239, 68, 68, 0.4)',
+                          background: 'color-mix(in srgb, var(--accent-mark) 20%, transparent)',
+                          border: '2px solid var(--accent-mark)',
                         }}
                       >
                         <span className="text-4xl">😔</span>
                       </div>
-                      <p className="text-lg text-gray-300 mb-6">
+                      <p className="text-lg cf-muted mb-6">
                         {es
                           ? 'Hubo un problema al enviar tu mensaje. Por favor, intenta nuevamente.'
                           : 'There was a problem sending your message. Please try again.'}
                       </p>
                       <button
                         onClick={() => setStep(1)}
-                        className="px-6 py-3 rounded-xl font-medium text-white transition-all duration-300"
+                        className="px-6 py-3 rounded-md font-medium text-white transition-all duration-300"
                         style={{
-                          background: 'linear-gradient(135deg, #FF6B35 0%, #FF8555 100%)',
+                          background: 'var(--accent)',
                         }}
                       >
                         {es ? 'Intentar de nuevo' : 'Try again'}

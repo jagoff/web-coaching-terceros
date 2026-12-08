@@ -27,12 +27,7 @@ export default function Footer() {
   return (
     <footer
       role="contentinfo"
-      style={{
-        borderTop: '1px solid var(--dark-border)',
-        background: 'var(--bg-primary)',
-        paddingTop: 'clamp(1rem, 2vw, 1.5rem)',
-        paddingBottom: 'clamp(1rem, 2vw, 1.5rem)',
-      }}
+      className="site-footer"
     >
       <div
         className="container flex flex-col sm:flex-row items-center justify-end gap-4"
@@ -74,14 +69,13 @@ export default function Footer() {
           {/* Logo */}
           <div className="flex items-center gap-1.5 flex-shrink-0">
             <span
-              className="text-gradient font-black tracking-tight"
-              style={{ fontFamily: 'var(--font-heading)', fontSize: '1rem' }}
+              className="site-footer__logo"
+              style={{ fontFamily: 'var(--font-heading)' }}
             >
               ELEVA
             </span>
             <span
-              className="text-xs font-semibold uppercase tracking-widest"
-              style={{ color: 'var(--text-muted)', paddingBottom: '1px' }}
+              className="site-footer__tag"
             >
               <NoSSR fallback="CONSULTORIA">
                 {language === 'es' ? 'CONSULTORIA' : 'CONSULTING'}
@@ -90,8 +84,7 @@ export default function Footer() {
           </div>
 
           <span
-            className="text-xs"
-            style={{ color: 'var(--text-muted)', whiteSpace: 'nowrap' }}
+            className="site-footer__copy"
             suppressHydrationWarning
           >
             © 2026
@@ -102,20 +95,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram de ELEVA Consultoria"
-            className="w-8 h-8 rounded-full flex items-center justify-center transition-all"
-            style={{
-              background: 'rgba(124,107,196,0.1)',
-              border: '1px solid var(--gold-border)',
-              color: 'var(--gold-primary)',
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.background = 'rgba(124,107,196,0.2)'
-              e.currentTarget.style.transform = 'scale(1.1)'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.background = 'rgba(124,107,196,0.1)'
-              e.currentTarget.style.transform = 'scale(1)'
-            }}
+            className="site-footer__ig"
           >
             <Instagram size={14} aria-hidden="true" />
           </a>

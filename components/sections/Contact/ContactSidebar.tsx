@@ -78,7 +78,7 @@ export default function ContactSidebar() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
         className="glass-card p-6 relative overflow-hidden"
-        whileHover={{ y: -3, boxShadow: '0 12px 40px rgba(124,107,196,0.15)' }}
+        whileHover={{ y: -3, boxShadow: '0 12px 40px color-mix(in srgb, var(--accent) 15%, transparent)' }}
         transition={{ type: 'spring', stiffness: 300, damping: 20 }}
       >
         {/* Ambient gold halo */}
@@ -157,7 +157,7 @@ export default function ContactSidebar() {
                 key={index}
                 className={`h-1 rounded-full transition-all duration-300 ${
                   index === currentTestimonial
-                    ? 'w-6 bg-gradient-to-r from-yellow-400 to-orange-500'
+                    ? 'w-6 bg-[var(--accent)]'
                     : 'w-1 bg-gray-600'
                 }`}
               />
@@ -174,15 +174,15 @@ export default function ContactSidebar() {
         className="glass-card p-6 relative overflow-hidden"
         style={{
           background:
-            'linear-gradient(135deg, rgba(124,107,196,0.12) 0%, rgba(200,123,90,0.08) 100%)',
-          border: '1px solid rgba(124,107,196,0.3)',
+            'color-mix(in srgb, var(--accent) 8%, transparent)',
+          border: '1px solid var(--hairline)',
         }}
       >
-        {/* Ambient violet glow */}
+        {/* Ambient accent glow */}
         <div
           className="absolute -top-12 -right-12 w-32 h-32 rounded-full pointer-events-none"
           style={{
-            background: 'radial-gradient(circle, rgba(124,107,196,0.15) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, color-mix(in srgb, var(--accent) 15%, transparent) 0%, transparent 70%)',
           }}
         />
 
