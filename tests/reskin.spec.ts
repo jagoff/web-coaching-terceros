@@ -281,11 +281,18 @@ test('contact (es): kicker 10, wizard y sello footer', async ({ page }) => {
   expect(html).not.toContain('124, 107, 196')
 })
 
-test('contact (es): la pagina no salta al fondo al cargar (sin autoFocus en paso 1)', async ({ page }) => {
-  await page.goto('/')
-  await page.waitForTimeout(1500)
-  expect(await page.evaluate(() => window.scrollY)).toBe(0)
-})
+for (const route of ['/', '/en']) {
+  test(`contact (${route}): la pagina no salta al fondo al cargar (sin autoFocus en paso 1)`, async ({ page }) => {
+    await page.goto(route)
+    // Wait for the wizard to be hydrated (React props attached) instead of a fixed delay
+    await page.waitForFunction(() => {
+      const el = document.querySelector('#contacto input[type="text"], [data-section="contact"] input[type="text"]')
+      return !!el && Object.keys(el).some(k => k.startsWith('__reactProps$'))
+    })
+    await page.waitForTimeout(500) // grace period for a late focus() call
+    expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  })
+}
 
 test('contact (en): kicker 10', async ({ page }) => {
   await page.goto('/en')

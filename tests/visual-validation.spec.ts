@@ -20,16 +20,16 @@ test.describe('Visual Validation - Complete Site Check', () => {
     await page.waitForTimeout(hydrationWait); // Wait for hydration to complete
   });
 
-  test('CTA buttons exist and have orange color', async ({ page, isMobile }) => {
+  test('CTA buttons exist and use the terracotta accent', async ({ page, isMobile }) => {
     // Mobile needs more time for button hydration
     const timeout = isMobile ? 10000 : 7000;
-    await page.waitForSelector('.btn-primary, .btn-hero-primary', { state: 'visible', timeout });
+    await page.locator('.btn-primary:visible, .btn-hero-primary:visible').first().waitFor({ state: 'visible', timeout });
     
     // Wait a bit more for CSS to fully apply
     await page.waitForTimeout(1000);
     
     // Check for both btn-primary and btn-hero-primary classes
-    const primaryButton = page.locator('.btn-primary, .btn-hero-primary').first();
+    const primaryButton = page.locator('.btn-primary:visible, .btn-hero-primary:visible').first();
     const buttonCount = await primaryButton.count();
     expect(buttonCount).toBeGreaterThan(0);
     
@@ -40,12 +40,17 @@ test.describe('Visual Validation - Complete Site Check', () => {
     
     console.log('🔍 CTA button color detected:', backgroundColor);
     
-    // Check for orange colors (RGB values for orange variations)
-    const hasOrange = backgroundColor.includes('255') && 
-                     (backgroundColor.includes('107') || backgroundColor.includes('133') || backgroundColor.includes('85') || backgroundColor.includes('69'));
-    
-    expect(hasOrange).toBeTruthy();
-    console.log('✅ CTA button has orange color');
+    // Reskin: the single accent is terracotta (--cta-primary), not the old orange
+    const ctaToken = await page.evaluate(() => {
+      const probe = document.createElement('span');
+      probe.style.color = 'var(--cta-primary)';
+      document.body.appendChild(probe);
+      const resolved = getComputedStyle(probe).color;
+      probe.remove();
+      return resolved;
+    });
+    expect(backgroundColor).toBe(ctaToken);
+    console.log('✅ CTA button uses the terracotta accent');
   });
 
   test('stats count is correct', async ({ page, isMobile }) => {
@@ -185,7 +190,7 @@ test.describe('Visual Validation - Complete Site Check', () => {
     expect(instagramLink).toBe(1);
 
     // Logo brand mark should be present
-    const logoText = await page.locator('footer .text-gradient').count();
+    const logoText = await page.locator('footer .site-footer__logo').count();
     expect(logoText).toBeGreaterThan(0);
 
     console.log('✅ Mobile responsive layout correct');
