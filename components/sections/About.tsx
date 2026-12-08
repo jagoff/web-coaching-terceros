@@ -82,17 +82,6 @@ export default function About() {
     setButtonPosition(Math.floor(Math.random() * (credentials.length + 1)))
   }, [])
 
-  // Pull-quote: the exact closing line already present (and already visually set
-  // apart via border-left/italic) inside t.about.intro's dangerouslySetInnerHTML
-  // markup, repeated here as a standalone magazine callout — standard editorial
-  // practice (a pull-quote excerpts the body copy, it doesn't invent new copy).
-  // Hardcoded per-language like the YouTube title below: translations.ts copy
-  // itself is never touched.
-  const pullQuote =
-    language === 'es'
-      ? 'Te acompaño a construir equipos autónomos, procesos que escalen, y una cultura que retenga y desafíe al talento.'
-      : 'I help you build autonomous teams, scalable processes, and a culture that retains talent.'
-
   return (
     <section
       id="sobre-mi"
@@ -184,7 +173,7 @@ export default function About() {
           </motion.div>
         </motion.div>
 
-        {/* RIGHT: running text — bio + pull-quote + credentials */}
+        {/* RIGHT: running text — bio + credentials */}
         <motion.div
           variants={slideReveal}
           initial="hidden"
@@ -194,18 +183,6 @@ export default function About() {
           <div className="body-text" dangerouslySetInnerHTML={{ __html: t.about.intro }} />
 
           {t.about.approach && <p className="body-text mt-6">{t.about.approach}</p>}
-
-          <blockquote
-            className="heading-lg"
-            style={{
-              fontFamily: 'var(--font-heading)',
-              borderLeft: '2px solid var(--accent)',
-              paddingLeft: '1.5rem',
-              margin: 'clamp(2rem, 5vw, 3rem) 0',
-            }}
-          >
-            <span className="italic-accent">{pullQuote}</span>
-          </blockquote>
 
           <h3 className="heading-md mb-6" style={{ fontFamily: 'var(--font-heading)' }}>
             {t.about.certificaciones}
