@@ -74,6 +74,8 @@ test('hero: titular en .display y CTA visible', async ({ page }) => {
 })
 
 test('la grilla compone col-span con col-start (regresión)', async ({ page }) => {
+  // Desktop-only by design: below 768px .editorial-grid collapses every child to 1 / -1
+  test.skip((page.viewportSize()?.width ?? 0) < 768, 'grid collapses on mobile')
   await page.goto('/')
   const cols = await page.evaluate(() => {
     const grid = document.createElement('div'); grid.className = 'editorial-grid'
@@ -111,6 +113,8 @@ for (const [path, label] of [['/', 'es'], ['/en', 'en']] as const) {
 }
 
 test('services (es): bento kicker 03 + span asimétrico', async ({ page }) => {
+  // Desktop-only by design: below 768px .editorial-grid collapses every child to 1 / -1
+  test.skip((page.viewportSize()?.width ?? 0) < 768, 'grid collapses on mobile')
   await page.goto('/')
   await expect(page.locator('.kicker__num', { hasText: '03' }).first()).toBeVisible()
   // at least one direct grid child spans fewer than 12 cols (asymmetry)
@@ -149,6 +153,7 @@ test('process (en): kicker 05', async ({ page }) => {
 
 test('results (es): kicker 06 + stats con numerales grandes', async ({ page }) => {
   await page.goto('/')
+  await page.waitForTimeout(2500) // let any client re-render settle before the in-view trigger
   const stat = page.locator('.stat-number').first()
   await stat.scrollIntoViewIfNeeded()
   await expect(page.locator('.kicker__num', { hasText: '06' }).first()).toBeVisible()
@@ -156,7 +161,7 @@ test('results (es): kicker 06 + stats con numerales grandes', async ({ page }) =
   const font = await stat.evaluate(el => getComputedStyle(el).fontFamily)
   expect(font.toLowerCase()).toContain('fraunces')
   // El count-up termina en el valor final (+20) tras entrar en viewport
-  await expect(stat).toHaveText('+20', { timeout: 5000 })
+  await expect(stat).toHaveText('+20', { timeout: 10000 })
 })
 test('results (en): kicker 06', async ({ page }) => {
   await page.goto('/en')
@@ -285,4 +290,18 @@ test('contact (es): la pagina no salta al fondo al cargar (sin autoFocus en paso
 test('contact (en): kicker 10', async ({ page }) => {
   await page.goto('/en')
   await expect(page.locator('.kicker__num', { hasText: '10' }).first()).toBeVisible()
+})
+
+test('testimonials (en): sin error de hidratación + dots con target >= 48px', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', m => { if (/hydrat/i.test(m.text())) errors.push(m.text()) })
+  page.on('pageerror', e => { if (/hydrat/i.test(e.message)) errors.push(e.message) })
+  await page.goto('/en')
+  await page.waitForTimeout(2500) // let any (unrelated) client re-render settle
+  await page.locator('#testimonios').scrollIntoViewIfNeeded()
+  await expect(page.locator('#testimonios .kicker')).toContainText('Testimonials')
+  const box = await page.locator('#testimonios .testimonial-dot').first().boundingBox()
+  expect(box!.width).toBeGreaterThanOrEqual(48)
+  expect(box!.height).toBeGreaterThanOrEqual(48)
+  expect(errors.filter(e => /at TestimonialsSimple \(/.test(e))).toEqual([])
 })

@@ -82,6 +82,10 @@ const testimonialsEN = [
 export default function TestimonialsSimple() {
   const { language, t } = useLanguage()
   const [currentIndex, setCurrentIndex] = useState(0)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  // Same text during SSR and hydration; switch to the real language once mounted
+  const kickerLabel = mounted && language === 'en' ? 'Testimonials' : 'Testimonios'
 
   const testimonials = useMemo(
     () => (language === 'es' ? testimonialsES : testimonialsEN),
@@ -135,7 +139,7 @@ export default function TestimonialsSimple() {
       <div className="editorial-grid" style={{ marginBottom: '1.5rem' }}>
         <div className="col-span-12">
           <p className="kicker">
-            <span className="kicker__num">07</span> {language === 'es' ? 'Testimonios' : 'Testimonials'}
+            <span className="kicker__num">07</span> {kickerLabel}
           </p>
         </div>
       </div>
@@ -151,7 +155,9 @@ export default function TestimonialsSimple() {
           className="heading-xl col-span-8"
           style={{ fontFamily: 'var(--font-heading)' }}
         >
-          <span className="text-gradient">{t.testimonials.title}</span>
+          <span className="text-gradient" suppressHydrationWarning>
+            {t.testimonials.title}
+          </span>
         </motion.h2>
       </div>
 
