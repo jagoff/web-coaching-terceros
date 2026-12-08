@@ -209,8 +209,8 @@ export default function ContactSidebar() {
             }}
           >
             {es
-              ? 'La primera sesión es gratis. No tienes nada que perder, pero tu equipo y tu empresa tiene todo por ganar.'
-              : 'The first session is free. You have nothing to lose, but your team and your company has everything to gain.'}
+              ? 'La primera sesión es gratis. No tenés nada que perder, y tu equipo y tu empresa tienen todo por ganar.'
+              : 'The first session is free. You have nothing to lose, but your team and your company have everything to gain.'}
           </p>
         </div>
       </motion.div>
