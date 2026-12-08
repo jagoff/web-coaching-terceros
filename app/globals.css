@@ -18,6 +18,7 @@
 @import "../styles/components/process.css";
 @import "../styles/components/results.css";
 @import "../styles/components/testimonials.css";
+@import "../styles/components/pricing.css";
 
 @tailwind base;
 
@@ -806,26 +807,6 @@ p {
 /* ============================================================
    PRICING CARD
    ============================================================ */
-
-.pricing-card {
-  border: 1px solid var(--dark-border);
-  border-radius: var(--radius-lg);
-  padding: clamp(2rem, 4vw, 3rem);
-  transition: border-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
-}
-
-.pricing-card:hover {
-  border-color: var(--gold-border-hover);
-
-}
-
-.pricing-card.featured {
-  background: rgba(12, 10, 18, 0.97);
-  border-color: rgba(124, 107, 196, 0.45);
-  box-shadow: 0 0 40px rgba(124, 107, 196, 0.12), var(--shadow-md);
-  
-  position: relative;
-}
 
 .price-amount {
   font-family: var(--font-heading);

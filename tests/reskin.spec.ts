@@ -199,3 +199,39 @@ test('testimonials: estrellas y controles sin violeta ni celeste', async ({ page
   expect(html).not.toContain('124, 107, 196')
   expect(html).not.toContain('#ffd700')
 })
+
+test('pricing (es): kicker 08 + plan destacado con borde acento', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.kicker__num', { hasText: '08' }).first()).toBeVisible()
+  const featured = page.locator('#precios .pricing-card.featured').first()
+  await featured.scrollIntoViewIfNeeded()
+  const { border, accent } = await page.evaluate(() => {
+    const f = document.querySelector('#precios .pricing-card.featured') as HTMLElement
+    const k = document.querySelector('.kicker__num') as HTMLElement
+    return { border: getComputedStyle(f).borderTopColor, accent: getComputedStyle(k).color }
+  })
+  expect(border).toBe(accent)
+  const html = await page.locator('#precios').evaluate(el => el.outerHTML.toLowerCase())
+  expect(html).not.toContain('7c6bc4')
+  expect(html).not.toContain('124,107,196')
+})
+test('pricing (en): kicker 08 y mismo componente editorial que ES', async ({ page }) => {
+  await page.goto('/en')
+  await expect(page.locator('.kicker__num', { hasText: '08' }).first()).toBeVisible()
+  await expect(page.locator('#precios .pricing-card')).toHaveCount(3)
+})
+test('pricing mobile 375: carrusel snap-scroll horizontal', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 })
+  await page.goto('/')
+  const track = page.locator('#precios [data-pricing-track]')
+  await track.scrollIntoViewIfNeeded()
+  const css = await track.evaluate(el => {
+    const cs = getComputedStyle(el)
+    return { overflowX: cs.overflowX, snap: cs.scrollSnapType, scrollable: el.scrollWidth > el.clientWidth }
+  })
+  expect(css.overflowX).toBe('auto')
+  expect(css.snap).toContain('x')
+  expect(css.scrollable).toBe(true)
+  const ok = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)
+  expect(ok).toBe(true)
+})

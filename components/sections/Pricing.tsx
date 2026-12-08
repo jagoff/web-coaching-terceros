@@ -1,24 +1,29 @@
 'use client'
 
 import { useRef } from 'react'
-import { motion, useInView, type Variants } from 'framer-motion'
+import { motion, useInView, useReducedMotion, type Variants } from 'framer-motion'
 import { CheckCircle2, ArrowRight } from 'lucide-react'
 import { scrollToElement } from '@/lib/scroll'
-import { headerStagger, blurUp, dividerGrow } from '@/lib/animations'
+import { blurUp } from '@/lib/animations'
 import { useLanguage } from '@/contexts/LanguageContext'
 
 const planCard: Variants = {
-  hidden: { opacity: 0, y: 50, rotateX: 6 },
+  hidden: { opacity: 0, y: 32 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    rotateX: 0,
     transition: {
       duration: 0.8,
       delay: 0.25 + i * 0.15,
       ease: [0.22, 1, 0.36, 1],
     },
   }),
+}
+
+// prefers-reduced-motion: same `hidden` state (hydration safe), reveals instantly.
+const planCardInstant: Variants = {
+  hidden: planCard.hidden,
+  visible: { opacity: 1, y: 0, transition: { duration: 0 } },
 }
 
 const featureStagger: Variants = {
@@ -39,6 +44,7 @@ export default function Pricing() {
   const { t } = useLanguage()
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-80px' })
+  const reduceMotion = useReducedMotion() ?? false
 
   const handleScroll = (href: string) => scrollToElement(href)
 
@@ -74,166 +80,110 @@ export default function Pricing() {
 
   return (
     <section id="precios" className="section section-surface section-gold-border-top" ref={ref}>
-      <div className="container">
-        {/* Header */}
-        <motion.div
-          variants={headerStagger}
+      {/* Kicker */}
+      <div className="editorial-grid" style={{ marginBottom: '1.5rem' }}>
+        <div className="col-span-12">
+          <p className="kicker">
+            <span className="kicker__num">08</span> {t.pricing.badge}
+          </p>
+        </div>
+      </div>
+      <hr className="rule" style={{ marginBottom: 'clamp(2rem, 5vw, 3rem)' }} />
+
+      {/* Heading */}
+      <div className="editorial-grid" style={{ marginBottom: 'clamp(2rem, 5vw, 3.5rem)' }}>
+        <motion.h2
+          variants={blurUp}
           initial="hidden"
           animate={isInView ? 'visible' : 'hidden'}
-          className="text-center mb-8 md:mb-12"
+          className="heading-xl col-span-8"
+          style={{ fontFamily: 'var(--font-heading)' }}
         >
-          <motion.div variants={blurUp} className="flex justify-center mb-6">
-            <span className="badge">{t.pricing.badge}</span>
-          </motion.div>
-          <motion.h2
-            variants={blurUp}
-            className="heading-xl mb-4"
-            style={{ fontFamily: 'var(--font-heading)' }}
-          >
-            {t.pricing.title} <span className="text-gradient">{t.pricing.title2}</span>
-          </motion.h2>
-          <motion.p
-            variants={blurUp}
-            className="text-sm text-center mx-auto"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            {t.pricing.subtitle}
-          </motion.p>
-          <motion.div variants={dividerGrow} className="divider-gold mt-6" />
-        </motion.div>
+          {t.pricing.title} <span className="text-gradient">{t.pricing.title2}</span>
+        </motion.h2>
+        <motion.p
+          variants={blurUp}
+          initial="hidden"
+          animate={isInView ? 'visible' : 'hidden'}
+          className="col-span-6"
+          style={{ color: 'var(--text-muted)', margin: 0 }}
+        >
+          {t.pricing.subtitle}
+        </motion.p>
+      </div>
 
-        {/* Cards — grid layout on all devices */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 lg:gap-12 md:items-stretch mt-6 md:mt-16">
+      {/* Plans: 3-col comparison on desktop, horizontal snap-scroll on mobile */}
+      <div className="editorial-grid">
+        <div className="col-span-12 pricing-track" data-pricing-track>
           {plans.map((plan, i) => (
             <motion.div
               key={plan.id}
               custom={i}
-              variants={planCard}
+              variants={reduceMotion ? planCardInstant : planCard}
               initial="hidden"
               animate={isInView ? 'visible' : 'hidden'}
-              className={`pricing-card flex flex-col relative${plan.featured ? ' featured animated-border' : ''}`}
-              style={{ perspective: '800px' }}
-              whileHover={{
-                y: -8,
-                boxShadow: plan.featured
-                  ? '0 0 60px rgba(124,107,196,0.2), 0 16px 48px rgba(0,0,0,0.5)'
-                  : '0 8px 32px rgba(0,0,0,0.4)',
-              }}
-              transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+              className={`pricing-card${plan.featured ? ' featured' : ''}`}
             >
-              {/* Badge row — fixed height keeps all cards aligned */}
-              <div
-                className="flex justify-center mb-4"
-                style={{ minHeight: '1.75rem', transform: 'translateY(-15px)' }}
-              >
-                {plan.badge && (
-                  <span
-                    className="badge text-xs px-3 py-1"
-                    style={{ color: 'rgba(255,255,255,0.8)', borderColor: 'rgba(255,255,255,0.3)' }}
-                    aria-label="Plan más popular"
-                  >
-                    {plan.badge}
-                  </span>
-                )}
-              </div>
+              {/* Badge row: fixed height keeps every card aligned */}
+              <p className="eyebrow pricing-card__badge" style={{ color: 'var(--accent)' }}>
+                {plan.badge}
+              </p>
 
               {/* Plan name */}
-              <p
-                className="font-bold uppercase tracking-widest mb-5"
-                style={{
-                  letterSpacing: '0.15em',
-                }}
-              >
-                <span
-                  className="text-gradient"
-                  style={{
-                    fontSize: '1.125rem',
-                  }}
-                >
-                  {plan.name}
-                </span>
-              </p>
+              <h3 className="heading-md pricing-card__name" style={{ fontFamily: 'var(--font-heading)' }}>
+                {plan.name}
+              </h3>
 
               {/* Description */}
-              <p
-                className="text-sm pb-8 mb-8"
-                style={{
-                  color: 'var(--text-muted)',
-                  lineHeight: 1.8,
-                }}
-              >
-                {plan.description}
-              </p>
+              <p className="pricing-card__desc">{plan.description}</p>
 
               {/* Features */}
               <motion.ul
                 variants={featureStagger}
                 initial="hidden"
                 animate={isInView ? 'visible' : 'hidden'}
-                className="space-y-4 mb-8 flex-1"
+                className="pricing-card__features"
               >
                 {plan.features.map(feature => (
                   <motion.li key={feature} variants={featureItem} className="pricing-feature">
-                    <CheckCircle2 className="pricing-check" size={16} />
-                    <span style={{ fontSize: '0.75rem !important' }}>{feature}</span>
+                    <CheckCircle2 className="pricing-check" size={16} aria-hidden="true" />
+                    <span>{feature}</span>
                   </motion.li>
                 ))}
               </motion.ul>
 
               {/* CTA */}
-              <div className="flex justify-center">
-                <button
-                  className="inline-flex items-center gap-2 bg-transparent border-0 cursor-pointer p-0 text-sm font-semibold uppercase tracking-widest transition-all"
-                  style={{
-                    background: 'linear-gradient(135deg, #FF8C42 0%, #FF6B35 50%, #FFA500 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text',
-                    letterSpacing: '0.1em',
-                  }}
-                  onClick={() => handleScroll('#contacto')}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.opacity = '0.8'
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.opacity = '1'
-                  }}
-                >
-                  {plan.cta}
-                  <ArrowRight size={16} style={{ color: '#FF6B35' }} />
-                </button>
-              </div>
+              <button className="pricing-cta" onClick={() => handleScroll('#contacto')}>
+                {plan.cta}
+                <ArrowRight size={16} aria-hidden="true" />
+              </button>
             </motion.div>
           ))}
         </div>
+      </div>
 
-        {/* Footer note */}
+      {/* Footer note */}
+      <div className="editorial-grid" style={{ marginTop: 'clamp(2.5rem, 6vw, 4rem)' }}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center mt-12 sm:mt-20 flex flex-col sm:flex-row items-center justify-center gap-4"
+          className="col-span-12 pricing-note"
         >
-          <div className="text-center">
-            <p
-              className="text-base mb-2 text-center mx-auto"
-              style={{ color: 'var(--text-secondary)', lineHeight: '1.8' }}
-            >
-              {t.pricing.doubt}
-            </p>
-            <button
-              className="underline transition-colors bg-transparent border-0 cursor-pointer p-0 text-base"
-              style={{ color: 'var(--gold-primary)' }}
-              onClick={() => {
-                const target = document.querySelector('#contacto')
-                if (target) {
-                  target.scrollIntoView({ behavior: 'smooth' })
-                }
-              }}
-            >
-              {t.pricing.contactText}
-            </button>
-          </div>
+          <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, margin: '0 0 0.5rem' }}>
+            {t.pricing.doubt}
+          </p>
+          <button
+            className="pricing-note__link"
+            onClick={() => {
+              const target = document.querySelector('#contacto')
+              if (target) {
+                target.scrollIntoView({ behavior: 'smooth' })
+              }
+            }}
+          >
+            {t.pricing.contactText}
+          </button>
         </motion.div>
       </div>
     </section>
