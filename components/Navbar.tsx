@@ -302,7 +302,7 @@ export default function Navbar() {
                 </ul>
 
                 {/* Theme toggle + Desktop CTA / Mobile hamburger */}
-                <div className="flex items-center gap-2 sm:gap-4">
+                <div className="flex items-center gap-1 sm:gap-4">
                   <ThemeToggle />
 
                   {/* Desktop CTA */}
@@ -344,7 +344,7 @@ export default function Navbar() {
 
                     <div className="mobile-only-flex items-center">
                       <button
-                        className="flex items-center justify-center rounded-lg transition-colors w-11 sm:w-12 h-12 bg-transparent border-0"
+                        className="flex items-center justify-center rounded-lg transition-colors w-12 h-12 bg-transparent border-0"
                         style={{ color: 'var(--text-secondary)' }}
                         onClick={() => setMobileOpen(!mobileOpen)}
                         aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
@@ -373,7 +373,7 @@ export default function Navbar() {
             transition={{ duration: 0.15 }}
             className="mobile-only-flex fixed inset-0 flex-col"
             style={{
-              background: 'rgba(12, 10, 18, 0.95)',
+              background: 'color-mix(in srgb, var(--bg-primary) 96%, transparent)',
               backdropFilter: 'blur(8px)',
               WebkitBackdropFilter: 'blur(8px)',
               zIndex: 9999,
@@ -382,7 +382,7 @@ export default function Navbar() {
             {/* Ultra Simple Close Button */}
             <div className="flex justify-end p-4">
               <button
-                className="p-2"
+                className="flex items-center justify-center w-12 h-12 bg-transparent border-0 cursor-pointer"
                 style={{ color: 'var(--text-secondary)' }}
                 onClick={() => setMobileOpen(false)}
                 aria-label="Cerrar menú"
@@ -399,7 +399,7 @@ export default function Navbar() {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.03, duration: 0.2 }}
-                  className="text-2xl font-light text-center py-4 bg-transparent cursor-pointer"
+                  className="text-2xl font-light text-center py-4 bg-transparent border-0 cursor-pointer"
                   style={{
                     fontFamily: 'var(--font-heading)',
                     color: 'var(--text-primary)',
@@ -416,7 +416,7 @@ export default function Navbar() {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: navLinks.length * 0.03, duration: 0.2 }}
-                className="mt-6 text-lg font-light"
+                className="mt-6 py-3 text-lg font-light bg-transparent border-0 cursor-pointer"
                 style={{
                   fontFamily: 'var(--font-heading)',
                   color: 'var(--gold-primary)',
