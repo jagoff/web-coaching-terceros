@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
-import { scrollToElement, scrollToTop } from '@/lib/scroll'
+import { navigateToSection, scrollToElement, scrollToTop } from '@/lib/scroll'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import logger from '@/lib/logger'
@@ -33,10 +33,10 @@ export default function Navbar() {
   const visibleRef = useRef(true)
 
   const navLinks = [
-    { label: t.nav.sobreMi, href: '/sobre-mi' },
-    { label: t.nav.servicios, href: '/servicios' },
-    { label: t.nav.testimonios, href: '/testimonios' },
-    { label: t.nav.preguntasFrecuentes, href: '/faq' },
+    { label: t.nav.sobreMi, href: '#sobre-mi' },
+    { label: t.nav.servicios, href: '#servicios' },
+    { label: t.nav.testimonios, href: '#testimonios' },
+    { label: t.nav.preguntasFrecuentes, href: '#faq' },
   ]
 
   useEffect(() => {
@@ -138,66 +138,18 @@ export default function Navbar() {
   const handleLinkClick = (href: string) => {
     setMobileOpen(false)
 
-    // If clicking on "Sobre mí", "Servicios", "Testimonios", or "FAQ", hide navbar immediately and navigate smoothly
-    if (
-      href.includes('/sobre-mi') ||
-      href.includes('/servicios') ||
-      href.includes('/testimonios') ||
-      href.includes('/faq')
-    ) {
-      setVisible(false)
-
-      // Add scroll listener to show navbar again
-      const handleScroll = () => {
-        // Show navbar with smooth animation
-        setVisible(true)
-        document.removeEventListener('scroll', handleScroll)
-      }
-
-      // Show navbar on scroll after a short delay
-      setTimeout(() => {
-        document.addEventListener('scroll', handleScroll)
-      }, 1000) // Wait 1 second before enabling scroll detection
-
-      // Auto-remove listener after 10 seconds as fallback
-      setTimeout(() => {
-        document.removeEventListener('scroll', handleScroll)
-      }, 10000)
-
-      // Navigate smoothly without page reload
-      if (href.includes('#')) {
-        // If it has a hash, navigate to the page then scroll
-        const [pagePath, hash] = href.split('#')
-        if (window.location.pathname !== pagePath) {
-          window.location.href = href
-        } else {
-          // Already on the page, just scroll to the hash
-          const element = document.querySelector(`#${hash}`)
-          if (element) {
-            element.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          }
-        }
-      } else {
-        window.location.href = href
-      }
+    if (href.startsWith('/')) {
+      window.location.href = href
       return
     }
 
-    // Check if it's an internal route (starts with /)
-    if (href.startsWith('/')) {
-      window.location.href = href
-    } else {
-      // For hash links, use scroll behavior
-      if (window.innerWidth < 1024) {
-        const el = document.querySelector(href)
-        if (el) {
-          const top = el.getBoundingClientRect().top + window.scrollY - 80
-          window.scrollTo({ top, behavior: 'smooth' })
-        }
-      } else {
-        scrollToElement(href)
-      }
+    // Section anchor: scroll in place if it's on this page, otherwise go to the
+    // homepage of the current language and scroll there after load.
+    if (document.querySelector(href)) {
+      scrollToElement(href)
+      return
     }
+    navigateToSection(href.slice(1), language === 'en' ? '/en/' : '/')
   }
 
   return (
@@ -263,7 +215,7 @@ export default function Navbar() {
                 {/* Desktop nav links — stagger on mount */}
                 <ul className="hidden lg:flex items-center gap-8 list-none">
                   {navLinks.map((link, i) => {
-                    const sectionId = link.href.split('/').pop()?.split('#')[0] || ''
+                    const sectionId = link.href.slice(1)
                     const isActive = activeSection === sectionId
                     return (
                       <motion.li
