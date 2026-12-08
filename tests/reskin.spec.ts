@@ -146,3 +146,30 @@ test('process (en): kicker 05', async ({ page }) => {
   await page.goto('/en')
   await expect(page.locator('.kicker__num', { hasText: '05' }).first()).toBeVisible()
 })
+
+test('results (es): kicker 06 + stats con numerales grandes', async ({ page }) => {
+  await page.goto('/')
+  const stat = page.locator('.stat-number').first()
+  await stat.scrollIntoViewIfNeeded()
+  await expect(page.locator('.kicker__num', { hasText: '06' }).first()).toBeVisible()
+  await expect(stat).toBeVisible()
+  const font = await stat.evaluate(el => getComputedStyle(el).fontFamily)
+  expect(font.toLowerCase()).toContain('fraunces')
+  // El count-up termina en el valor final (+20) tras entrar en viewport
+  await expect(stat).toHaveText('+20', { timeout: 5000 })
+})
+test('results (en): kicker 06', async ({ page }) => {
+  await page.goto('/en')
+  await expect(page.locator('.kicker__num', { hasText: '06' }).first()).toBeVisible()
+})
+test('results respeta prefers-reduced-motion (valor final directo)', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  // Process hydrates a different tree under reduced-motion (pre-existing), which makes React
+  // regenerate the page client-side; let that settle before measuring the count-up.
+  await page.waitForTimeout(2500)
+  const stat = page.locator('.stat-number').first()
+  await stat.scrollIntoViewIfNeeded()
+  // Un-reduced the count-up takes ~2s; reduced must show the final value almost at once.
+  await expect(stat).toHaveText('+20', { timeout: 800 })
+})

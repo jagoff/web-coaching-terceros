@@ -16,6 +16,7 @@
 @import "../styles/components/hero.css";
 @import "../styles/components/clients.css";
 @import "../styles/components/process.css";
+@import "../styles/components/results.css";
 
 @tailwind base;
 

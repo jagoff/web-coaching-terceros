@@ -1,0 +1,55 @@
+/* Results editorial (06): big Fraunces numerals separated by hairline rules. */
+
+.results-section {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.results-grid {
+  gap: 0;
+}
+
+.results-stat {
+  padding: 1.5rem var(--gutter);
+  border-top: 1px solid var(--hairline);
+}
+.results-stat:first-child {
+  border-top: 0;
+}
+
+@media (min-width: 768px) {
+  .results-stat {
+    border-top: 0;
+    border-left: 1px solid var(--hairline);
+  }
+  .results-stat:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+.results-section .stat-number {
+  display: block;
+  min-height: 0;
+  margin: 0 0 0.75rem;
+  justify-content: flex-start;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.results-stat__label {
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.results-stat__desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
