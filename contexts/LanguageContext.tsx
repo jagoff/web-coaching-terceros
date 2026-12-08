@@ -1,6 +1,7 @@
 'use client'
 
-import { createContext, useContext, useState, ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
+import { usePathname } from 'next/navigation'
 import { Language, translations } from '@/lib/translations'
 
 interface LanguageContextType {
@@ -13,25 +14,31 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 const LANG_STORAGE_KEY = 'eleva-language'
 
+function detectClientLanguage(): Language {
+  // URL takes priority over stored preference
+  if (window.location.pathname.startsWith('/en')) return 'en'
+  try {
+    const stored = localStorage.getItem(LANG_STORAGE_KEY) as Language | null
+    if (stored === 'en' || stored === 'es') return stored
+  } catch {
+    // localStorage unavailable — use default
+  }
+  return 'es'
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>(() => {
-    // Determine initial language during SSR/check
-    if (typeof window === 'undefined') {
-      // Server-side: default to 'es'; will be corrected on client
-      return 'es'
-    }
-    // Client-side: URL takes priority over stored preference
-    const path = window.location.pathname
-    if (path.startsWith('/en')) return 'en'
-    // Fall back to localStorage preference if no language in URL
-    try {
-      const stored = localStorage.getItem(LANG_STORAGE_KEY) as Language | null
-      if (stored === 'en' || stored === 'es') return stored
-    } catch {
-      // localStorage unavailable — use default
-    }
-    return 'es'
-  })
+  // The pathname is available during static render and on the client, so the
+  // URL-derived language is identical on server and first client render.
+  // localStorage is only consulted after mount (effect) for non-/en URLs.
+  const pathname = usePathname()
+  const [language, setLanguage] = useState<Language>(
+    pathname?.startsWith('/en') ? 'en' : 'es'
+  )
+
+  useEffect(() => {
+    const detected = detectClientLanguage()
+    setLanguage((current) => (current === detected ? current : detected))
+  }, [])
 
   // Update URL and persist preference when language changes
   const changeLanguage = (lang: Language) => {

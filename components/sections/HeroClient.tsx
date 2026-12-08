@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useState, useRef } from 'react'
-import { motion, useScroll, useTransform, AnimatePresence, type Variants } from 'framer-motion'
+import { useEffect, useState, useRef, type RefObject } from 'react'
+import { motion, AnimatePresence, type Variants } from 'framer-motion'
 import { scrollToElement } from '@/lib/scroll'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { Language } from '@/lib/translations'
+import { lineReveal } from '@/lib/animations'
 import OptimizedImage from '@/components/ui/OptimizedImage'
 import { getOptimizedImagePath } from '@/lib/image-optimization'
 
@@ -39,24 +40,18 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
   const { language, t } = useLanguage()
   const [mounted, setMounted] = useState(false)
   const [phraseIndex, setPhraseIndex] = useState(0)
-  const [isDesktop, setIsDesktop] = useState(false)
 
   // Use `language` from context after mount; fall back to ssrLanguage during SSR/hydration
   const displayLanguage = mounted ? language : ssrLanguage
 
   const rotatingPhrases = t.hero?.rotatingPhrases || []
   const sectionRef = useRef<HTMLElement>(null)
-
-  // Parallax only on desktop — useScroll always attached to sectionRef to avoid re-init
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  })
-  const orbY1 = useTransform(scrollYProgress, [0, 1], [0, isDesktop ? -100 : 0])
+  const line1Ref = useRef<HTMLSpanElement>(null)
+  const line2Ref = useRef<HTMLSpanElement>(null)
+  const line3Ref = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     setMounted(true)
-    setIsDesktop(window.innerWidth >= 768)
   }, [])
 
   useEffect(() => {
@@ -71,220 +66,175 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
 
   const handleScroll = (href: string) => scrollToElement(href)
 
+  // Drop will-change once the entry animation for a headline line is done.
+  const clearWillChange = (ref: RefObject<HTMLSpanElement | null>) => {
+    if (ref.current) ref.current.style.willChange = 'auto'
+  }
+
   return (
     <section
       id="inicio"
       ref={sectionRef}
-      className="hero-bg hero-section-scroll flex min-h-screen flex-col items-center overflow-hidden"
+      className="hero-bg hero-section-scroll hero-section flex flex-col justify-center overflow-hidden"
       style={{
         position: 'relative',
-        paddingTop: 'clamp(2.25rem, 6vh, 4.25rem)',
+        paddingTop: 'clamp(6rem, 16vh, 11rem)',
+        paddingBottom: 'clamp(4rem, 10vh, 6rem)',
       }}
       aria-label="Sección principal"
     >
-      {/* Remove CoachingWordsBackground for FCP optimization */}
-
-      {/* Simplified orbs - reduced from 3 to 1 for FCP */}
-      <motion.div
-        style={{
-          y: orbY1,
-          willChange: isDesktop ? 'transform' : 'auto',
-          contain: 'layout style paint',
-        }}
-        className="absolute inset-0 pointer-events-none"
-        aria-hidden="true"
-      >
-        <div
-          className="orb orb-gold animate-float-slow"
-          style={{
-            width: 'clamp(300px, 50vw, 700px)',
-            height: 'clamp(300px, 50vw, 700px)',
-            top: '10%',
-            left: '-5%',
-            opacity: 0.6,
-          }}
-        />
-      </motion.div>
-
-      {/* No particles for performance optimization */}
-
-      {/* Main content */}
-      <div className="container relative z-10 flex flex-col items-center text-center">
-        <div
-          className="flex flex-col items-center"
-          style={{
-            paddingTop: 'clamp(64px, 10vh, 120px)',
-            paddingBottom: 'clamp(32px, 5vh, 60px)',
-          }}
-        >
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            animate="visible"
-            className="flex flex-col items-center w-full"
-          >
-            {/* Headline — each line reveals separately */}
-            <h1
-              className="display-text max-w-5xl mb-3 sm:mb-4"
-              style={{
-                fontFamily: 'var(--font-heading)',
-                lineHeight: '1.15',
-                fontSize: 'clamp(2.0625rem, 4.7vw, 3.5625rem)',
-              }}
+      <div className="editorial-grid relative z-10 w-full">
+        {/* Headline — reveal per line, keyword in italic accent */}
+        <h1 className="display col-span-8 mb-6 sm:mb-8">
+          <span className="hero-line">
+            <motion.span
+              ref={line1Ref}
+              custom={0}
+              variants={lineReveal}
+              initial="hidden"
+              animate="show"
+              onAnimationComplete={() => clearWillChange(line1Ref)}
+              className="hero-line-inner"
             >
-              <motion.span variants={revealUp} className="block">
-                {displayLanguage === 'es' ? (
-                  <>
-                    <span className="text-gradient">Transformá</span> tu equipo.
-                  </>
-                ) : (
-                  <>
-                    <span className="text-gradient">Transform</span> your team.
-                  </>
-                )}
-              </motion.span>
-              <motion.span variants={revealUp} className="block text-gradient mt-3">
+              {displayLanguage === 'es' ? (
+                <>
+                  <em className="italic-accent">Transformá</em> tu equipo.
+                </>
+              ) : (
+                <>
+                  <em className="italic-accent">Transform</em> your team.
+                </>
+              )}
+            </motion.span>
+          </span>
+          <span className="hero-line">
+            <motion.span
+              ref={line2Ref}
+              custom={1}
+              variants={lineReveal}
+              initial="hidden"
+              animate="show"
+              onAnimationComplete={() => clearWillChange(line2Ref)}
+              className="hero-line-inner"
+            >
+              <em className="italic-accent">
                 {displayLanguage === 'es' ? 'Liderá tu empresa.' : 'Lead with purpose.'}
-              </motion.span>
-              <motion.span variants={revealUp} className="block mt-3">
-                {displayLanguage === 'es' ? (
-                  <>
-                    {' '}
-                    <span
+              </em>
+            </motion.span>
+          </span>
+          <span className="hero-line">
+            <motion.span
+              ref={line3Ref}
+              custom={2}
+              variants={lineReveal}
+              initial="hidden"
+              animate="show"
+              onAnimationComplete={() => clearWillChange(line3Ref)}
+              className="hero-line-inner"
+            >
+              {displayLanguage === 'es' ? (
+                <>
+                  <em className="italic-accent">Escalá</em> sin límites.
+                </>
+              ) : (
+                <>
+                  Scale <em className="italic-accent">without limits</em>.
+                </>
+              )}
+            </motion.span>
+          </span>
+        </h1>
+
+        {/* Meta/credential sidebar — rotating pain-point quote + trust stat */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="col-span-4 col-start-9 flex flex-col gap-6"
+        >
+          <div className="hero-quote-card relative p-5 sm:p-6" suppressHydrationWarning={true}>
+            <div className="flex items-start gap-3">
+              <OptimizedImage
+                src={getOptimizedImagePath('/images/ui/this-is-fine-meme.png').src}
+                webpSrc={getOptimizedImagePath('/images/ui/this-is-fine-meme.png').webpSrc}
+                fallbackSrc={
+                  getOptimizedImagePath('/images/ui/this-is-fine-meme.png').fallbackSrc
+                }
+                alt="Meme de un perro sentado en una oficina en llamas con el lema 'This is fine', representando equipos tech abrumados por problemas de procesos y comunicación"
+                width={48}
+                height={48}
+                className="w-10 h-10 object-cover rounded-full flex-shrink-0"
+                priority={true}
+                lazy={false}
+              />
+              <div className="flex-1 min-w-0">
+                <p className="eyebrow mb-2" suppressHydrationWarning={true}>
+                  {displayLanguage === 'es' ? '¿Te suena esto?' : 'Does this sound familiar?'}
+                </p>
+                <div style={{ minHeight: '3.5rem' }}>
+                  <AnimatePresence mode="wait">
+                    <motion.p
+                      key={phraseIndex}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                      className="italic"
                       style={{
-                        background: 'linear-gradient(135deg, #FF6B35 0%, #C87B5A 100%)',
-                        WebkitBackgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
-                        backgroundClip: 'text',
+                        fontFamily: 'var(--font-heading)',
+                        fontSize: 'clamp(0.9375rem, 1.4vw, 1.0625rem)',
+                        color: 'var(--text-primary)',
+                        lineHeight: 1.5,
                       }}
                       suppressHydrationWarning={true}
-                    >
-                      Escalá
-                    </span>{' '}
-                    sin límites.
-                  </>
-                ) : (
-                  <>
-                    Scale <span className="text-gradient">without limits</span>.
-                  </>
-                )}
-              </motion.span>
-            </h1>
-
-            {/* Decorative line */}
-            <motion.div
-              variants={lineGrow}
-              className="divider-gold mb-6"
-              style={{ width: '80px', height: '3px' }}
-            />
-
-            {/* Rotating pain-point phrases */}
-            <motion.div
-              variants={revealUp}
-              className="relative w-full max-w-lg mb-4 sm:mb-6 px-6 sm:px-10 py-5 sm:py-6 rounded-2xl mx-auto"
-              style={{
-                height: '9.5rem', // Extended height to cover 3 lines properly
-                background: '#000000',
-                border: '1px solid rgba(124,107,196,0.12)',
-                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.02), 0 8px 32px rgba(0,0,0,0.4)',
-                position: 'relative',
-              }}
-              suppressHydrationWarning={true}
-            >
-              {/* Subtle gold radial glow behind */}
-              <div
-                className="absolute inset-0 -z-10 rounded-2xl"
-                style={{
-                  background:
-                    'radial-gradient(ellipse at center, rgba(124,107,196,0.01) 0%, transparent 40%)',
-                  transform: 'scale(1.8)',
-                  filter: 'blur(50px)',
-                }}
-                aria-hidden="true"
-                suppressHydrationWarning={true}
-              />
-              <div className="flex items-center justify-between gap-4 h-full">
-                <div className="flex-shrink-0">
-                  <OptimizedImage
-                    src={getOptimizedImagePath('/images/ui/this-is-fine-meme.png').src}
-                    webpSrc={getOptimizedImagePath('/images/ui/this-is-fine-meme.png').webpSrc}
-                    fallbackSrc={
-                      getOptimizedImagePath('/images/ui/this-is-fine-meme.png').fallbackSrc
-                    }
-                    alt="Meme de un perro sentado en una oficina en llamas con el lema 'This is fine', representando equipos tech abrumados por problemas de procesos y comunicación"
-                    width={72}
-                    height={72}
-                    className="w-16 h-16 object-cover rounded-full opacity-100"
-                    priority={true}
-                    lazy={false}
-                  />
-                </div>
-                <div className="flex-1">
-                  <p
-                    className="text-base uppercase tracking-widest mb-2"
-                    style={{ color: 'var(--text-muted)', letterSpacing: '0.15em' }}
-                    suppressHydrationWarning={true}
-                  >
-                    {displayLanguage === 'es' ? '¿Te suena esto?' : 'Does this sound familiar?'}
-                  </p>
-                  <div className="flex items-center justify-center" style={{ minHeight: '2.5rem' }}>
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={phraseIndex}
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -12 }}
-                        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                        className="lead-text italic"
-                        style={{
-                          background:
-                            'linear-gradient(135deg, var(--text-primary) 0%, var(--gold-primary) 100%)',
-                          WebkitBackgroundClip: 'text',
-                          WebkitTextFillColor: 'transparent',
-                          backgroundClip: 'text',
-                          fontFamily: 'var(--font-heading)',
-                          fontSize: 'clamp(1.3rem, 2.7vw, 1.7rem)',
-                          textAlign: 'center',
-                        }}
-                        suppressHydrationWarning={true}
-                        dangerouslySetInnerHTML={{
-                          __html: `&ldquo;${mounted ? rotatingPhrases[phraseIndex] : displayLanguage === 'en' ? "My team doesn't make <span class='web-underline'>decisions</span> without me" : "Mi equipo no toma <span class='web-underline'>decisiones</span> sin mí"}&rdquo;`,
-                        }}
-                      />
-                    </AnimatePresence>
-                  </div>
+                      dangerouslySetInnerHTML={{
+                        __html: `&ldquo;${mounted ? rotatingPhrases[phraseIndex] : displayLanguage === 'en' ? "My team doesn't make <span class='web-underline'>decisions</span> without me" : "Mi equipo no toma <span class='web-underline'>decisiones</span> sin mí"}&rdquo;`,
+                      }}
+                    />
+                  </AnimatePresence>
                 </div>
               </div>
-            </motion.div>
+            </div>
+          </div>
 
-            {/* Subheadline */}
-            <motion.p
-              variants={revealUp}
-              className="max-w-2xl mb-8 sm:mb-12"
-              style={{
-                fontFamily: 'var(--font-modern)',
-                fontWeight: 400,
-                fontSize: 'clamp(1.25rem, 2.2vw, 1.4rem)',
-                lineHeight: 1.85,
-                color: '#F8F7FF',
-              }}
-              suppressHydrationWarning={true}
-            >
-              {displayLanguage === 'es'
-                ? 'Te acompaño a construir equipos autónomos, procesos que escalen, y una cultura que retenga y desafie al talento.'
-                : 'I help you build teams that work without you micromanaging, processes that scale, and a culture where people want to stay.'}
-            </motion.p>
-          </motion.div>
+          <p
+            className="text-sm leading-relaxed"
+            style={{ color: 'var(--text-muted)' }}
+            suppressHydrationWarning={true}
+          >
+            {displayLanguage === 'es'
+              ? 'Más de 20 años en tecnología · 10+ años de coaching'
+              : 'Over 20 years in technology · 10+ years of agile consulting'}
+          </p>
+        </motion.div>
+
+        {/* Lead + CTAs */}
+        <motion.div variants={stagger} initial="hidden" animate="visible" className="col-span-7">
+          <motion.div
+            variants={lineGrow}
+            className="divider-gold mb-6"
+            style={{ width: '64px', height: '1px', marginInline: 0 }}
+          />
+
+          <motion.p variants={revealUp} className="lead-text mb-8 sm:mb-10" suppressHydrationWarning={true}>
+            {displayLanguage === 'es'
+              ? 'Te acompaño a construir equipos autónomos, procesos que escalen, y una cultura que retenga y desafie al talento.'
+              : 'I help you build teams that work without you micromanaging, processes that scale, and a culture where people want to stay.'}
+          </motion.p>
 
           {/* CTAs — animación independiente, visible a los ~300ms sin esperar el stagger */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full sm:w-auto max-w-2xl"
+            className="flex flex-col sm:flex-row gap-4 sm:gap-6"
           >
-            <button
-              onClick={() => handleScroll('#contacto')}
+            <a
+              href="#contacto"
+              onClick={e => {
+                e.preventDefault()
+                handleScroll('#contacto')
+              }}
               className="btn-hero-primary"
               aria-label={
                 displayLanguage === 'es'
@@ -293,7 +243,7 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
               }
             >
               {displayLanguage === 'es' ? 'AGENDA GRATIS TU SESIÓN' : 'BOOK YOUR FREE SESSION'} →
-            </button>
+            </a>
             <motion.button
               className="btn-secondary"
               onClick={() => handleScroll('#proceso')}
@@ -309,25 +259,7 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
               {displayLanguage === 'es' ? 'Conocé mi método ↓' : 'Know my method ↓'}
             </motion.button>
           </motion.div>
-
-          {/* Social proof */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="flex items-center justify-center mt-12 sm:mt-20 pb-16"
-          >
-            <p
-              className="text-sm leading-relaxed text-center"
-              style={{ color: 'var(--text-muted)' }}
-              suppressHydrationWarning={true}
-            >
-              {displayLanguage === 'es'
-                ? 'Más de 20 años en tecnología · 10+ años de coaching'
-                : 'Over 20 years in technology · 10+ years of agile consulting'}
-            </p>
-          </motion.div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Scroll indicator — animated mouse */}

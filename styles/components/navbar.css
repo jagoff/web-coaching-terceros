@@ -1,0 +1,41 @@
+/* Navbar — editorial, flat, theme-aware. No glass, no rounded bottom.
+   See components/Navbar.tsx for markup. */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1rem 0 0.69rem 0;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--hairline);
+  transition: background var(--transition-base), padding var(--transition-base);
+}
+
+.navbar.scrolled {
+  background: var(--bg-surface);
+  padding: 0.75rem 0;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.75rem 0;
+  }
+
+  .navbar.scrolled {
+    padding: 0.625rem 0;
+  }
+}
+
+/* Narrow phones: keep wordmark + toggle + language + menu on one row */
+@media (max-width: 480px) {
+  .navbar a[aria-label^="ELEVA"] span:first-child { font-size: 1.5rem !important; }
+  .navbar a[aria-label^="ELEVA"] span:last-child { font-size: 0.625rem; letter-spacing: 0.12em; }
+}
+
+/* Mobile-only flex containers. `.flex` (unlayered, globals.css) beats Tailwind's
+   layered `lg:hidden`, so the breakpoint is handled here with higher specificity. */
+div.mobile-only-flex { display: flex; }
+@media (min-width: 1024px) {
+  div.mobile-only-flex { display: none; }
+}

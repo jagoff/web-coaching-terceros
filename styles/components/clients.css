@@ -1,0 +1,8 @@
+/* Clients marquee: logos muted, sharpen to primary on hover */
+.clients-marquee-logo {
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+.clients-marquee-item:hover .clients-marquee-logo {
+  color: var(--text-primary);
+}

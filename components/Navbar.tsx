@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { scrollToElement, scrollToTop } from '@/lib/scroll'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import logger from '@/lib/logger'
 
 const SECTION_IDS = [
@@ -201,17 +202,17 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Progress Bar — brand gradient */}
+      {/* Progress Bar — editorial accent */}
       <div
         className="fixed top-0 left-0 right-0 z-50 h-[2px]"
-        style={{ background: 'rgba(124,107,196,0.12)' }}
+        style={{ background: 'var(--hairline)' }}
         suppressHydrationWarning={true}
       >
         <motion.div
           className="h-full origin-left"
           style={{
             scaleX: scrollProgress / 100,
-            background: 'linear-gradient(90deg, #7C6BC4 0%, #C87B5A 60%, #FF6B35 100%)',
+            background: 'var(--accent)',
           }}
           suppressHydrationWarning={true}
         />
@@ -231,11 +232,11 @@ export default function Navbar() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="container">
-              <div className="flex items-center justify-between gap-8">
+              <div className="flex items-center justify-between gap-4 lg:gap-8">
                 {/* Logo */}
                 <motion.a
                   href="#"
-                  className="relative flex flex-col items-center group"
+                  className="relative flex shrink-0 flex-col items-center group font-heading"
                   aria-label="ELEVA CONSULTORIA — inicio"
                   onClick={e => {
                     e.preventDefault()
@@ -253,7 +254,7 @@ export default function Navbar() {
                   </span>
                   <span
                     className="text-[0.5rem] font-semibold uppercase tracking-[0.2em] text-muted -mt-[calc(0.4rem+16px)]"
-                    style={{ opacity: 0.85, lineHeight: '0.8' }}
+                    style={{ opacity: 0.85, lineHeight: '0.8', fontFamily: 'var(--font-body)' }}
                   >
                     {language === 'es' ? 'CONSULTORIA' : 'CONSULTING'}
                   </span>
@@ -300,56 +301,60 @@ export default function Navbar() {
                   })}
                 </ul>
 
-                {/* Desktop CTA */}
-                <div className="hidden lg:flex items-center">
-                  {/* Desktop CTA Button */}
-                  <button
-                    id="navbar-cta-primary"
-                    className="navbar-cta-primary"
-                    onClick={() => handleLinkClick('/#contacto')}
-                    aria-label="Agendar sesión gratuita de coaching"
-                  >
-                    {t.nav.sesionGratuita}
-                  </button>
-                </div>
+                {/* Theme toggle + Desktop CTA / Mobile hamburger */}
+                <div className="flex items-center gap-1 sm:gap-4">
+                  <ThemeToggle />
 
-                {/* Mobile hamburger + language */}
-                <div className="lg:hidden flex items-center gap-8">
-                  {/* Mobile language button - BACKUP */}
-                  <button
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-lg border-2"
-                    style={{
-                      background: 'rgba(124,107,196,0.2)',
-                      borderColor: 'rgba(124,107,196,0.5)',
-                      color: 'var(--text-secondary)',
-                      fontSize: '13px',
-                      fontWeight: '700',
-                      minWidth: '85px',
-                      height: '44px',
-                      boxShadow: '0 2px 8px rgba(124,107,196,0.3)',
-                      textShadow: '0 1px 2px rgba(0,0,0,0.3)',
-                    }}
-                    onClick={() => setLanguage(language === 'es' ? 'en' : 'es')}
-                    aria-label={
-                      language === 'es' ? 'Cambiar idioma a inglés' : 'Change language to Spanish'
-                    }
-                  >
-                    <span style={{ fontSize: '16px' }}>{language === 'es' ? '🇺🇸' : '🇪🇸'}</span>
-                    <span style={{ fontSize: '12px', fontWeight: '800' }}>
-                      {language === 'es' ? 'EN' : 'ES'}
-                    </span>
-                  </button>
+                  {/* Desktop CTA */}
+                  <div className="hidden lg:flex items-center">
+                    <button
+                      id="navbar-cta-primary"
+                      className="btn-primary"
+                      onClick={() => handleLinkClick('/#contacto')}
+                      aria-label="Agendar sesión gratuita de coaching"
+                    >
+                      {t.nav.sesionGratuita}
+                    </button>
+                  </div>
 
-                  <button
-                    className="flex items-center justify-center rounded-lg transition-colors w-12 h-12 bg-transparent border-0"
-                    style={{ color: 'var(--text-secondary)' }}
-                    onClick={() => setMobileOpen(!mobileOpen)}
-                    aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
-                    aria-expanded={mobileOpen}
-                    aria-controls="mobile-menu"
-                  >
-                    {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-                  </button>
+                  {/* Mobile hamburger + language */}
+                  <div className="flex items-center gap-2">
+                    {/* Language switch (all sizes); the menu button below is mobile-only */}
+                    <button
+                      className="flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-lg border-2"
+                      style={{
+                        background: 'transparent',
+                        borderColor: 'var(--hairline)',
+                        color: 'var(--text-secondary)',
+                        fontSize: '13px',
+                        fontWeight: '700',
+                        minWidth: '64px',
+                        height: '48px',
+                      }}
+                      onClick={() => setLanguage(language === 'es' ? 'en' : 'es')}
+                      aria-label={
+                        language === 'es' ? 'Cambiar idioma a inglés' : 'Change language to Spanish'
+                      }
+                    >
+                      <span style={{ fontSize: '16px' }}>{language === 'es' ? '🇺🇸' : '🇪🇸'}</span>
+                      <span style={{ fontSize: '12px', fontWeight: '800' }}>
+                        {language === 'es' ? 'EN' : 'ES'}
+                      </span>
+                    </button>
+
+                    <div className="mobile-only-flex items-center">
+                      <button
+                        className="flex items-center justify-center rounded-lg transition-colors w-12 h-12 bg-transparent border-0"
+                        style={{ color: 'var(--text-secondary)' }}
+                        onClick={() => setMobileOpen(!mobileOpen)}
+                        aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
+                        aria-expanded={mobileOpen}
+                        aria-controls="mobile-menu"
+                      >
+                        {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -366,9 +371,9 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
-            className="fixed inset-0 flex flex-col lg:hidden"
+            className="mobile-only-flex fixed inset-0 flex-col"
             style={{
-              background: 'rgba(12, 10, 18, 0.95)',
+              background: 'color-mix(in srgb, var(--bg-primary) 96%, transparent)',
               backdropFilter: 'blur(8px)',
               WebkitBackdropFilter: 'blur(8px)',
               zIndex: 9999,
@@ -377,7 +382,7 @@ export default function Navbar() {
             {/* Ultra Simple Close Button */}
             <div className="flex justify-end p-4">
               <button
-                className="p-2"
+                className="flex items-center justify-center w-12 h-12 bg-transparent border-0 cursor-pointer"
                 style={{ color: 'var(--text-secondary)' }}
                 onClick={() => setMobileOpen(false)}
                 aria-label="Cerrar menú"
@@ -394,7 +399,7 @@ export default function Navbar() {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.03, duration: 0.2 }}
-                  className="text-2xl font-light text-center py-4 bg-transparent cursor-pointer"
+                  className="text-2xl font-light text-center py-4 bg-transparent border-0 cursor-pointer"
                   style={{
                     fontFamily: 'var(--font-heading)',
                     color: 'var(--text-primary)',
@@ -411,7 +416,7 @@ export default function Navbar() {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: navLinks.length * 0.03, duration: 0.2 }}
-                className="mt-6 text-lg font-light"
+                className="mt-6 py-3 text-lg font-light bg-transparent border-0 cursor-pointer"
                 style={{
                   fontFamily: 'var(--font-heading)',
                   color: 'var(--gold-primary)',

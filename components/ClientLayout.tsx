@@ -2,14 +2,10 @@
 
 import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
+import { MotionConfig } from 'framer-motion'
 
 const DynamicNavbar = dynamic(() => import('@/components/Navbar'), {
   loading: () => null, // Navbar is position:fixed — no skeleton needed
-})
-
-const CursorGlow = dynamic(() => import('@/components/CursorGlow'), {
-  ssr: false,
-  loading: () => null,
 })
 
 const WhatsAppButton = dynamic(() => import('@/components/WhatsAppButton'), {
@@ -54,14 +50,13 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   }, [])
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <div className="noise-overlay" aria-hidden="true" />
-      {isLoaded && <CursorGlow />}
       <DynamicNavbar />
       {children}
       {isLoaded && typeof window !== 'undefined' && !document.querySelector('.whatsapp-fab') && (
         <WhatsAppButton />
       )}
-    </>
+    </MotionConfig>
   )
 }

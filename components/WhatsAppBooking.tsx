@@ -20,7 +20,7 @@ export default function WhatsAppBooking() {
       rel="noopener noreferrer"
       aria-label={t.whatsapp.ariaLabel}
       className="whatsapp-fab flex items-center justify-center text-white shadow-lg relative"
-      style={{ backgroundColor: '#25D366', width: '64px', height: '64px' }}
+      style={{ backgroundColor: '#25D366', width: '64px', height: '64px', borderRadius: '9999px' }}
       whileHover={{
         scale: 1.1,
         boxShadow: '0 8px 25px rgba(37, 211, 102, 0.4), 0 4px 10px rgba(0, 0, 0, 0.3)',

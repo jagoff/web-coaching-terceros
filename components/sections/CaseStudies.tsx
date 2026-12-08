@@ -177,12 +177,12 @@ export default function CaseStudies() {
               style={{ perspective: '800px' }}
               whileHover={{
                 y: -4,
-                boxShadow: '0 0 60px rgba(124,107,196,0.15), 0 16px 48px rgba(0,0,0,0.4)',
+                boxShadow: '0 0 60px color-mix(in srgb, var(--gold-primary) 15%, transparent), 0 16px 48px rgba(0,0,0,0.4)',
               }}
               transition={{ type: 'spring', stiffness: 300, damping: 20 }}
             >
               {/* Company Header */}
-              <div className="mb-6 pb-4 border-b" style={{ borderColor: 'rgba(124,107,196,0.2)' }}>
+              <div className="mb-6 pb-4 border-b" style={{ borderColor: 'color-mix(in srgb, var(--gold-primary) 20%, transparent)' }}>
                 <h4
                   className="heading-md mb-2 font-bold"
                   style={{
@@ -232,7 +232,7 @@ export default function CaseStudies() {
                           color: 'var(--text-secondary)',
                           borderBottom:
                             idx < caseStudy.before.points.length - 1
-                              ? '1px solid rgba(124,107,196,0.1)'
+                              ? '1px solid color-mix(in srgb, var(--gold-primary) 10%, transparent)'
                               : 'none',
                           paddingBottom: idx < caseStudy.before.points.length - 1 ? '6px' : '0',
                         }}
@@ -250,8 +250,8 @@ export default function CaseStudies() {
                     <div
                       className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0"
                       style={{
-                        background: 'rgba(124,107,196,0.15)',
-                        border: '1px solid rgba(124,107,196,0.3)',
+                        background: 'color-mix(in srgb, var(--gold-primary) 15%, transparent)',
+                        border: '1px solid color-mix(in srgb, var(--gold-primary) 30%, transparent)',
                       }}
                     >
                       <Users size={12} style={{ color: 'var(--gold-primary)' }} />
@@ -269,7 +269,7 @@ export default function CaseStudies() {
                           color: 'var(--text-secondary)',
                           borderBottom:
                             idx < caseStudy.intervention.points.length - 1
-                              ? '1px solid rgba(124,107,196,0.1)'
+                              ? '1px solid color-mix(in srgb, var(--gold-primary) 10%, transparent)'
                               : 'none',
                           paddingBottom:
                             idx < caseStudy.intervention.points.length - 1 ? '6px' : '0',
@@ -307,7 +307,7 @@ export default function CaseStudies() {
                           color: 'var(--text-secondary)',
                           borderBottom:
                             idx < caseStudy.results.points.length - 1
-                              ? '1px solid rgba(124,107,196,0.1)'
+                              ? '1px solid color-mix(in srgb, var(--gold-primary) 10%, transparent)'
                               : 'none',
                           paddingBottom: idx < caseStudy.results.points.length - 1 ? '6px' : '0',
                         }}
@@ -323,12 +323,12 @@ export default function CaseStudies() {
               {/* CTA */}
               <div
                 className="mt-6 pt-4 border-t flex justify-end"
-                style={{ borderColor: 'rgba(124,107,196,0.1)' }}
+                style={{ borderColor: 'color-mix(in srgb, var(--gold-primary) 10%, transparent)' }}
               >
                 <button
                   className="inline-flex items-center gap-2 bg-transparent border-0 cursor-pointer p-0 text-sm font-semibold tracking-widest transition-all"
                   style={{
-                    background: 'linear-gradient(135deg, #C87B5A 0%, #7C6BC4 50%, #FF6B35 100%)',
+                    background: 'linear-gradient(135deg, #C87B5A 0%, var(--gold-primary) 50%, #FF6B35 100%)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',

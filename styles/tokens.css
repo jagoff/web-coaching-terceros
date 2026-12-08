@@ -1,0 +1,46 @@
+/* Fuente única de tokens de color — espeja lib/design/palette.ts */
+:root {
+  /* light por defecto */
+  --bg-primary: #F4F0E8; --bg-secondary: #EDE7DB; --bg-surface: #FBF9F4;
+  --dark-base: var(--bg-primary); --dark-surface: var(--bg-surface);
+  --dark-elevated: var(--bg-secondary); --dark-border: var(--border-primary);
+  --dark-footer: #EDE7DB;
+  --text-primary: #1A1712; --text-secondary: #4A443B; --text-muted: #5E564A;
+  --border-primary: #D8D0C2; --border-secondary: #C9BFAF;
+  --gold-primary: #A34A2E; --gold-light: #C2603F; --gold-dark: #7E3820;
+  --gold-muted: rgba(163,74,46,0.10); --gold-border: rgba(163,74,46,0.20);
+  --gold-border-hover: rgba(163,74,46,0.45);
+  --amber-primary: #A34A2E; --amber-light: #C2603F; --amber-dark: #7E3820;
+  --cta-primary: #A34A2E; --cta-hover: #7E3820;
+  --cta-glow: rgba(163,74,46,0.12); --cta-glow-hover: rgba(163,74,46,0.20);
+  /* aliases semánticos nuevos */
+  --accent: var(--gold-primary); --accent-mark: #C2603F;
+  --hairline: var(--border-primary); --ink: var(--text-primary);
+  /* gradientes neutralizados (se conservan nombres para no romper referencias) */
+  --gradient-gold: none; --gradient-gold-h: none; --gradient-web: none;
+  --gradient-hero: var(--bg-primary); --gradient-glow: none;
+  /* Sombras neutralizadas — dirección editorial plana (evita vars colgadas) */
+  --shadow-sm: none; --shadow-md: none; --shadow-lg: none;
+  --shadow-gold-sm: none; --shadow-gold-md: none; --shadow-gold-lg: none;
+  color-scheme: light;
+}
+
+/* Nota: --bg-secondary y --bg-surface invierten su dirección de luminancia
+   entre claro y oscuro a propósito — una "secondary surface" es más oscura
+   que el fondo en claro (recesada) y más clara en oscuro (elevada).
+   Es correcto: NO alinear. El QA visual de dark (Task 20) lo valida. */
+[data-theme='dark'] {
+  --bg-primary: #14110D; --bg-secondary: #1C1813; --bg-surface: #24201A;
+  --dark-footer: #100D0A;
+  --text-primary: #EDE6D8; --text-secondary: #B8AF9E; --text-muted: #948B78;
+  --border-primary: #322C22; --border-secondary: #40382C;
+  --gold-primary: #D07B52; --gold-light: #DFA080; --gold-dark: #A8603E;
+  --gold-muted: rgba(208,123,82,0.12); --gold-border: rgba(208,123,82,0.22);
+  --gold-border-hover: rgba(208,123,82,0.50);
+  --amber-primary: #D07B52; --amber-light: #DFA080; --amber-dark: #A8603E;
+  --cta-primary: #D07B52; --cta-hover: #DFA080;
+  --cta-glow: rgba(208,123,82,0.14); --cta-glow-hover: rgba(208,123,82,0.24);
+  --accent-mark: #D07B52;
+  --gradient-hero: var(--bg-primary);
+  color-scheme: dark;
+}

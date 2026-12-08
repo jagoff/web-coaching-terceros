@@ -1,9 +1,9 @@
 'use client'
 
 import { useRef, useState, useEffect } from 'react'
-import { motion, useInView, AnimatePresence, type Variants } from 'framer-motion'
-import { Plus, Minus } from 'lucide-react'
-import { headerStagger, blurUp, dividerGrow } from '@/lib/animations'
+import { motion, useInView, useReducedMotion, AnimatePresence, type Variants } from 'framer-motion'
+import { ChevronDown } from 'lucide-react'
+import { blurUp } from '@/lib/animations'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { generateContentBasedId } from '@/lib/id-utils'
 
@@ -13,11 +13,10 @@ const faqStagger: Variants = {
 }
 
 const faqItem: Variants = {
-  hidden: { opacity: 0, y: 15, scale: 0.98 },
+  hidden: { opacity: 0, y: 15 },
   visible: {
     opacity: 1,
     y: 0,
-    scale: 1,
     transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
   },
 }
@@ -26,6 +25,7 @@ export default function FAQ() {
   const { t } = useLanguage()
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
+  const reduceMotion = useReducedMotion() ?? false
   const [openIndex, setOpenIndex] = useState<number | null>(null)
 
   // Handle hash scrolling for "titulo-faq"
@@ -49,137 +49,82 @@ export default function FAQ() {
   }
 
   return (
-    <section id="faq" className="section section-dark section-compact" ref={ref}>
-      <div className="container">
-        {/* Section header */}
-        <motion.div
-          variants={headerStagger}
+    <section id="faq" className="section section-dark faq-section" ref={ref}>
+      {/* Kicker */}
+      <div className="editorial-grid" style={{ marginBottom: '1.5rem' }}>
+        <div className="col-span-12">
+          <p className="kicker">
+            <span className="kicker__num">09</span> {t.faq.badge}
+          </p>
+        </div>
+      </div>
+      <hr className="rule" style={{ marginBottom: 'clamp(2rem, 5vw, 3rem)' }} />
+
+      {/* Heading */}
+      <div className="editorial-grid" style={{ marginBottom: 'clamp(2rem, 5vw, 3.5rem)' }}>
+        <motion.h2
+          id="titulo-faq"
+          variants={blurUp}
           initial="hidden"
           animate={isInView ? 'visible' : 'hidden'}
-          className="text-center mb-8 md:mb-12"
+          className="heading-xl col-span-8"
+          style={{ fontFamily: 'var(--font-heading)' }}
         >
-          <motion.div variants={blurUp} className="flex justify-center mb-6">
-            <span className="badge">{t.faq.badge}</span>
-          </motion.div>
-          <motion.h2
-            id="titulo-faq"
-            variants={blurUp}
-            className="heading-xl"
-            style={{ fontFamily: 'var(--font-heading)' }}
-          >
-            {t.faq.title} <span className="text-gradient">{t.faq.title2}</span>
-          </motion.h2>
-          <motion.div variants={dividerGrow} className="divider-gold mt-6" />
-        </motion.div>
+          {t.faq.title} <span className="text-gradient">{t.faq.title2}</span>
+        </motion.h2>
+      </div>
 
-        {/* Accordion */}
+      {/* Accordion: numbered rows separated by hairline rules */}
+      <div className="editorial-grid">
         <motion.div
           variants={faqStagger}
           initial="hidden"
           animate={isInView ? 'visible' : 'hidden'}
-          className="max-w-3xl mx-auto flex flex-col"
+          className="col-span-12 faq-list"
         >
           {t.faq.items.map((faq, i) => {
             const faqId = generateContentBasedId(faq.question)
+            const isOpen = openIndex === i
             return (
-              <motion.div
-                key={faqId}
-                variants={faqItem}
-                className="group"
-                style={{
-                  background: 'rgba(0, 0, 0, 0.3)',
-                  backdropFilter: 'blur(10px)',
-                  border: '1px solid rgba(124, 107, 196, 0.15)',
-                  borderRadius: '12px',
-                  overflow: 'hidden',
-                  marginBottom: '1rem',
-                  transition: 'all 0.3s ease',
-                }}
-                whileHover={{
-                  borderColor: 'rgba(124, 107, 196, 0.4)',
-                  boxShadow: '0 8px 32px rgba(124, 107, 196, 0.1)',
-                }}
-              >
-                <button
-                  onClick={() => toggle(i)}
-                  aria-expanded={openIndex === i}
-                  aria-controls={`faq-answer-${faqId}`}
-                  id={`faq-question-${faqId}`}
-                  style={{
-                    width: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '1.5rem 1.75rem',
-                    background: 'transparent',
-                    border: 'none',
-                    cursor: 'pointer',
-                    textAlign: 'left',
-                    gap: '1.5rem',
-                    transition: 'all 0.2s ease',
-                  }}
-                >
-                  <span
-                    style={{
-                      fontSize: '1.125rem',
-                      fontWeight: 600,
-                      color: 'var(--text-primary)',
-                      fontFamily: 'var(--font-heading)',
-                      lineHeight: 1.4,
-                    }}
+              <motion.div key={faqId} variants={faqItem} className="faq-row">
+                <h3 className="faq-row__heading">
+                  <button
+                    type="button"
+                    onClick={() => toggle(i)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-answer-${faqId}`}
+                    id={`faq-question-${faqId}`}
+                    className="faq-row__button"
                   >
-                    {faq.question}
-                  </span>
-                  <motion.div
-                    animate={{ rotate: openIndex === i ? 90 : 0 }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    style={{
-                      flexShrink: 0,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      width: '32px',
-                      height: '32px',
-                      borderRadius: '50%',
-                      background:
-                        openIndex === i ? 'rgba(124, 107, 196, 0.2)' : 'rgba(124, 107, 196, 0.1)',
-                      transition: 'background 0.3s ease',
-                    }}
-                    aria-hidden="true"
-                  >
-                    {openIndex === i ? (
-                      <Minus
-                        size={18}
-                        style={{ color: 'var(--gold-primary)' }}
-                        suppressHydrationWarning={true}
-                      />
-                    ) : (
-                      <Plus
-                        size={18}
-                        style={{ color: 'var(--gold-primary)' }}
-                        suppressHydrationWarning={true}
-                      />
-                    )}
-                  </motion.div>
-                </button>
+                    <span className="faq-num" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="faq-question heading-md" suppressHydrationWarning>
+                      {faq.question}
+                    </span>
+                    <motion.span
+                      className="faq-chevron"
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      aria-hidden="true"
+                    >
+                      <ChevronDown size={20} suppressHydrationWarning={true} />
+                    </motion.span>
+                  </button>
+                </h3>
                 <AnimatePresence initial={false}>
-                  {openIndex === i && (
+                  {isOpen && (
                     <motion.div
+                      id={`faq-answer-${faqId}`}
+                      role="region"
+                      aria-labelledby={`faq-question-${faqId}`}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: reduceMotion ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
                       style={{ overflow: 'hidden' }}
                     >
-                      <div
-                        style={{
-                          padding: '1rem 1.75rem 1.5rem 1.75rem',
-                          fontSize: '1rem',
-                          lineHeight: 1.8,
-                          color: 'var(--text-secondary)',
-                        }}
-                        suppressHydrationWarning={true}
-                      >
+                      <div className="faq-answer" suppressHydrationWarning={true}>
                         {faq.answer}
                       </div>
                     </motion.div>

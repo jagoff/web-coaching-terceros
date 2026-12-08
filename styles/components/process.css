@@ -1,0 +1,15 @@
+/* Process editorial (05): sticky scrollytelling — the pinned numeral column
+   tracks the active step as the right-hand column scrolls past.
+
+   position:sticky is declared here for forward-compatibility, but note the
+   site's global `overflow-x: hidden` on <html>/<body> (needed to contain
+   other sections' reveal-animation bleed) makes both ancestors CSS scroll
+   containers, which per spec stops native position:sticky from ever
+   engaging — see the scroll-linked transform fallback in Process.tsx that
+   does the actual pinning. Kept as `sticky` so it starts working for free
+   if that global overflow constraint is ever lifted. */
+
+.process-sticky {
+  position: sticky;
+  top: 6rem;
+}

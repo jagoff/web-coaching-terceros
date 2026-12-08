@@ -699,7 +699,7 @@ export default function MadurezEmpresarialClient() {
                 <div className="flex items-center gap-4">
                   <button
                     onClick={() => setEditMode(!editMode)}
-                    className="text-xs px-3 py-1 rounded bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 transition-colors"
+                    className="btn-secondary btn-sm"
                   >
                     {editMode
                       ? language === 'es'
@@ -740,7 +740,7 @@ export default function MadurezEmpresarialClient() {
                           : 'The diagnosis was useful and accurate'
                       // Feedback logged for analytics
                     }}
-                    className="flex-1 px-3 py-2 text-xs rounded bg-green-500/20 text-green-300 hover:bg-green-500/30 transition-colors"
+                    className="btn-secondary btn-sm flex-1"
                   >
                     {language === 'es' ? '👍 Útil' : '👍 Useful'}
                   </button>
@@ -753,7 +753,7 @@ export default function MadurezEmpresarialClient() {
                           : 'The diagnosis needs improvements'
                       // Feedback logged for analytics
                     }}
-                    className="flex-1 px-3 py-2 text-xs rounded bg-red-500/20 text-red-300 hover:bg-red-500/30 transition-colors"
+                    className="btn-secondary btn-sm flex-1"
                   >
                     {language === 'es' ? '👎 Necesita mejorar' : '👍 Needs improvement'}
                   </button>
@@ -857,7 +857,7 @@ export default function MadurezEmpresarialClient() {
                       <p className="text-xs text-gray-400">{getScoringExplanation()}</p>
                       <button
                         onClick={() => setShowExplanation(false)}
-                        className="text-xs text-gray-500 hover:text-gray-300 mt-2 transition-colors"
+                        className="btn-secondary btn-sm mt-2"
                       >
                         {language === 'es' ? 'Entendido' : 'Got it'} ✓
                       </button>
@@ -918,10 +918,8 @@ export default function MadurezEmpresarialClient() {
                 <motion.button
                   key={option.value}
                   onClick={() => handleAnswer(currentQuestion.id, option.value)}
-                  className={`w-full text-left p-4 rounded-lg border-2 transition-all ${
-                    answers[currentQuestion.id] === option.value
-                      ? 'border-purple-500 bg-purple-500/10'
-                      : 'border-gray-600 hover:border-gray-500'
+                  className={`madurez-option w-full text-left p-4 ${
+                    answers[currentQuestion.id] === option.value ? 'is-selected' : ''
                   }`}
                   whileHover={{ scale: 1.01 }}
                   whileTap={{ scale: 0.99 }}
@@ -933,16 +931,14 @@ export default function MadurezEmpresarialClient() {
                         {[1, 2, 3, 4, 5].map(score => (
                           <div
                             key={score}
-                            className={`w-2 h-2 rounded-full ${
-                              score <= option.score ? 'bg-purple-400' : 'bg-gray-600'
-                            }`}
+                            className={`madurez-dot ${score <= option.score ? 'is-on' : ''}`}
                           />
                         ))}
                       </div>
                       <span>{option.label}</span>
                     </div>
                     {answers[currentQuestion.id] === option.value && (
-                      <Check className="text-purple-400" size={20} />
+                      <Check style={{ color: 'var(--accent)' }} size={20} />
                     )}
                   </div>
                 </motion.button>

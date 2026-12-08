@@ -1,0 +1,4 @@
+::selection { background: color-mix(in oklab, var(--accent) 22%, transparent); color: var(--text-primary); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+body { background: var(--bg-primary); color: var(--text-primary); font-family: var(--font-body); line-height: 1.65; }
+p { color: var(--text-secondary); }

@@ -1,0 +1,118 @@
+/* Pricing editorial (08): flat hairline plan comparison. The featured plan is set
+   apart by a heavier name and an accent border, never by glow or gradient.
+   Mobile keeps the horizontal snap-scroll carousel. */
+
+.pricing-track {
+  display: flex;
+  gap: var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.75rem;
+}
+
+.pricing-card {
+  flex: 0 0 82vw;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  box-shadow: none;
+  transition: border-color 0.2s ease;
+}
+.pricing-card:hover {
+  border-color: var(--accent);
+}
+.pricing-card.featured {
+  border-color: var(--accent);
+  border-width: 2px;
+}
+.pricing-card.featured .pricing-card__name {
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .pricing-track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+    align-items: stretch;
+  }
+  .pricing-card {
+    flex: initial;
+  }
+}
+
+.pricing-card__badge {
+  height: 1.25rem;
+  line-height: 1.25rem;
+  margin: 0 0 0.75rem;
+}
+.pricing-card__name {
+  margin: 0 0 1rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.pricing-card__desc {
+  margin: 0 0 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+.pricing-card__features {
+  flex: 1;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.pricing-card .pricing-feature {
+  align-items: flex-start;
+  padding-block: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.pricing-card .pricing-check {
+  margin-top: 0.2rem;
+  color: var(--accent);
+}
+
+.pricing-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  cursor: pointer;
+  transition: gap 0.2s ease;
+}
+.pricing-cta:hover {
+  gap: 0.85rem;
+}
+
+.pricing-note {
+  text-align: left;
+}
+.pricing-note__link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 1rem;
+  text-decoration: underline;
+  color: var(--accent);
+  cursor: pointer;
+}

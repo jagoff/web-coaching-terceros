@@ -4,7 +4,7 @@ import { useRef, useEffect } from 'react'
 import { motion, useInView, type Variants } from 'framer-motion'
 import { Flame, Gem, CheckCircle2, ArrowRight, Settings } from 'lucide-react'
 import { scrollToElement } from '@/lib/scroll'
-import { headerStagger, blurUp, dividerGrow } from '@/lib/animations'
+import { blurUp } from '@/lib/animations'
 import { useLanguage } from '@/contexts/LanguageContext'
 
 const cardReveal: Variants = {
@@ -65,6 +65,7 @@ export default function Services() {
       benefits: t.services.items.liderazgo.benefits,
       cta: t.services.knowMore,
       featured: false,
+      span: 'col-span-5',
     },
     {
       id: 'organizacional',
@@ -75,6 +76,7 @@ export default function Services() {
       cta: t.services.startHere,
       featured: true,
       badge: language === 'es' ? 'MÁS SOLICITADO' : 'MOST POPULAR',
+      span: 'col-span-7',
     },
     {
       id: 'frameworks',
@@ -84,188 +86,135 @@ export default function Services() {
       benefits: t.services.items.frameworks.benefits,
       cta: t.services.knowMore,
       featured: false,
+      span: 'col-span-12',
     },
   ]
 
+  // Split the title so the last word can carry the accent — text stays identical,
+  // only the emphasis technique changes (italic-accent, never gradient).
+  const titleWords = t.services.title.split(' ')
+  const titleAccent = titleWords.pop()
+  const titleLead = titleWords.join(' ')
+
   return (
     <section id="servicios" className="section section-dark" ref={ref}>
-      <div className="container">
-        {/* Section header */}
-        <motion.div
-          variants={headerStagger}
+      {/* Kicker */}
+      <div className="editorial-grid" style={{ marginBottom: '1.5rem' }}>
+        <div className="col-span-12">
+          <p className="kicker">
+            <span className="kicker__num">03</span> {t.services.badge}
+          </p>
+        </div>
+      </div>
+      <hr className="rule" style={{ marginBottom: 'clamp(2rem, 5vw, 3rem)' }} />
+
+      {/* Heading */}
+      <div className="editorial-grid" style={{ marginBottom: 'clamp(2.5rem, 6vw, 4rem)' }}>
+        <motion.h2
+          id="titulo-servicios"
+          variants={blurUp}
           initial="hidden"
           animate={isInView ? 'visible' : 'hidden'}
-          className="text-center mb-8 md:mb-12"
+          className="heading-xl col-span-7"
+          style={{ fontFamily: 'var(--font-heading)' }}
         >
-          <motion.div variants={blurUp} className="flex justify-center mb-6">
-            <span className="badge">{t.services.badge}</span>
-          </motion.div>
-          <motion.h2
-            id="titulo-servicios"
-            variants={blurUp}
-            className="heading-xl"
-            style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(1.75rem, 5vw, 3.5rem)',
-              lineHeight: '1.2',
-            }}
-          >
-            <span className="text-gradient">{t.services.title}</span>
-          </motion.h2>
-          <motion.div variants={dividerGrow} className="divider-gold mt-6" />
-        </motion.div>
+          {titleLead} <em className="italic-accent">{titleAccent}</em>
+        </motion.h2>
+      </div>
 
-        {/* Service cards */}
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8 items-stretch max-w-7xl mx-auto">
-          {services.map((service, i) => {
-            const Icon = service.icon
-            return (
-              <motion.div
-                key={service.id}
-                custom={i}
-                variants={cardReveal}
+      {/* Bento */}
+      <div
+        className="editorial-grid"
+        data-services-grid
+        style={{ rowGap: 'clamp(2rem, 5vw, 3rem)' }}
+      >
+        {services.map((service, i) => {
+          const Icon = service.icon
+          return (
+            <motion.div
+              key={service.id}
+              custom={i}
+              variants={cardReveal}
+              initial="hidden"
+              animate={isInView ? 'visible' : 'hidden'}
+              className={`glass-card p-6 sm:p-10 md:p-12 flex flex-col ${service.span}`}
+              style={{
+                perspective: '800px',
+                borderColor: service.featured ? 'var(--gold-border-hover)' : undefined,
+              }}
+            >
+              {/* Icon + Badge row */}
+              <div className="flex items-center justify-between mb-6">
+                <motion.div
+                  className="w-14 h-14 rounded-lg flex items-center justify-center"
+                  style={{
+                    background: 'var(--bg-surface)',
+                    border: '1px solid var(--hairline)',
+                    color: 'var(--accent)',
+                  }}
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+                >
+                  <Icon size={26} strokeWidth={1.5} />
+                </motion.div>
+                {service.badge && (
+                  <p className="eyebrow" style={{ color: 'var(--accent)' }}>
+                    {service.badge}
+                  </p>
+                )}
+              </div>
+
+              <h3 className="heading-md mb-4" style={{ fontFamily: 'var(--font-heading)' }}>
+                {service.title}
+              </h3>
+
+              <p className="body-text mb-6">{service.description}</p>
+
+              {/* Benefits */}
+              <motion.ul
+                variants={benefitStagger}
                 initial="hidden"
                 animate={isInView ? 'visible' : 'hidden'}
-                className={`glass-card p-6 sm:p-10 md:p-12 flex flex-col group relative overflow-hidden${service.featured ? ' ring-1' : ''}`}
-                style={{
-                  perspective: '800px',
-                  ...(service.featured
-                    ? {
-                        borderColor: 'rgba(124,107,196,0.45)',
-                        boxShadow: '0 0 40px rgba(124,107,196,0.12), 0 8px 32px rgba(0,0,0,0.5)',
-                      }
-                    : {}),
-                }}
-                whileHover={{
-                  y: -6,
-                  boxShadow: service.featured
-                    ? '0 0 60px rgba(124,107,196,0.2), 0 16px 48px rgba(0,0,0,0.5)'
-                    : '0 8px 32px rgba(0,0,0,0.4)',
-                }}
-                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                className={`grid gap-x-8 gap-y-3 mb-8 flex-1 ${
+                  service.span === 'col-span-12' ? 'sm:grid-cols-2' : ''
+                }`}
               >
-                {/* Featured glow background */}
-                {service.featured && (
-                  <div
-                    className="absolute inset-0 pointer-events-none opacity-20"
-                    style={{
-                      background:
-                        'radial-gradient(ellipse at top right, rgba(124,107,196,0.25) 0%, transparent 60%)',
-                    }}
-                  />
-                )}
-
-                {/* Icon + Badge row */}
-                <div className="flex items-center justify-between mb-6">
-                  <motion.div
-                    className="w-14 h-14 rounded-lg flex items-center justify-center"
-                    style={{
-                      background: 'rgba(124,107,196,0.12)',
-                      border: '1px solid rgba(124,107,196,0.25)',
-                      color: 'var(--gold-primary)',
-                    }}
-                    whileHover={{ scale: 1.15, rotate: 5 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+                {service.benefits.map(benefit => (
+                  <motion.li
+                    key={benefit}
+                    variants={benefitItem}
+                    className="flex items-center gap-3"
                   >
-                    <Icon size={26} strokeWidth={1.5} />
-                  </motion.div>
-                  {service.badge && (
-                    <span
-                      className="badge text-xs"
-                      style={{
-                        color: 'rgba(255,255,255,0.8)',
-                        borderColor: 'rgba(255,255,255,0.3)',
-                      }}
-                    >
-                      {service.badge}
+                    <CheckCircle2
+                      size={18}
+                      className="flex-shrink-0"
+                      style={{ color: 'var(--accent)' }}
+                    />
+                    <span className="body-text" style={{ fontSize: '0.9375rem' }}>
+                      {benefit}
                     </span>
-                  )}
-                </div>
+                  </motion.li>
+                ))}
+              </motion.ul>
 
-                <h3
-                  className="heading-md mb-6"
-                  style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontSize: 'clamp(1.5rem, 3vw, 1.875rem)',
-                    minHeight: '4.5rem',
-                  }}
-                >
-                  <span className="text-gradient">{service.title}</span>
-                </h3>
-
-                <p
-                  className="mb-6 sm:mb-10"
-                  style={{
-                    color: 'var(--text-secondary)',
-                    lineHeight: '1.75',
-                    minHeight: '9rem',
-                    fontSize: 'calc(1rem - 2pt)', // Reducir 2pt del tamaño base
-                  }}
-                >
-                  {service.description}
-                </p>
-
-                {/* Benefits */}
-                <motion.ul
-                  variants={benefitStagger}
-                  initial="hidden"
-                  animate={isInView ? 'visible' : 'hidden'}
-                  className="space-y-3 sm:space-y-4 mb-8 sm:mb-10 flex-1"
-                >
-                  {service.benefits.map(benefit => (
-                    <motion.li
-                      key={benefit}
-                      variants={benefitItem}
-                      className="flex items-center gap-3"
-                    >
-                      <CheckCircle2
-                        size={18}
-                        className="flex-shrink-0"
-                        style={{ color: 'var(--gold-primary)' }}
-                      />
-                      <span
-                        className="leading-relaxed"
-                        style={{
-                          color: 'var(--text-secondary)',
-                          fontWeight: 400,
-                          fontSize: '0.75rem !important', // Reducido a 12px forzado
-                        }}
-                      >
-                        {benefit}
-                      </span>
-                    </motion.li>
-                  ))}
-                </motion.ul>
-
-                {/* CTA centered */}
-                <div className="flex justify-center">
-                  <button
-                    className="inline-flex items-center gap-2 bg-transparent border-0 cursor-pointer p-0 text-sm font-semibold uppercase tracking-widest transition-all"
-                    style={{
-                      background: 'linear-gradient(135deg, #C87B5A 0%, #7C6BC4 50%, #FF6B35 100%)',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      backgroundClip: 'text',
-                      letterSpacing: '0.1em',
-                    }}
-                    onClick={() => scrollToElement('#contacto')}
-                    onMouseEnter={e => {
-                      e.currentTarget.style.opacity = '0.8'
-                      e.currentTarget.style.gap = '12px'
-                    }}
-                    onMouseLeave={e => {
-                      e.currentTarget.style.opacity = '1'
-                      e.currentTarget.style.gap = '8px'
-                    }}
-                  >
-                    {service.cta}
-                    <ArrowRight size={16} style={{ color: '#FF6B35' }} />
-                  </button>
-                </div>
-              </motion.div>
-            )
-          })}
-        </div>
+              {/* CTA */}
+              <button
+                className="inline-flex items-center gap-2 bg-transparent border-0 cursor-pointer p-0 text-sm font-semibold uppercase tracking-widest transition-all self-start"
+                style={{ color: 'var(--accent)', letterSpacing: '0.1em' }}
+                onClick={() => scrollToElement('#contacto')}
+                onMouseEnter={e => {
+                  e.currentTarget.style.gap = '12px'
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.gap = '8px'
+                }}
+              >
+                {service.cta}
+                <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            </motion.div>
+          )
+        })}
       </div>
     </section>
   )

@@ -74,28 +74,20 @@ export default function Clients() {
       aria-label={language === 'es' ? 'Stack tecnológico' : 'Tech Stack'}
       style={{
         padding: 'clamp(2.5rem, 5vw, 3.5rem) 0',
-        borderTop: '1px solid rgba(124,107,196,0.10)',
-        borderBottom: '1px solid rgba(124,107,196,0.10)',
-        background:
-          'linear-gradient(180deg, transparent 0%, rgba(124,107,196,0.03) 50%, transparent 100%)',
+        borderTop: '1px solid var(--hairline)',
+        borderBottom: '1px solid var(--hairline)',
         overflow: 'hidden',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
       }}
     >
-      {/* Label */}
-      <p
-        className="mb-6 uppercase tracking-widest"
-        style={{
-          color: 'var(--text-muted)',
-          fontSize: '0.7rem',
-          fontWeight: 600,
-          textAlign: 'center',
-        }}
-      >
-        {labelText}
-      </p>
+      {/* Kicker */}
+      <div className="editorial-grid" style={{ marginBottom: '1.5rem' }}>
+        <div className="col-span-12">
+          <p className="kicker">
+            <span className="kicker__num">01</span> {labelText}
+          </p>
+        </div>
+      </div>
+      <hr className="rule" style={{ marginBottom: 'clamp(1.5rem, 4vw, 2.5rem)' }} />
 
       {/* Marquee track */}
       <div className="relative w-full" style={{ overflow: 'hidden' }}>
@@ -104,7 +96,7 @@ export default function Clients() {
           className="absolute left-0 top-0 bottom-0 z-10 pointer-events-none"
           style={{
             width: 'clamp(40px, 8vw, 80px)',
-            background: 'linear-gradient(to right, var(--bg-primary, #0C0A12), transparent)',
+            background: 'linear-gradient(to right, var(--bg-primary), transparent)',
           }}
         />
         {/* Right fade */}
@@ -112,7 +104,7 @@ export default function Clients() {
           className="absolute right-0 top-0 bottom-0 z-10 pointer-events-none"
           style={{
             width: 'clamp(40px, 8vw, 80px)',
-            background: 'linear-gradient(to left, var(--bg-primary, #0C0A12), transparent)',
+            background: 'linear-gradient(to left, var(--bg-primary), transparent)',
           }}
         />
 
@@ -133,20 +125,10 @@ export default function Clients() {
           {track.map((tool, idx) => (
             <div
               key={idx}
-              className="flex items-center gap-0 flex-shrink-0"
-              style={{
-                padding: '0 clamp(2rem, 5vw, 3.5rem)',
-                opacity: 0.45,
-                transition: 'opacity 0.3s ease',
-              }}
-              onMouseEnter={e => {
-                ;(e.currentTarget as HTMLDivElement).style.opacity = '1'
-              }}
-              onMouseLeave={e => {
-                ;(e.currentTarget as HTMLDivElement).style.opacity = '0.45'
-              }}
+              className="clients-marquee-item flex items-center gap-0 flex-shrink-0"
+              style={{ padding: '0 clamp(2rem, 5vw, 3.5rem)' }}
             >
-              <span className="text-white select-none whitespace-nowrap" style={tool.style}>
+              <span className="clients-marquee-logo select-none whitespace-nowrap" style={tool.style}>
                 {tool.name}
               </span>
               {/* Dot separator */}
@@ -156,7 +138,7 @@ export default function Clients() {
                   width: 4,
                   height: 4,
                   borderRadius: '50%',
-                  background: 'rgba(124,107,196,0.4)',
+                  background: 'var(--hairline)',
                   display: 'inline-block',
                   flexShrink: 0,
                 }}
