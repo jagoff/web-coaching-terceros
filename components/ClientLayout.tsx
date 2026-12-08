@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { MotionConfig } from 'framer-motion'
+import { scrollToPendingSection } from '@/lib/scroll'
 
 const DynamicNavbar = dynamic(() => import('@/components/Navbar'), {
   loading: () => null, // Navbar is position:fixed — no skeleton needed
@@ -38,13 +39,19 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
     }
 
     // One deferred check in case the browser tries to restore scroll position
-    const scrollTimer = setTimeout(forceScrollTop, 100)
+    let cancelPendingScroll = () => {}
+    const scrollTimer = setTimeout(() => {
+      forceScrollTop()
+      // A navbar link from another page may have requested a section.
+      cancelPendingScroll = scrollToPendingSection()
+    }, 100)
 
     // Defer non-critical decorative components after first paint
     const loadTimer = setTimeout(() => setIsLoaded(true), 500)
 
     return () => {
       clearTimeout(scrollTimer)
+      cancelPendingScroll()
       clearTimeout(loadTimer)
     }
   }, [])
