@@ -18,14 +18,16 @@ export default function Hreflang() {
   // Generate URLs for each language
   const baseUrl = 'https://eleva-consultoria.com'
   const esUrl = basePath === '/' ? baseUrl : `${baseUrl}${basePath}`
-  const enUrl = `${baseUrl}/en${basePath}`
+  const enUrl = `${baseUrl}/en${basePath === '/' ? '' : basePath}`
+  // Only the homepage has an English version (app/en/page.tsx)
+  const hasEnglish = basePath === '/' || basePath === ''
 
   return (
     <>
       {/* Hreflang tags for each language */}
-      <link rel="alternate" hrefLang="es" href={esUrl} />
-      <link rel="alternate" hrefLang="en" href={enUrl} />
-      <link rel="alternate" hrefLang="x-default" href={esUrl} />
+      {hasEnglish && <link rel="alternate" hrefLang="es" href={esUrl} />}
+      {hasEnglish && <link rel="alternate" hrefLang="en" href={enUrl} />}
+      {hasEnglish && <link rel="alternate" hrefLang="x-default" href={esUrl} />}
 
       {/* Canonical URL for current language */}
       <link rel="canonical" href={currentLang === 'en' ? enUrl : esUrl} />

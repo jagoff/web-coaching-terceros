@@ -364,10 +364,10 @@ export const translations: Record<Language, Translations> = {
     nav: {
       sobreMi: 'Sobre mí',
       servicios: 'Servicios',
-      metodo: '¡Tenes que vivirlo!',
+      metodo: '¡Tenés que vivirlo!',
       testimonios: 'Testimonios',
       precios: 'Planes',
-      sesionGratuita: 'Comenzar ahora',
+      sesionGratuita: 'Agendá un diagnóstico gratis',
       preguntasFrecuentes: 'Preguntas Frecuentes',
     },
 
@@ -437,12 +437,12 @@ export const translations: Record<Language, Translations> = {
 
     services: {
       badge: 'Servicios',
-      title: 'Deja de apagar incendios',
+      title: 'Dejá de apagar incendios',
       subtitle:
         'Cada organización es única. Yo adapto mis servicios a tus necesidades específicas, combinando frameworks probados con enfoque personalizado.',
       personalizedServices: 'Servicios Personalizados',
       viewMore: 'Ver más',
-      knowMore: '¿Queres saber más?',
+      knowMore: '¿Querés saber más?',
       startHere: 'Empezá por acá',
       items: {
         liderazgo: {
@@ -499,7 +499,7 @@ export const translations: Record<Language, Translations> = {
     },
 
     process: {
-      badge: '¡Tenes que vivirlo!',
+      badge: '¡Tenés que vivirlo!',
       title: 'Estos son mis 4 pasos hacia',
       title2: 'la transformación positiva',
       title3: '',
@@ -539,7 +539,7 @@ export const translations: Record<Language, Translations> = {
 
     pricing: {
       badge: 'Planes',
-      title: 'Encuentra tu',
+      title: 'Encontrá tu',
       title2: 'plan ideal',
       subtitle:
         'Cada plan está diseñado para diferentes necesidades. Yo te ayudo a encontrar cuál se adapta mejor a vos.',
@@ -615,10 +615,10 @@ export const translations: Record<Language, Translations> = {
         'La primera sesión es completamente gratuita. Sin compromiso, solo para conocernos y ver cómo puedo ayudarte.',
       limitedSpots: '2 cupos disponibles',
       limitedSpotsText: 'este mes para acompañamiento personalizado',
-      submitButton: 'AGENDA GRATIS TU SESIÓN',
+      submitButton: 'AGENDÁ TU DIAGNÓSTICO GRATIS',
       booking: {
-        title: 'Agenda tu sesión gratuita',
-        subtitle: 'Selecciona el horario que mejor te convenga y confirma en 2 minutos.',
+        title: 'Agendá tu sesión gratuita',
+        subtitle: 'Elegí el horario que mejor te quede y confirmá en 2 minutos.',
         calendly: 'Agendar con Calendly',
         instantBooking: 'Agenda instantánea',
         instantBookingDesc: 'Sin esperas, confirmación inmediata',
@@ -642,7 +642,7 @@ export const translations: Record<Language, Translations> = {
         },
         servicio: {
           label: '¿Qué estás buscando? *',
-          placeholder: 'Selecciona una opción',
+          placeholder: 'Elegí una opción',
           options: {
             liderazgo: 'Coaching de Liderazgo',
             organizacional: 'Consultoría Organizacional',
@@ -653,14 +653,14 @@ export const translations: Record<Language, Translations> = {
         },
         mensaje: {
           label: 'Mensaje',
-          placeholder: 'Cuéntame más sobre tu situación...',
+          placeholder: 'Contame más sobre tu situación...',
         },
         submit: 'Enviar mensaje',
       },
       success: {
         title: '¡Mensaje enviado!',
         message:
-          'Gracias por contactarme. Te responderé dentro de las 24 horas hábiles. Aprovecha para agendar el día y la hora.',
+          'Gracias por contactarme. Te responderé dentro de las 24 horas hábiles. Aprovechá para agendar el día y la hora.',
       },
       messageSent: '¡Mensaje enviado!',
       willRespond: 'Te responderemos en menos de 24 horas.',
@@ -737,7 +737,7 @@ export const translations: Record<Language, Translations> = {
       navLinks: {
         sobreMi: 'Sobre mí',
         servicios: 'Servicios',
-        metodo: '¡Tenes que vivirlo!',
+        metodo: '¡Tenés que vivirlo!',
         testimonios: 'Testimonios',
         precios: 'Planes',
         preguntasFrecuentes: 'Preguntas Frecuentes',
@@ -748,7 +748,7 @@ export const translations: Record<Language, Translations> = {
     testCard: {
       title: 'Test de',
       subtitle:
-        'Evalúa el nivel de madurez de tu organización en 5 áreas clave y obtén un plan de acción personalizado.',
+        'Evaluá el nivel de madurez de tu organización en 5 áreas clave y obtené un plan de acción personalizado.',
       dimensions: '5 dimensiones críticas',
       instantResults: 'Resultados instantáneos',
       personalizedRecommendations: 'Recomendaciones personalizadas',
@@ -822,7 +822,7 @@ export const translations: Record<Language, Translations> = {
 
     whatsapp: {
       message:
-        'Hola! Quiero agendar una sesión gratuita de coaching. ¿Qué fechas y horarios tienes disponibles?',
+        'Hola! Quiero agendar una sesión gratuita de coaching. ¿Qué fechas y horarios tenés disponibles?',
       buttonText: 'Agendar por WhatsApp',
       ariaLabel: 'Agendar sesión por WhatsApp',
     },
@@ -867,7 +867,7 @@ export const translations: Record<Language, Translations> = {
       titleHighlight: '',
       subtitle:
         'Acompaño a <strong>líderes tech y founders</strong> que están en momentos clave. Si alguna de estas situaciones te resuena, podemos trabajar juntos.',
-      cta: 'Quiero trabajar en esto',
+      cta: 'Agendá un diagnóstico gratis',
       profiles: [
         {
           icon: '🚀',

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     description:
       'Conoce a Fernando Ferrari, coach profesional especializado en liderazgo tech y consultoría organizacional.',
     type: 'profile',
-    locale: 'es_ES',
+    locale: 'es_AR',
     url: 'https://eleva-consultoria.com/sobre-mi',
   },
   twitter: {
@@ -42,7 +42,6 @@ export const metadata: Metadata = {
     canonical: 'https://eleva-consultoria.com/sobre-mi',
     languages: {
       es: 'https://eleva-consultoria.com/sobre-mi',
-      en: 'https://eleva-consultoria.com/en/about',
     },
   },
 }

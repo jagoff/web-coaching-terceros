@@ -14,7 +14,7 @@ export const revalidate = 3600 // Revalidate every hour
 export const metadata: Metadata = {
   title: 'Preguntas Frecuentes | FAQ Coaching | ELEVA CONSULTORIA',
   description:
-    'Respuestas a las preguntas más frecuentes sobre nuestros servicios de coaching y consultoría. Todo lo que necesitas saber sobre nuestro proceso, metodología y resultados.',
+    'Respuestas a las preguntas más frecuentes sobre nuestros servicios de coaching y consultoría. Todo lo que necesitás saber sobre nuestro proceso, metodología y resultados.',
   keywords: [
     'FAQ coaching',
     'preguntas frecuentes',
@@ -46,14 +46,11 @@ export const metadata: Metadata = {
     description:
       'Respuestas a las preguntas más frecuentes sobre nuestros servicios de coaching y consultoría organizacional.',
     images: ['https://eleva-consultoria.com/opengraph-image.png'],
-    site: '@eleva_consultoria',
-    creator: '@eleva_consultoria',
   },
   alternates: {
     canonical: 'https://eleva-consultoria.com/faq',
     languages: {
       es: 'https://eleva-consultoria.com/faq',
-      en: 'https://eleva-consultoria.com/en/faq',
     },
   },
 }

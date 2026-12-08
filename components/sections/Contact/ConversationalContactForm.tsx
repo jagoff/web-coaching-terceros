@@ -85,9 +85,9 @@ export default function ConversationalContactForm() {
 
       case 3:
         if (!selectedChallenge) {
-          newErrors.desafio = es ? 'Selecciona un desafío' : 'Select a challenge'
+          newErrors.desafio = es ? 'Elegí un desafío' : 'Select a challenge'
         } else if (selectedChallenge === 'custom' && !formData.mensaje.trim()) {
-          newErrors.mensaje = es ? 'Cuéntame sobre tu desafío' : 'Tell me about your challenge'
+          newErrors.mensaje = es ? 'Contame sobre tu desafío' : 'Tell me about your challenge'
         } else if (selectedChallenge === 'custom' && formData.mensaje.trim().length < 10) {
           newErrors.mensaje = es ? 'Un poco más de detalle, por favor' : 'A bit more detail, please'
         }
@@ -160,7 +160,7 @@ export default function ConversationalContactForm() {
   const getStepTitle = () => {
     switch (step) {
       case 1:
-        return es ? '¿Cómo te llamas?' : "What's your name?"
+        return es ? '¿Cómo te llamás?' : "What's your name?"
       case 2:
         return es ? '¿Cuál es tu email?' : "What's your email?"
       case 3:
@@ -195,7 +195,7 @@ export default function ConversationalContactForm() {
           : "I'll only use your email to respond to you. I'll never share your information with third parties."
       case 3:
         return es
-          ? 'Seleccionar el desafío correcto me permite prepararme con soluciones específicas para ti.'
+          ? 'Seleccionar el desafío correcto me permite prepararme con soluciones específicas para vos.'
           : 'Selecting the right challenge allows me to prepare with specific solutions for you.'
       default:
         return ''
@@ -254,7 +254,7 @@ export default function ConversationalContactForm() {
       case 2:
         return es ? 'Para poder contactarte' : 'So I can reach you'
       case 3:
-        return es ? 'Selecciona el que más resuene contigo' : 'Select the one that resonates most'
+        return es ? 'Elegí el que más resuene con vos' : 'Select the one that resonates most'
       case 4:
         return status === 'success'
           ? es
@@ -560,7 +560,7 @@ export default function ConversationalContactForm() {
                       >
                         <p className="text-sm cf-muted mb-3">
                           {es
-                            ? 'Cuéntame más sobre tu desafío personalizado:'
+                            ? 'Contame más sobre tu desafío:'
                             : 'Tell me more about your custom challenge:'}
                         </p>
                         <textarea

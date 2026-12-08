@@ -156,7 +156,7 @@ function buildConfirmationEmailHtml(data: ContactFormData): string {
       </div>
 
       <p class="text">
-        Mientras tanto, si tienes alguna pregunta urgente no dudes en responder
+        Mientras tanto, si tenés alguna pregunta urgente no dudes en responder
         directamente a este correo.
       </p>
     </div>

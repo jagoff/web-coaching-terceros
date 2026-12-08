@@ -49,14 +49,11 @@ export const metadata: Metadata = {
     description:
       'Descubrí nuestros servicios de coaching de liderazgo y consultoría agile para transformar tu equipo tech.',
     images: ['https://eleva-consultoria.com/opengraph-image.png'],
-    site: '@eleva_consultoria',
-    creator: '@eleva_consultoria',
   },
   alternates: {
     canonical: 'https://eleva-consultoria.com/servicios',
     languages: {
       es: 'https://eleva-consultoria.com/servicios',
-      en: 'https://eleva-consultoria.com/en/services',
     },
   },
 }

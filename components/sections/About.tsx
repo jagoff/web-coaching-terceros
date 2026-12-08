@@ -223,7 +223,7 @@ export default function About() {
                 {index === buttonPosition && (
                   <motion.div variants={credentialPop} whileHover={{ scale: 1.05, y: -2 }}>
                     <motion.a
-                      href="https://www.linkedin.com/in/fernandolferrari/details/certifications/"
+                      href="https://www.linkedin.com/in/fernandorferrari/details/certifications/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-lg"
@@ -249,7 +249,7 @@ export default function About() {
                 {index === shuffledCredentials.length - 1 && buttonPosition > index && (
                   <motion.div variants={credentialPop} whileHover={{ scale: 1.05, y: -2 }}>
                     <motion.a
-                      href="https://www.linkedin.com/in/fernandolferrari/details/certifications/"
+                      href="https://www.linkedin.com/in/fernandorferrari/details/certifications/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-lg"

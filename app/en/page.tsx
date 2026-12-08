@@ -48,8 +48,6 @@ export const metadata: Metadata = {
     description:
       'Leadership coaching and organizational consulting for tech leaders and startups. +20 years in technology.',
     images: ['https://eleva-consultoria.com/opengraph-image.png'],
-    site: '@eleva_consultoria',
-    creator: '@eleva_consultoria',
   },
   alternates: {
     canonical: 'https://eleva-consultoria.com/en',

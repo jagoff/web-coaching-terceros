@@ -72,7 +72,7 @@ export default function ContactForm() {
       email: 'email@ejemplo.com',
       mensaje:
         language === 'es'
-          ? 'Cuéntame sobre tu desafío actual o lo que necesites...'
+          ? 'Contame sobre tu desafío actual o lo que necesites...'
           : 'Tell me about your current challenge or what you need...',
     }
     return placeholders[name]

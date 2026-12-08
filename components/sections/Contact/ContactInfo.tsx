@@ -118,7 +118,7 @@ export default function ContactInfo() {
             className="text-xl md:text-2xl text-gray-300 leading-relaxed max-w-3xl mx-auto mb-12 font-light"
           >
             {language === 'es'
-              ? 'Cada gran transformación comienza con una conversación. Descubre cómo el coaching ágil puede revolucionar tu equipo y tu carrera.'
+              ? 'Cada gran transformación comienza con una conversación. Descubrí cómo el coaching ágil puede revolucionar tu equipo y tu carrera.'
               : 'Every great transformation begins with a conversation. Discover how agile coaching can revolutionize your team and career.'}
           </motion.p>
         </motion.div>
