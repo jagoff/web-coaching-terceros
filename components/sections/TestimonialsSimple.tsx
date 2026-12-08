@@ -82,10 +82,7 @@ const testimonialsEN = [
 export default function TestimonialsSimple() {
   const { language, t } = useLanguage()
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
-  // Same text during SSR and hydration; switch to the real language once mounted
-  const kickerLabel = mounted && language === 'en' ? 'Testimonials' : 'Testimonios'
+  const kickerLabel = language === 'en' ? 'Testimonials' : 'Testimonios'
 
   const testimonials = useMemo(
     () => (language === 'es' ? testimonialsES : testimonialsEN),
@@ -155,7 +152,7 @@ export default function TestimonialsSimple() {
           className="heading-xl col-span-8"
           style={{ fontFamily: 'var(--font-heading)' }}
         >
-          <span className="text-gradient" suppressHydrationWarning>
+          <span className="text-gradient">
             {t.testimonials.title}
           </span>
         </motion.h2>
@@ -174,8 +171,8 @@ export default function TestimonialsSimple() {
           onDragEnd={handleDragEnd}
           className="testimonial-card col-span-8 cursor-grab active:cursor-grabbing"
         >
-          <blockquote suppressHydrationWarning>
-            <p className="testimonial-quote heading-lg" suppressHydrationWarning>
+          <blockquote>
+            <p className="testimonial-quote heading-lg">
               {currentTestimonial.quote}
             </p>
           </blockquote>
@@ -194,14 +191,14 @@ export default function TestimonialsSimple() {
             ))}
           </div>
 
-          <div suppressHydrationWarning>
-            <p className="testimonial-meta__name" suppressHydrationWarning>
+          <div>
+            <p className="testimonial-meta__name">
               {currentTestimonial.name}
             </p>
-            <p className="eyebrow" suppressHydrationWarning>
+            <p className="eyebrow">
               {currentTestimonial.role}
             </p>
-            <p className="testimonial-meta__company" suppressHydrationWarning>
+            <p className="testimonial-meta__company">
               {currentTestimonial.company}
             </p>
           </div>
@@ -211,7 +208,6 @@ export default function TestimonialsSimple() {
               onClick={goToPrevious}
               className="testimonial-nav"
               aria-label="Previous testimonial"
-              suppressHydrationWarning
             >
               <ChevronLeft size={22} aria-hidden="true" />
             </button>
@@ -232,7 +228,6 @@ export default function TestimonialsSimple() {
               onClick={goToNext}
               className="testimonial-nav"
               aria-label="Next testimonial"
-              suppressHydrationWarning
             >
               <ChevronRight size={22} aria-hidden="true" />
             </button>

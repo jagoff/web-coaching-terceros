@@ -25,7 +25,12 @@ export default function Process() {
   const { t } = useLanguage()
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-80px' })
-  const prefersReducedMotion = useReducedMotion()
+  // The reduced-motion branch swaps markup, so it must not apply before hydration
+  // (the server always renders the pinned layout).
+  const systemReducedMotion = useReducedMotion()
+  const [isHydrated, setIsHydrated] = useState(false)
+  useEffect(() => setIsHydrated(true), [])
+  const prefersReducedMotion = isHydrated && !!systemReducedMotion
 
   const [activeStep, setActiveStep] = useState(0)
   const stepRefs = useRef<(HTMLDivElement | null)[]>([])

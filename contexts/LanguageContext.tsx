@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useState, ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
 import { Language, translations } from '@/lib/translations'
 
 interface LanguageContextType {
@@ -13,25 +13,27 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 const LANG_STORAGE_KEY = 'eleva-language'
 
+function detectClientLanguage(): Language {
+  // URL takes priority over stored preference
+  if (window.location.pathname.startsWith('/en')) return 'en'
+  try {
+    const stored = localStorage.getItem(LANG_STORAGE_KEY) as Language | null
+    if (stored === 'en' || stored === 'es') return stored
+  } catch {
+    // localStorage unavailable — use default
+  }
+  return 'es'
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>(() => {
-    // Determine initial language during SSR/check
-    if (typeof window === 'undefined') {
-      // Server-side: default to 'es'; will be corrected on client
-      return 'es'
-    }
-    // Client-side: URL takes priority over stored preference
-    const path = window.location.pathname
-    if (path.startsWith('/en')) return 'en'
-    // Fall back to localStorage preference if no language in URL
-    try {
-      const stored = localStorage.getItem(LANG_STORAGE_KEY) as Language | null
-      if (stored === 'en' || stored === 'es') return stored
-    } catch {
-      // localStorage unavailable — use default
-    }
-    return 'es'
-  })
+  // First render must equal the server render ('es') or hydration mismatches
+  // on /en. The real language is applied right after hydration.
+  const [language, setLanguage] = useState<Language>('es')
+
+  useEffect(() => {
+    const detected = detectClientLanguage()
+    if (detected !== 'es') setLanguage(detected)
+  }, [])
 
   // Update URL and persist preference when language changes
   const changeLanguage = (lang: Language) => {
