@@ -31,3 +31,18 @@
 .kicker__num { color: var(--accent); font-variant-numeric: tabular-nums; }
 .rule { border: 0; border-top: 1px solid var(--hairline); width: 100%; margin: 0; }
 .eyebrow { font-family: var(--font-body); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+
+/* Botones de la evaluación de madurez (sin preflight: reset explícito, tokens del tema) */
+.btn-sm {
+  font-family: var(--font-body); font-size: 0.875rem; font-weight: 600;
+  padding: 0.5rem 1.25rem; min-height: 48px; border-radius: var(--radius-pill); cursor: pointer;
+}
+.madurez-option {
+  font-family: var(--font-body); font-size: 1rem; color: var(--text-primary);
+  background: transparent; border: 1.5px solid var(--hairline); border-radius: 0.75rem;
+  cursor: pointer; min-height: 48px; transition: border-color 0.2s, background 0.2s;
+}
+.madurez-option:hover { border-color: var(--accent); }
+.madurez-option.is-selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.madurez-dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--hairline); }
+.madurez-dot.is-on { background: var(--accent); }

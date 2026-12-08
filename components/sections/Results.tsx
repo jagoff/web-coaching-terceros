@@ -149,9 +149,9 @@ export default function Results() {
       {/* Kicker */}
       <div className="editorial-grid" style={{ marginBottom: '1.5rem' }}>
         <div className="col-span-12">
-          <p className="kicker">
+          <h2 className="kicker">
             <span className="kicker__num">06</span> {t.scrollProgress.resultados}
-          </p>
+          </h2>
         </div>
       </div>
       <hr className="rule" style={{ marginBottom: 'clamp(2rem, 5vw, 3rem)' }} />
@@ -174,7 +174,7 @@ export default function Results() {
               started={isInView}
               reduceMotion={reduceMotion}
             />
-            <h3 className="eyebrow results-stat__label">{stat.label}</h3>
+            <p className="eyebrow results-stat__label">{stat.label}</p>
             <p className="results-stat__desc">{stat.description}</p>
           </motion.div>
         ))}
