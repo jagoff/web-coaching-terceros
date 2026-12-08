@@ -6,22 +6,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://eleva-consultoria.com'
   const currentDate = new Date().toISOString()
 
-  // Define pages with their Spanish and English paths
-  const pages = [
+  // Define pages with their Spanish and English paths.
+  // Only the homepage has an English version (app/en/page.tsx); listing English
+  // subpages that don't exist sends Google to 404s.
+  const pages: { es: string; en?: string; priority: number }[] = [
     { es: '/', en: '/en', priority: 1.0 },
-    { es: '/servicios', en: '/en/servicios', priority: 0.9 },
-    { es: '/precios', en: '/en/precios', priority: 0.8 },
-    { es: '/casos-de-estudio', en: '/en/casos-de-estudio', priority: 0.8 },
-    { es: '/testimonios', en: '/en/testimonios', priority: 0.8 },
-    { es: '/faq', en: '/en/faq', priority: 0.7 },
-    { es: '/sobre-mi', en: '/en/sobre-mi', priority: 0.8 },
-    { es: '/madurez-empresarial', en: '/en/madurez-empresarial', priority: 0.7 },
+    { es: '/servicios', priority: 0.9 },
+    { es: '/precios', priority: 0.8 },
+    { es: '/casos-de-estudio', priority: 0.8 },
+    { es: '/testimonios', priority: 0.8 },
+    { es: '/faq', priority: 0.7 },
+    { es: '/sobre-mi', priority: 0.8 },
+    { es: '/madurez-empresarial', priority: 0.7 },
   ]
 
   // Generate sitemap entries for both languages
   const sitemapEntries: MetadataRoute.Sitemap = []
 
   pages.forEach(page => {
+    if (!page.en) {
+      sitemapEntries.push({
+        url: `${baseUrl}${page.es}`,
+        lastModified: currentDate,
+        changeFrequency: 'weekly',
+        priority: page.priority,
+      })
+      return
+    }
+
     // Spanish version
     sitemapEntries.push({
       url: `${baseUrl}${page.es}`,

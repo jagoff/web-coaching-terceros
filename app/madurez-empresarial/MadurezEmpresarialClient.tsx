@@ -841,7 +841,7 @@ export default function MadurezEmpresarialClient() {
             <div className="mb-6">
               <p className="lead-text max-w-2xl mx-auto mb-4">
                 {language === 'es'
-                  ? 'Descubre en qué nivel se encuentra tu organización y obtén recomendaciones personalizadas para mejorar.'
+                  ? 'Descubrí en qué nivel se encuentra tu organización y obtené recomendaciones personalizadas para mejorar.'
                   : "Discover your organization's maturity level and get personalized recommendations for improvement."}
               </p>
               {showExplanation && (

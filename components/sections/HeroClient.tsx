@@ -96,15 +96,7 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
               onAnimationComplete={() => clearWillChange(line1Ref)}
               className="hero-line-inner"
             >
-              {displayLanguage === 'es' ? (
-                <>
-                  <em className="italic-accent">Transformá</em> tu equipo.
-                </>
-              ) : (
-                <>
-                  <em className="italic-accent">Transform</em> your team.
-                </>
-              )}
+              {displayLanguage === 'es' ? <>Tu equipo tech,</> : <>Your tech team,</>}
             </motion.span>
           </span>
           <span className="hero-line">
@@ -118,7 +110,7 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
               className="hero-line-inner"
             >
               <em className="italic-accent">
-                {displayLanguage === 'es' ? 'Liderá tu empresa.' : 'Lead with purpose.'}
+                {displayLanguage === 'es' ? 'decidiendo solo.' : 'deciding on its own.'}
               </em>
             </motion.span>
           </span>
@@ -134,11 +126,11 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
             >
               {displayLanguage === 'es' ? (
                 <>
-                  <em className="italic-accent">Escalá</em> sin límites.
+                  <em className="italic-accent">Vos</em>, liderando.
                 </>
               ) : (
                 <>
-                  Scale <em className="italic-accent">without limits</em>.
+                  <em className="italic-accent">You</em>, leading.
                 </>
               )}
             </motion.span>
@@ -157,9 +149,7 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
               <OptimizedImage
                 src={getOptimizedImagePath('/images/ui/this-is-fine-meme.png').src}
                 webpSrc={getOptimizedImagePath('/images/ui/this-is-fine-meme.png').webpSrc}
-                fallbackSrc={
-                  getOptimizedImagePath('/images/ui/this-is-fine-meme.png').fallbackSrc
-                }
+                fallbackSrc={getOptimizedImagePath('/images/ui/this-is-fine-meme.png').fallbackSrc}
                 alt="Meme de un perro sentado en una oficina en llamas con el lema 'This is fine', representando equipos tech abrumados por problemas de procesos y comunicación"
                 width={48}
                 height={48}
@@ -216,10 +206,14 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
             style={{ width: '64px', height: '1px', marginInline: 0 }}
           />
 
-          <motion.p variants={revealUp} className="lead-text mb-8 sm:mb-10" suppressHydrationWarning={true}>
+          <motion.p
+            variants={revealUp}
+            className="lead-text mb-8 sm:mb-10"
+            suppressHydrationWarning={true}
+          >
             {displayLanguage === 'es'
-              ? 'Te acompaño a construir equipos autónomos, procesos que escalen, y una cultura que retenga y desafie al talento.'
-              : 'I help you build teams that work without you micromanaging, processes that scale, and a culture where people want to stay.'}
+              ? 'Ayudo a CTOs y founders de startups a armar equipos autónomos y procesos que escalen, para que dejes de ser el cuello de botella. 20 años en tecnología, de sysadmin a director de operaciones.'
+              : 'I help CTOs and startup founders build autonomous teams and processes that scale, so you stop being the bottleneck. 20 years in tech, from sysadmin to director of operations.'}
           </motion.p>
 
           {/* CTAs — animación independiente, visible a los ~300ms sin esperar el stagger */}
@@ -238,26 +232,31 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
               className="btn-hero-primary"
               aria-label={
                 displayLanguage === 'es'
-                  ? 'Agendar sesión gratuita de coaching - Ir al formulario de contacto'
-                  : 'Book free coaching session - Go to contact form'
+                  ? 'Agendar diagnóstico gratuito de 30 minutos - Ir al formulario de contacto'
+                  : 'Book a free 30-minute diagnostic call - Go to contact form'
               }
             >
-              {displayLanguage === 'es' ? 'AGENDA GRATIS TU SESIÓN' : 'BOOK YOUR FREE SESSION'} →
+              {displayLanguage === 'es'
+                ? 'AGENDÁ UN DIAGNÓSTICO GRATIS (30 MIN)'
+                : 'BOOK A FREE 30-MIN DIAGNOSTIC'}{' '}
+              →
             </a>
-            <motion.button
+            <motion.a
+              href="/madurez-empresarial"
               className="btn-secondary"
-              onClick={() => handleScroll('#proceso')}
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.97 }}
               transition={{ type: 'spring', stiffness: 400, damping: 17 }}
               aria-label={
                 displayLanguage === 'es'
-                  ? 'Conocer el método de coaching - Ir a sección de proceso'
-                  : 'Learn about coaching method - Go to process section'
+                  ? 'Hacer el test de madurez empresarial gratuito'
+                  : 'Take the free business maturity test'
               }
             >
-              {displayLanguage === 'es' ? 'Conocé mi método ↓' : 'Know my method ↓'}
-            </motion.button>
+              {displayLanguage === 'es'
+                ? '¿Todavía no? Hacé el test (3 min)'
+                : 'Not yet? Take the test (3 min)'}
+            </motion.a>
           </motion.div>
         </motion.div>
       </div>

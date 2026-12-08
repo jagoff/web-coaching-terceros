@@ -35,14 +35,11 @@ export const metadata: Metadata = {
     description:
       'Transformaciones reales de equipos y organizaciones. Descubrí cómo líderes tech y startups aplicaron nuestra metodología.',
     images: ['https://eleva-consultoria.com/opengraph-image.png'],
-    site: '@eleva_consultoria',
-    creator: '@eleva_consultoria',
   },
   alternates: {
     canonical: 'https://eleva-consultoria.com/casos-de-estudio',
     languages: {
       es: 'https://eleva-consultoria.com/casos-de-estudio',
-      en: 'https://eleva-consultoria.com/en/case-studies',
     },
   },
 }

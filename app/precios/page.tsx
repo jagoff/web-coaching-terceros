@@ -44,14 +44,11 @@ export const metadata: Metadata = {
     title: 'Precios y Planes | Coaching y Consultoría | ELEVA CONSULTORIA',
     description: 'Conocé nuestros planes de coaching y consultoría para líderes tech y startups.',
     images: ['https://eleva-consultoria.com/opengraph-image.png'],
-    site: '@eleva_consultoria',
-    creator: '@eleva_consultoria',
   },
   alternates: {
     canonical: 'https://eleva-consultoria.com/precios',
     languages: {
       es: 'https://eleva-consultoria.com/precios',
-      en: 'https://eleva-consultoria.com/en/pricing',
     },
   },
 }

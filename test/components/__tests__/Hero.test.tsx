@@ -23,9 +23,9 @@ describe('Hero Component', () => {
   it('renders hero title correctly', () => {
     render(<HeroServer pathname="/" />)
     
-    expect(screen.getByText('Transformá')).toBeInTheDocument()
-    expect(screen.getByText('tu equipo.')).toBeInTheDocument()
-    expect(screen.getByText('Liderá tu empresa.')).toBeInTheDocument()
+    expect(screen.getByText('Tu equipo tech,')).toBeInTheDocument()
+    expect(screen.getByText('decidiendo solo.')).toBeInTheDocument()
+    expect(screen.getByText('Vos')).toBeInTheDocument()
   })
 
   it('renders call to action button', () => {

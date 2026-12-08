@@ -156,7 +156,7 @@ export const metadata: Metadata = {
     title: 'ELEVA CONSULTORIA | Coaching & Consultoría Organizacional',
     description: 'Coaching y consultoría organizacional para líderes tech y startups',
     type: 'website',
-    locale: 'es_ES',
+    locale: 'es_AR',
     url: 'https://eleva-consultoria.com',
   },
   twitter: {

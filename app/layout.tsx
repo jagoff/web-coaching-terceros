@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     'og:description':
       'Coaching y consultoría organizacional para líderes tech y startups. Acompañamos a construir equipos que funcionen, procesos que escalen y culturas donde la gente quiera quedarse.',
     'og:url': 'https://eleva-consultoria.com',
-    'instagram:site': '@eleva_consultoria',
+    'instagram:site': '@ferf.coach',
   },
   twitter: {
     card: 'summary_large_image',
@@ -76,8 +76,6 @@ export const metadata: Metadata = {
     description:
       'Coaching y consultoría organizacional para líderes tech y startups. Acompañamos a construir equipos que funcionen, procesos que escalen y culturas donde la gente quiera quedarse.',
     images: ['https://eleva-consultoria.com/opengraph-image.png'],
-    site: '@eleva_consultoria',
-    creator: '@eleva_consultoria',
   },
   robots: {
     index: !isStaging,

@@ -111,7 +111,7 @@ export const seoDataByRoute: Record<string, SEOData> = {
   '/faq': {
     title: 'Preguntas Frecuentes | FAQ Coaching | ELEVA CONSULTORIA',
     description:
-      'Respuestas a las preguntas más frecuentes sobre nuestros servicios de coaching y consultoría. Todo lo que necesitas saber sobre nuestro proceso, metodología y resultados.',
+      'Respuestas a las preguntas más frecuentes sobre nuestros servicios de coaching y consultoría. Todo lo que necesitás saber sobre nuestro proceso, metodología y resultados.',
     ogTitle: 'Preguntas Frecuentes | FAQ Coaching | ELEVA CONSULTORIA',
     ogDescription:
       'Respuestas a las preguntas más frecuentes sobre nuestros servicios de coaching y consultoría organizacional.',

@@ -70,11 +70,11 @@ export default function JsonLdStructuredData({
           address: {
             '@type': 'PostalAddress',
             addressCountry: 'Argentina',
-            addressRegion: 'Buenos Aires',
+            addressRegion: 'Santa Fe',
           },
           sameAs: [
-            'https://www.instagram.com/jago_ff',
-            'https://www.linkedin.com/in/fernandolferrari',
+            'https://www.instagram.com/ferf.coach',
+            'https://www.linkedin.com/in/fernandorferrari',
           ],
           knowsAbout: [
             'Agile Methodologies',
@@ -145,9 +145,8 @@ export default function JsonLdStructuredData({
           url: `${baseUrl}/sobre-mi`,
           image: `${baseUrl}/images/ui/profile.png`,
           sameAs: [
-            'https://www.instagram.com/eleva_consultoria',
-            'https://www.linkedin.com/in/fernandoferrari',
-            'https://twitter.com/eleva_consultoria',
+            'https://www.instagram.com/ferf.coach',
+            'https://www.linkedin.com/in/fernandorferrari',
           ],
           worksFor: {
             '@type': 'Organization',
@@ -249,24 +248,24 @@ export default function JsonLdStructuredData({
           },
           contactPoint: {
             '@type': 'ContactPoint',
-            telephone: '+54-9-11-1234-5678',
+            telephone: '+54-9-342-515-3999',
             contactType: 'consulting',
             availableLanguage: ['Spanish', 'English'],
           },
           address: {
             '@type': 'PostalAddress',
             addressCountry: 'Argentina',
-            addressRegion: 'Buenos Aires',
+            addressRegion: 'Santa Fe',
           },
           geo: {
             '@type': 'GeoCoordinates',
             addressCountry: 'Argentina',
-            addressRegion: 'Buenos Aires',
+            addressRegion: 'Santa Fe',
           },
           openingHours: ['Mo-Fr 09:00-18:00', 'Sa-Su Closed'],
           paymentAccepted: ['Cash', 'Credit Card', 'Bank Transfer'],
           priceRange: '$$',
-          sameAs: ['https://instagram.com/jago_ff'],
+          sameAs: ['https://instagram.com/ferf.coach'],
           services: [
             'Coaching de Liderazgo',
             'Consultoría Organizacional',

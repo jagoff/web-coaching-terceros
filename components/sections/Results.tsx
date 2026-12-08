@@ -31,7 +31,9 @@ interface CountUpProps {
 }
 
 function CountUp({ value, prefix, suffix, started, reduceMotion }: CountUpProps) {
-  const [displayed, setDisplayed] = useState(0)
+  // Start at the final value so SSR HTML (crawlers, no-JS) shows real numbers;
+  // the count-up animation replays from 0 once the section scrolls into view.
+  const [displayed, setDisplayed] = useState(value)
 
   useEffect(() => {
     if (!started) return

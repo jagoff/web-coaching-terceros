@@ -63,7 +63,7 @@ export default function Contact() {
           </p>
 
           <a
-            href="https://instagram.com/jago_ff"
+            href="https://instagram.com/ferf.coach"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram de ELEVA Consultoria"
