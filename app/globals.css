@@ -19,6 +19,7 @@
 @import "../styles/components/results.css";
 @import "../styles/components/testimonials.css";
 @import "../styles/components/pricing.css";
+@import "../styles/components/faq.css";
 
 @tailwind base;
 
