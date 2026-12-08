@@ -45,16 +45,16 @@ export default function NewsletterSignup() {
       className="glass-card p-6 relative overflow-hidden"
       style={{
         background:
-          'linear-gradient(135deg, rgba(124,107,196,0.12) 0%, rgba(200,123,90,0.08) 100%)',
-        border: '1px solid rgba(124,107,196,0.3)',
+          'linear-gradient(135deg, color-mix(in srgb, var(--gold-primary) 12%, transparent) 0%, rgba(200,123,90,0.08) 100%)',
+        border: '1px solid color-mix(in srgb, var(--gold-primary) 30%, transparent)',
       }}
-      whileHover={{ y: -3, boxShadow: '0 12px 40px rgba(124,107,196,0.15)' }}
+      whileHover={{ y: -3, boxShadow: '0 12px 40px color-mix(in srgb, var(--gold-primary) 15%, transparent)' }}
     >
       {/* Ambient violet glow */}
       <div
         className="absolute -top-12 -right-12 w-32 h-32 rounded-full pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(124,107,196,0.15) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, color-mix(in srgb, var(--gold-primary) 15%, transparent) 0%, transparent 70%)',
         }}
       />
 
@@ -64,8 +64,8 @@ export default function NewsletterSignup() {
           <div
             className="w-10 h-10 rounded-full flex items-center justify-center"
             style={{
-              background: 'rgba(124,107,196,0.2)',
-              border: '1px solid rgba(124,107,196,0.4)',
+              background: 'color-mix(in srgb, var(--gold-primary) 20%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--gold-primary) 40%, transparent)',
             }}
           >
             <Mail size={18} style={{ color: 'var(--gold-primary)' }} />
@@ -111,16 +111,16 @@ export default function NewsletterSignup() {
                 className="w-full px-4 py-3 rounded-lg text-sm transition-all duration-200"
                 style={{
                   background: 'rgba(0,0,0,0.3)',
-                  border: '1px solid rgba(124,107,196,0.3)',
+                  border: '1px solid color-mix(in srgb, var(--gold-primary) 30%, transparent)',
                   color: 'var(--text-primary)',
                   fontSize: '0.875rem',
                 }}
                 onFocus={e => {
-                  e.target.style.borderColor = 'rgba(124,107,196,0.6)'
+                  e.target.style.borderColor = 'color-mix(in srgb, var(--gold-primary) 60%, transparent)'
                   e.target.style.background = 'rgba(0,0,0,0.4)'
                 }}
                 onBlur={e => {
-                  e.target.style.borderColor = 'rgba(124,107,196,0.3)'
+                  e.target.style.borderColor = 'color-mix(in srgb, var(--gold-primary) 30%, transparent)'
                   e.target.style.background = 'rgba(0,0,0,0.3)'
                 }}
               />
@@ -132,7 +132,7 @@ export default function NewsletterSignup() {
               className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg font-semibold text-sm transition-all duration-200"
               style={{
                 background:
-                  isSubmitting || !email ? 'rgba(124,107,196,0.3)' : 'var(--gold-primary)',
+                  isSubmitting || !email ? 'color-mix(in srgb, var(--gold-primary) 30%, transparent)' : 'var(--gold-primary)',
                 color: isSubmitting || !email ? 'var(--text-muted)' : '#000000',
                 fontSize: '0.875rem',
                 fontWeight: 600,

@@ -102,21 +102,21 @@ export default function CalBookingSimple() {
               }}
               style={{
                 background:
-                  'linear-gradient(135deg, rgba(124,107,196,0.06) 0%, rgba(124,107,196,0.10) 100%)',
-                border: '1px solid rgba(124,107,196,0.12)',
+                  'linear-gradient(135deg, color-mix(in srgb, var(--gold-primary) 6%, transparent) 0%, color-mix(in srgb, var(--gold-primary) 10%, transparent) 100%)',
+                border: '1px solid color-mix(in srgb, var(--gold-primary) 12%, transparent)',
                 backdropFilter: 'blur(12px)',
-                boxShadow: '0 4px 20px rgba(124,107,196,0.08)',
+                boxShadow: '0 4px 20px color-mix(in srgb, var(--gold-primary) 8%, transparent)',
               }}
               whileHover={{
                 scale: 1.02,
-                boxShadow: '0 8px 30px rgba(124,107,196,0.15)',
+                boxShadow: '0 8px 30px color-mix(in srgb, var(--gold-primary) 15%, transparent)',
                 transition: { duration: 0.3 },
               }}
             >
               <motion.p
                 className="text-lg text-center font-bold"
                 style={{
-                  background: 'linear-gradient(135deg, #FF6B35 0%, #C87B5A 50%, #7C6BC4 100%)',
+                  background: 'linear-gradient(135deg, #FF6B35 0%, #C87B5A 50%, var(--gold-primary) 100%)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
@@ -189,8 +189,8 @@ export default function CalBookingSimple() {
               <div
                 className="p-4 rounded-lg"
                 style={{
-                  background: 'rgba(124,107,196,0.05)',
-                  border: '1px solid rgba(124,107,196,0.1)',
+                  background: 'color-mix(in srgb, var(--gold-primary) 5%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--gold-primary) 10%, transparent)',
                 }}
               >
                 <Calendar size={20} style={{ color: 'var(--gold-primary)', marginBottom: '8px' }} />
@@ -202,8 +202,8 @@ export default function CalBookingSimple() {
               <div
                 className="p-4 rounded-lg"
                 style={{
-                  background: 'rgba(124,107,196,0.05)',
-                  border: '1px solid rgba(124,107,196,0.1)',
+                  background: 'color-mix(in srgb, var(--gold-primary) 5%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--gold-primary) 10%, transparent)',
                 }}
               >
                 <CheckCircle2

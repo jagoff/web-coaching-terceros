@@ -61,7 +61,7 @@ export default function ContactInfo() {
         <div
           className="absolute inset-0 opacity-30"
           style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(124,107,196,0.1)' stroke-width='1'%3E%3Cpath d='M0 30h60M30 0v60M15 0l30 60M45 0L15 60M0 15l60 30M0 45l60-30'/%3E%3C/g%3E%3C/svg%3E")`,
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='color-mix(in srgb, var(--gold-primary) 10%, transparent)' stroke-width='1'%3E%3Cpath d='M0 30h60M30 0v60M15 0l30 60M45 0L15 60M0 15l60 30M0 45l60-30'/%3E%3C/g%3E%3C/svg%3E")`,
           }}
         />
       </div>
@@ -98,7 +98,7 @@ export default function ContactInfo() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.8 }}
             className="text-6xl md:text-8xl font-black mb-12 leading-tight tracking-tight"
-            style={{ textShadow: '0 0 40px rgba(124, 107, 196, 0.8)' }}
+            style={{ textShadow: '0 0 40px color-mix(in srgb, var(--gold-primary) 80%, transparent)' }}
           >
             <span className="block bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent">
               {language === 'es' ? '¿Por qué dar' : 'Why take'}
