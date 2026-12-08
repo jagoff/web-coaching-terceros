@@ -125,8 +125,10 @@ test('contacto: puntos de progreso inactivos usan token de tema (no gray-600)', 
   expect(src).not.toMatch(/bg-gray-600/)
 })
 
-test('a11y teclado: Tab recorre navbar, toggle y CTA con foco visible (ambos temas)', async ({ page, isMobile }) => {
+test('a11y teclado: Tab recorre navbar, toggle y CTA con foco visible (ambos temas)', async ({ page, isMobile, browserName }) => {
   test.skip(isMobile, 'navegación por teclado se verifica en desktop')
+  // Safari/WebKit en macOS solo enfoca botones con Option+Tab (preferencia del navegador)
+  const tabKey = browserName === 'webkit' ? 'Alt+Tab' : 'Tab'
   for (const theme of ['light', 'dark']) {
     await page.goto('/') // fresh load resets the sequential focus starting point
     await waitForHydration(page)
@@ -135,7 +137,7 @@ test('a11y teclado: Tab recorre navbar, toggle y CTA con foco visible (ambos tem
     const lacking: string[] = []
     let sawToggle = false
     for (let i = 0; i < 14; i++) {
-      await page.keyboard.press('Tab')
+      await page.keyboard.press(tabKey)
       await page.waitForTimeout(350) // let outline transitions settle
       const info = await page.evaluate(() => {
         const el = document.activeElement as HTMLElement | null
