@@ -85,7 +85,7 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
     >
       <div className="editorial-grid relative z-10 w-full">
         {/* Headline — reveal per line, keyword in italic accent */}
-        <h1 className="display col-span-8 mb-6 sm:mb-8">
+        <h1 className="display hero-display col-span-8 mb-6 sm:mb-8">
           <span className="hero-line">
             <motion.span
               ref={line1Ref}

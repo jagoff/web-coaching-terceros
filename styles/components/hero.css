@@ -43,3 +43,9 @@
   height: 1px;
   animation-duration: 0s;
 }
+
+/* Hero headline: scale with viewport height too so the full headline and the
+   CTA fit in the first fold (the generic .display reaches 7rem). */
+.hero-display {
+  font-size: clamp(2.25rem, min(5vw, 8vh), 5rem);
+}
