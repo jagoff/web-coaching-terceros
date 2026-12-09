@@ -58,7 +58,7 @@ export default function JsonLdStructuredData({
           '@type': 'Organization',
           name: 'ELEVA CONSULTORIA',
           url: baseUrl,
-          logo: `${baseUrl}/images/ui/logo.png`,
+          logo: `${baseUrl}/images/brand/eleva-logo.png`,
           description:
             'Coaching y consultoría organizacional para líderes tech y startups. Acompañamos a construir equipos que funcionen, procesos que escalen y culturas donde la gente quiera quedarse.',
           founder: {
@@ -238,7 +238,7 @@ export default function JsonLdStructuredData({
           '@type': 'LocalBusiness',
           name: 'ELEVA CONSULTORIA',
           url: baseUrl,
-          logo: `${baseUrl}/images/ui/logo.png`,
+          logo: `${baseUrl}/images/brand/eleva-logo.png`,
           description:
             'Coaching y consultoría organizacional para líderes tech y startups. Acompañamos a construir equipos que funcionen, procesos que escalen y culturas donde la gente quiera quedarse.',
           founder: {
