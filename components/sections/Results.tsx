@@ -101,7 +101,7 @@ export default function Results() {
             suffix: '',
             display: '6',
             label: 'Empresas co-fundadas',
-            description: 'Mascabo, Nodok.AI, AyP',
+            description: 'Mascabo, Nodok.AI, AyP, Relojitos',
           },
         ]
       : [
@@ -135,7 +135,7 @@ export default function Results() {
             suffix: '',
             display: '6',
             label: 'Companies co-founded',
-            description: 'Mascabo, Nodok.AI, AyP',
+            description: 'Mascabo, Nodok.AI, AyP, Relojitos',
           },
         ]
 
