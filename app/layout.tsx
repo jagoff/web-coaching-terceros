@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Fraunces, Geist } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import '../styles/scrollbar.css'
 import { LanguageProvider } from '@/contexts/LanguageContext'
@@ -10,19 +10,20 @@ import Hreflang from '@/components/Hreflang'
 import LangAttribute from '@/components/LangAttribute'
 import { Analytics } from '@vercel/analytics/react'
 
-const fraunces = Fraunces({
+// Self-hosted (latin, variable) so builds never depend on fetching Google Fonts.
+const fraunces = localFont({
   variable: '--font-fraunces',
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
+  src: [
+    { path: './fonts/fraunces-latin.woff2', weight: '400 600', style: 'normal' },
+    { path: './fonts/fraunces-italic-latin.woff2', weight: '400 600', style: 'italic' },
+  ],
   display: 'swap',
   preload: true,
 })
 
-const geist = Geist({
+const geist = localFont({
   variable: '--font-geist',
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  src: [{ path: './fonts/geist-latin.woff2', weight: '400 600', style: 'normal' }],
   display: 'swap',
   preload: true,
 })
