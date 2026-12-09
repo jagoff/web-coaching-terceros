@@ -6,6 +6,7 @@ import { Menu, X } from 'lucide-react'
 import { navigateToSection, scrollToElement, scrollToTop } from '@/lib/scroll'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
+import ElevaLogo from '@/components/ElevaLogo'
 import logger from '@/lib/logger'
 
 const SECTION_IDS = [
@@ -188,7 +189,7 @@ export default function Navbar() {
                 {/* Logo */}
                 <motion.a
                   href="#"
-                  className="relative flex shrink-0 flex-col items-center group font-heading"
+                  className="relative flex shrink-0 items-center group"
                   aria-label="ELEVA CONSULTORIA — inicio"
                   onClick={e => {
                     e.preventDefault()
@@ -198,18 +199,11 @@ export default function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.1, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <span
-                    className="text-gradient font-heading font-black text-2xl tracking-tight mt-[calc(2.5rem+2px)]"
-                    style={{ fontFamily: 'var(--font-heading)', lineHeight: '0.8' }}
-                  >
-                    ELEVA
-                  </span>
-                  <span
-                    className="text-[0.5rem] font-semibold uppercase tracking-[0.2em] text-muted -mt-[calc(0.4rem+16px)]"
-                    style={{ opacity: 0.85, lineHeight: '0.8', fontFamily: 'var(--font-body)' }}
-                  >
-                    {language === 'es' ? 'CONSULTORIA' : 'CONSULTING'}
-                  </span>
+                  <ElevaLogo
+                    language={language === 'en' ? 'en' : 'es'}
+                    className="h-9 w-auto sm:h-10"
+                    title={language === 'es' ? 'ELEVA Consultoría' : 'ELEVA Consulting'}
+                  />
                 </motion.a>
 
                 {/* Desktop nav links — stagger on mount */}

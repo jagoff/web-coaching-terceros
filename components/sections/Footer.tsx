@@ -4,6 +4,7 @@ import React from 'react'
 import { Instagram } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
 import NoSSR from '@/components/NoSSR'
+import ElevaLogo from '@/components/ElevaLogo'
 
 export default function Footer() {
   const { t, language } = useLanguage()
@@ -25,10 +26,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer
-      role="contentinfo"
-      className="site-footer"
-    >
+    <footer role="contentinfo" className="site-footer">
       <div
         className="container flex flex-col sm:flex-row items-center justify-end gap-4"
         suppressHydrationWarning
@@ -67,26 +65,13 @@ export default function Footer() {
         {/* Right: Logo + Instagram + copyright */}
         <div className="flex items-center gap-3 flex-shrink-0 order-1 sm:order-2">
           {/* Logo */}
-          <div className="flex items-center gap-1.5 flex-shrink-0">
-            <span
-              className="site-footer__logo"
-              style={{ fontFamily: 'var(--font-heading)' }}
-            >
-              ELEVA
-            </span>
-            <span
-              className="site-footer__tag"
-            >
-              <NoSSR fallback="CONSULTORIA">
-                {language === 'es' ? 'CONSULTORIA' : 'CONSULTING'}
-              </NoSSR>
-            </span>
-          </div>
+          <ElevaLogo
+            language={language === 'en' ? 'en' : 'es'}
+            className="h-8 w-auto flex-shrink-0"
+            title={language === 'es' ? 'ELEVA Consultoría' : 'ELEVA Consulting'}
+          />
 
-          <span
-            className="site-footer__copy"
-            suppressHydrationWarning
-          >
+          <span className="site-footer__copy" suppressHydrationWarning>
             © 2026
           </span>
 

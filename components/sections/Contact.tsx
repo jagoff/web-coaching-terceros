@@ -7,6 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext'
 import { blurUp } from '@/lib/animations'
 import ConversationalContactForm from './Contact/ConversationalContactForm'
 import ContactSidebar from './Contact/ContactSidebar'
+import ElevaLogo from '@/components/ElevaLogo'
 
 export default function Contact() {
   const { language } = useLanguage()
@@ -51,12 +52,11 @@ export default function Contact() {
 
         {/* Nano footer stamp: logo + copyright + Instagram, under the form column */}
         <div className="col-span-6 col-start-7 contact-stamp">
-          <div className="contact-stamp__brand">
-            <span className="contact-stamp__logo" style={{ fontFamily: 'var(--font-heading)' }}>
-              ELEVA
-            </span>
-            <span className="contact-stamp__tag">{isEs ? 'CONSULTORIA' : 'CONSULTING'}</span>
-          </div>
+          <ElevaLogo
+            language={isEs ? 'es' : 'en'}
+            className="h-8 w-auto"
+            title={isEs ? 'ELEVA Consultoría' : 'ELEVA Consulting'}
+          />
 
           <p className="contact-stamp__copy" suppressHydrationWarning>
             © {new Date().getFullYear()}
