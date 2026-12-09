@@ -168,7 +168,7 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
                 lazy={false}
               />
               <div className="flex-1 min-w-0">
-                <p className="eyebrow mb-2" suppressHydrationWarning={true}>
+                <p className="eyebrow hero-quote-eyebrow mb-2" suppressHydrationWarning={true}>
                   {displayLanguage === 'es' ? '¿Te suena esto?' : 'Does this sound familiar?'}
                 </p>
                 <div style={{ minHeight: '3.5rem' }}>
@@ -182,7 +182,7 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
                       className="italic"
                       style={{
                         fontFamily: 'var(--font-heading)',
-                        fontSize: 'clamp(0.9375rem, 1.4vw, 1.0625rem)',
+                        fontSize: 'clamp(1.0625rem, 1.6vw, 1.25rem)',
                         color: 'var(--text-primary)',
                         lineHeight: 1.5,
                       }}
