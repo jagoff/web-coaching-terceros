@@ -36,6 +36,13 @@ const lineGrow: Variants = {
   },
 }
 
+const PHRASE_STYLE = {
+  fontFamily: 'var(--font-heading)',
+  fontSize: 'clamp(1.0625rem, 1.6vw, 1.25rem)',
+  color: 'var(--text-primary)',
+  lineHeight: 1.5,
+} as const
+
 export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Language }) {
   const { language, t } = useLanguage()
   const [mounted, setMounted] = useState(false)
@@ -85,7 +92,7 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
     >
       <div className="editorial-grid relative z-10 w-full">
         {/* Headline — reveal per line, keyword in italic accent */}
-        <h1 className="display hero-display col-span-8 mb-6 sm:mb-8">
+        <h1 className="display hero-display col-span-8 mb-4 sm:mb-6">
           <span className="hero-line">
             <motion.span
               ref={line1Ref}
@@ -150,7 +157,7 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="col-span-4 col-start-9 flex flex-col gap-6"
+          className="col-span-4 col-start-9 flex flex-col gap-3 sm:gap-6"
         >
           <div className="hero-quote-card relative p-5 sm:p-6" suppressHydrationWarning={true}>
             <div className="flex items-start gap-3">
@@ -171,7 +178,19 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
                 <p className="eyebrow hero-quote-eyebrow mb-2" suppressHydrationWarning={true}>
                   {displayLanguage === 'es' ? '¿Te suena esto?' : 'Does this sound familiar?'}
                 </p>
-                <div style={{ minHeight: '3.5rem' }}>
+                {/* All phrases are stacked invisibly in the same grid cell, so the card is
+                    always as tall as the longest one and rotating never shifts the layout. */}
+                <div style={{ display: 'grid' }}>
+                  {rotatingPhrases.map((phrase: string, i: number) => (
+                    <p
+                      key={`sizer-${i}`}
+                      aria-hidden="true"
+                      className="italic"
+                      style={{ ...PHRASE_STYLE, gridArea: '1 / 1', visibility: 'hidden' }}
+                      suppressHydrationWarning={true}
+                      dangerouslySetInnerHTML={{ __html: `&ldquo;${phrase}&rdquo;` }}
+                    />
+                  ))}
                   <AnimatePresence mode="wait">
                     <motion.p
                       key={phraseIndex}
@@ -180,12 +199,7 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                       className="italic"
-                      style={{
-                        fontFamily: 'var(--font-heading)',
-                        fontSize: 'clamp(1.0625rem, 1.6vw, 1.25rem)',
-                        color: 'var(--text-primary)',
-                        lineHeight: 1.5,
-                      }}
+                      style={{ ...PHRASE_STYLE, gridArea: '1 / 1' }}
                       suppressHydrationWarning={true}
                       dangerouslySetInnerHTML={{
                         __html: `&ldquo;${mounted ? rotatingPhrases[phraseIndex] : displayLanguage === 'en' ? "My team doesn't make <span class='web-underline'>decisions</span> without me" : "Mi equipo no toma <span class='web-underline'>decisiones</span> sin mí"}&rdquo;`,
@@ -212,11 +226,11 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
         <motion.div variants={stagger} initial="hidden" animate="visible" className="col-span-7">
           <motion.div
             variants={lineGrow}
-            className="divider-gold mb-6"
+            className="divider-gold mb-5 hidden sm:block"
             style={{ width: '64px', height: '1px', marginInline: 0 }}
           />
 
-          <motion.p variants={revealUp} className="lead-text mb-8 sm:mb-10" suppressHydrationWarning={true}>
+          <motion.p variants={revealUp} className="lead-text mb-6 sm:mb-8" suppressHydrationWarning={true}>
             {displayLanguage === 'es'
               ? 'Te acompaño a construir equipos autónomos, procesos que escalen, y una cultura que retenga y desafíe al talento.'
               : 'I help you build teams that work without you micromanaging, processes that scale, and a culture where people want to stay.'}

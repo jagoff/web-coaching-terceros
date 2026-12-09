@@ -28,6 +28,10 @@
 }
 
 /* "¿Te suena esto?" — the hook of the hero, so it reads before the rotating quote. */
+@media (max-width: 767px) {
+  .hero-quote-card { padding: 0.875rem 1rem; }
+}
+
 .hero-quote-eyebrow {
   color: var(--accent);
   font-size: 1rem;
