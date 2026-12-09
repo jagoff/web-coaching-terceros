@@ -430,7 +430,7 @@ export const translations: Record<Language, Translations> = {
       stats: {
         tecnologia: 'Años en tecnología',
         coaching: 'Años de coaching ágil',
-        certificaciones: 'Certificaciones activas',
+        certificaciones: 'Certificaciones internacionales',
         empresas: 'Empresas co-fundadas',
       },
     },
@@ -942,7 +942,7 @@ export const translations: Record<Language, Translations> = {
       stats: {
         tecnologia: 'Years in technology',
         coaching: 'Years of agile coaching',
-        certificaciones: 'Active certifications',
+        certificaciones: 'International certifications',
         empresas: 'Companies co-founded',
       },
     },
