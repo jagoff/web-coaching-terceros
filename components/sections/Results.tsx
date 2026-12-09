@@ -92,7 +92,7 @@ export default function Results() {
             value: 9,
             suffix: '+',
             display: '+9',
-            label: 'Certificaciones activas',
+            label: 'Certificaciones internacionales',
             description: 'Scrum, UX, Management 3.0, Security',
           },
           {
@@ -126,7 +126,7 @@ export default function Results() {
             value: 9,
             suffix: '+',
             display: '+9',
-            label: 'Active certifications',
+            label: 'International certifications',
             description: 'Scrum, UX, Management 3.0, Security',
           },
           {
