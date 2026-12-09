@@ -19,9 +19,20 @@
 
 /* Rotating pain-point quote: flat theme-aware surface, no glow. */
 .hero-quote-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg-surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--hairline));
+  border-left: 4px solid var(--accent);
   border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 12px 32px -16px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* "¿Te suena esto?" — the hook of the hero, so it reads before the rotating quote. */
+.hero-quote-eyebrow {
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
 }
 
 /* Underline restyle (hero only): thin solid accent, no rainbow gradient / wave. */
