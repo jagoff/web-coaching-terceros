@@ -157,7 +157,7 @@ export default function HeroClient({ ssrLanguage = 'es' }: { ssrLanguage?: Langu
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="col-span-4 col-start-9 flex flex-col gap-3 sm:gap-6"
+          className="hero-aside col-span-4 col-start-9 flex flex-col gap-3 sm:gap-6"
         >
           <div className="hero-quote-card relative p-5 sm:p-6" suppressHydrationWarning={true}>
             <div className="flex items-start gap-3">
