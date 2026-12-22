@@ -9,7 +9,13 @@ import ConversationalContactForm from './Contact/ConversationalContactForm'
 import ContactSidebar from './Contact/ContactSidebar'
 import ElevaLogo from '@/components/ElevaLogo'
 
-export default function Contact() {
+type Props = {
+  /** Nano footer stamp (logo + © + Instagram). The homepage has no Footer, so it
+   *  ends here; subpages render Footer.tsx and turn this off to avoid a duplicate. */
+  showStamp?: boolean
+}
+
+export default function Contact({ showStamp = true }: Props) {
   const { language } = useLanguage()
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-80px' })
@@ -51,27 +57,29 @@ export default function Contact() {
         </div>
 
         {/* Nano footer stamp: logo + copyright + Instagram, under the form column */}
-        <div className="col-span-6 col-start-7 contact-stamp">
-          <ElevaLogo
-            language={isEs ? 'es' : 'en'}
-            className="h-8 w-auto"
-            title={isEs ? 'ELEVA Consultoría' : 'ELEVA Consulting'}
-          />
+        {showStamp && (
+          <div className="col-span-6 col-start-7 contact-stamp">
+            <ElevaLogo
+              language={isEs ? 'es' : 'en'}
+              className="h-8 w-auto"
+              title={isEs ? 'ELEVA Consultoría' : 'ELEVA Consulting'}
+            />
 
-          <p className="contact-stamp__copy" suppressHydrationWarning>
-            © {new Date().getFullYear()}
-          </p>
+            <p className="contact-stamp__copy" suppressHydrationWarning>
+              © {new Date().getFullYear()}
+            </p>
 
-          <a
-            href="https://instagram.com/jago_ff"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram de ELEVA Consultoria"
-            className="contact-stamp__ig"
-          >
-            <Instagram size={13} aria-hidden="true" />
-          </a>
-        </div>
+            <a
+              href="https://instagram.com/jago_ff"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de ELEVA Consultoria"
+              className="contact-stamp__ig"
+            >
+              <Instagram size={13} aria-hidden="true" />
+            </a>
+          </div>
+        )}
       </div>
     </section>
   )

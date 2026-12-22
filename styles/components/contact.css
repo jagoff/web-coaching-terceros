@@ -55,6 +55,11 @@
   padding-top: 1rem;
   border-top: 1px solid var(--hairline);
 }
+/* Phones/tablets: clear the fixed WhatsApp FAB (56px at bottom: 1.5rem) so it
+   never covers the Instagram link at the very end of the page. */
+@media (max-width: 1023px) {
+  .contact-stamp { padding-bottom: calc(1.5rem + 56px + 0.5rem); }
+}
 .contact-stamp__brand { display: flex; align-items: baseline; gap: 0.5rem; }
 .contact-stamp__logo {
   font-size: 0.95rem;

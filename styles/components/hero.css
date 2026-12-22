@@ -64,3 +64,17 @@
 .hero-display {
   font-size: clamp(2.25rem, min(5vw, 8vh), 5rem);
 }
+
+/* Phones: the grid stacks (editorial.css, <768px). Move the quote card + trust
+   stat below the lead + CTA so "Agenda gratis tu sesión" is visible without
+   scrolling; desktop keeps the card in its right-hand column. */
+@media (max-width: 767px) {
+  .hero-aside { order: 1; }
+}
+
+/* Narrow phones (iPhone mini/SE): the 2.25rem floor (~41px, fluid root) wraps
+   "Liderá tu empresa." and grows the headline from 4 to 6 lines, pushing the
+   CTA below the fold. px because rem tracks the fluid root size. */
+@media (max-width: 380px) {
+  .hero-display { font-size: 36px; }
+}

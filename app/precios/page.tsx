@@ -82,7 +82,7 @@ export default function PreciosPage() {
         <Pricing />
         <FAQ />
         <Clients />
-        <Contact />
+        <Contact showStamp={false} />
         <Footer />
         <WhatsAppBooking />
       </main>

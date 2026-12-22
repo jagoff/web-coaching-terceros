@@ -27,10 +27,36 @@
   }
 }
 
-/* Narrow phones: keep wordmark + toggle + language + menu on one row */
-@media (max-width: 480px) {
-  .navbar a[aria-label^="ELEVA"] span:first-child { font-size: 1.5rem !important; }
-  .navbar a[aria-label^="ELEVA"] span:last-child { font-size: 0.625rem; letter-spacing: 0.12em; }
+/* Language switch: min-width lives here (not inline) so narrow phones can shrink it.
+   !important beats the global `button:not(...)` touch-target rule (0,3,1). */
+.navbar .lang-switch { min-width: 64px !important; }
+
+/* Keep logo + theme toggle + language + menu on one row down to 320px.
+   mobile-optimization.css pads every `nav a` 12px/16px, which pushed the
+   hamburger off-screen; the logo keeps its 48px tap height without it. */
+@media (max-width: 768px) {
+  .navbar a[aria-label^="ELEVA"] { padding: 0; }
+}
+
+@media (max-width: 400px) {
+  .navbar .lang-switch { min-width: 48px !important; padding-left: 8px !important; padding-right: 8px !important; }
+  .navbar .lang-switch .lang-flag { display: none; }
+}
+
+/* px, not rem: the root font-size is fluid (~18px on phones), so rem-based
+   sizes don't shrink here. 44px keeps the WCAG touch-target minimum. */
+@media (max-width: 360px) {
+  .navbar .container > div > div:last-child,
+  .navbar .container > div > div:last-child > div:last-child { gap: 4px; }
+  .navbar .container > div { gap: 8px; }
+  .navbar a[aria-label^="ELEVA"] svg { height: 30px; width: auto; }
+  .navbar .theme-toggle,
+  .navbar button[aria-controls="mobile-menu"] {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    padding: 0 !important;
+  }
 }
 
 /* Mobile-only flex containers. `.flex` (unlayered, globals.css) beats Tailwind's
