@@ -59,7 +59,7 @@ export default function CaseStudiesPage() {
     <main>
       <CaseStudies />
       <Clients />
-      <Contact />
+      <Contact showStamp={false} />
       <Footer />
       <WhatsAppBooking />
     </main>

@@ -75,7 +75,7 @@ export default function SobreMiPage() {
         <About />
         <Testimonials />
         <Clients />
-        <Contact />
+        <Contact showStamp={false} />
         <Footer />
         <WhatsAppBooking />
       </main>

@@ -134,7 +134,7 @@ export default function ServiciosPage() {
         <CaseStudies />
         <Pricing />
         <Clients />
-        <Contact />
+        <Contact showStamp={false} />
         <Footer />
         <WhatsAppBooking />
       </main>

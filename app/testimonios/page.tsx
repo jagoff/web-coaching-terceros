@@ -101,7 +101,7 @@ export default function TestimoniosPage() {
         <Results />
         <CaseStudies />
         <Clients />
-        <Contact />
+        <Contact showStamp={false} />
         <Footer />
         <WhatsAppBooking />
       </main>

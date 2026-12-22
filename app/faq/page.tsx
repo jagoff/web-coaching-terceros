@@ -82,7 +82,7 @@ export default function FAQPage() {
         <HeroServer pathname="/faq" />
         <FAQ />
         <Clients />
-        <Contact />
+        <Contact showStamp={false} />
         <Footer />
         <WhatsAppBooking />
       </main>

@@ -267,14 +267,13 @@ export default function Navbar() {
                   <div className="flex items-center gap-2">
                     {/* Language switch (all sizes); the menu button below is mobile-only */}
                     <button
-                      className="flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-lg border-2"
+                      className="lang-switch flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-lg border-2"
                       style={{
                         background: 'transparent',
                         borderColor: 'var(--hairline)',
                         color: 'var(--text-secondary)',
                         fontSize: '13px',
                         fontWeight: '700',
-                        minWidth: '64px',
                         height: '48px',
                       }}
                       onClick={() => setLanguage(language === 'es' ? 'en' : 'es')}
@@ -282,7 +281,9 @@ export default function Navbar() {
                         language === 'es' ? 'Cambiar idioma a inglés' : 'Change language to Spanish'
                       }
                     >
-                      <span style={{ fontSize: '16px' }}>{language === 'es' ? '🇺🇸' : '🇪🇸'}</span>
+                      <span className="lang-flag" style={{ fontSize: '16px' }}>
+                        {language === 'es' ? '🇺🇸' : '🇪🇸'}
+                      </span>
                       <span style={{ fontSize: '12px', fontWeight: '800' }}>
                         {language === 'es' ? 'EN' : 'ES'}
                       </span>
