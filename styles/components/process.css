@@ -13,3 +13,22 @@
   position: sticky;
   top: 6rem;
 }
+
+/* Phones: no scrollytelling. The pinned numeral column would sit above the
+   list and repeat the first step, so hide it (updatePin only reads heights,
+   which become 0) and render the steps as a compact numbered timeline.
+   !important overrides the inline gap/opacity the desktop pin relies on. */
+@media (max-width: 767px) {
+  .process-sticky { display: none !important; }
+  .process-steps { gap: 1.25rem !important; }
+  .process-timeline-step {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    column-gap: 0.75rem;
+    opacity: 1 !important;
+    padding-top: 1.25rem !important;
+  }
+  .process-timeline-step > .eyebrow { grid-row: 1 / span 2; padding-top: 0.35rem; }
+  .process-timeline-step > h3 { margin: 0 0 0.375rem !important; }
+  .process-timeline-step > p { margin: 0; }
+}

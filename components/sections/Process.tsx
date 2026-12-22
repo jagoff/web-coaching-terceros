@@ -245,7 +245,7 @@ export default function Process() {
           </div>
 
           <div
-            className="col-span-6 col-start-7"
+            className="process-steps col-span-6 col-start-7"
             style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(4rem, 10vw, 7rem)' }}
           >
             {steps.map((step, i) => (
@@ -258,6 +258,7 @@ export default function Process() {
                 variants={stepReveal}
                 initial="hidden"
                 animate={isInView ? 'visible' : 'hidden'}
+                className="process-timeline-step"
                 style={{
                   borderTop: '1px solid var(--hairline)',
                   paddingTop: '1.5rem',

@@ -1,8 +1,8 @@
 'use client'
 
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { motion, useInView, type Variants } from 'framer-motion'
-import { Flame, Gem, CheckCircle2, ArrowRight, Settings } from 'lucide-react'
+import { Flame, Gem, CheckCircle2, ArrowRight, Settings, ChevronDown } from 'lucide-react'
 import { scrollToElement } from '@/lib/scroll'
 import { blurUp } from '@/lib/animations'
 import { useLanguage } from '@/contexts/LanguageContext'
@@ -39,6 +39,8 @@ export default function Services() {
   const { t, language } = useLanguage()
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
+  // Mobile only: benefit lists start collapsed (CSS hides them <768px unless open)
+  const [openBenefits, setOpenBenefits] = useState<string | null>(null)
 
   // Handle hash scrolling for "titulo-servicios"
   useEffect(() => {
@@ -170,14 +172,34 @@ export default function Services() {
 
               <p className="body-text mb-6">{service.description}</p>
 
+              <button
+                type="button"
+                className="services-benefits-toggle"
+                aria-expanded={openBenefits === service.id}
+                aria-controls={`beneficios-${service.id}`}
+                onClick={() =>
+                  setOpenBenefits(current => (current === service.id ? null : service.id))
+                }
+              >
+                {openBenefits === service.id
+                  ? t.services.hideIncludes
+                  : `${t.services.showIncludes} (${service.benefits.length})`}
+                <ChevronDown
+                  size={18}
+                  aria-hidden="true"
+                  className={openBenefits === service.id ? 'is-open' : undefined}
+                />
+              </button>
+
               {/* Benefits */}
               <motion.ul
                 variants={benefitStagger}
                 initial="hidden"
                 animate={isInView ? 'visible' : 'hidden'}
-                className={`grid gap-x-8 gap-y-3 mb-8 flex-1 ${
+                id={`beneficios-${service.id}`}
+                className={`services-benefits grid gap-x-8 gap-y-3 mb-8 flex-1 ${
                   service.span === 'col-span-12' ? 'sm:grid-cols-2' : ''
-                }`}
+                }${openBenefits === service.id ? ' is-open' : ''}`}
               >
                 {service.benefits.map(benefit => (
                   <motion.li

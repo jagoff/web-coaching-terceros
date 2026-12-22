@@ -1,0 +1,44 @@
+/* Services — phones: horizontal snap carousel (same pattern as Pricing) with
+   benefit lists collapsed behind a toggle. Desktop/tablet keep the bento grid
+   and always show the benefits; the toggle only exists <768px. */
+/* !important: the global `button:not(...)` touch-target rule sets inline-flex */
+.services-benefits-toggle { display: none !important; }
+
+@media (max-width: 767px) {
+  [data-services-grid] {
+    display: flex;
+    align-items: flex-start; /* opening one card must not stretch the others */
+    column-gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--container-px);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  [data-services-grid]::-webkit-scrollbar { display: none; }
+  [data-services-grid] > * {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+
+  .services-benefits:not(.is-open) { display: none; }
+
+  .services-benefits-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    margin-bottom: 1.25rem;
+    padding: 0 !important; /* beat the global button touch-target padding */
+    min-height: 44px;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .services-benefits-toggle svg { transition: transform 0.2s ease; }
+  .services-benefits-toggle svg.is-open { transform: rotate(180deg); }
+}

@@ -50,6 +50,8 @@ export interface Translations {
     viewMore: string
     knowMore: string
     startHere: string
+    showIncludes: string
+    hideIncludes: string
     items: {
       liderazgo: {
         title: string
@@ -444,6 +446,8 @@ export const translations: Record<Language, Translations> = {
       viewMore: 'Ver más',
       knowMore: '¿Querés saber más?',
       startHere: 'Empezá por acá',
+      showIncludes: 'Ver qué incluye',
+      hideIncludes: 'Ocultar',
       items: {
         liderazgo: {
           title: 'Coaching de Liderazgo',
@@ -956,6 +960,8 @@ export const translations: Record<Language, Translations> = {
       viewMore: 'View more',
       knowMore: 'Want to know more?',
       startHere: 'Start here',
+      showIncludes: "See what's included",
+      hideIncludes: 'Hide',
       items: {
         liderazgo: {
           title: 'Leadership Coaching',
