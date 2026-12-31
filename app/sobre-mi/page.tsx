@@ -31,12 +31,22 @@ export const metadata: Metadata = {
     type: 'profile',
     locale: 'es_ES',
     url: 'https://eleva-consultoria.com/sobre-mi',
+    images: [
+      {
+        url: 'https://eleva-consultoria.com/opengraph-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'ELEVA Consultoría: Tenés el equipo. Pero no los resultados.',
+        type: 'image/png',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Sobre Mí | Fernando Ferrari | ELEVA CONSULTORIA',
     description:
       'Conoce a Fernando Ferrari, coach profesional especializado en liderazgo tech y consultoría organizacional.',
+    images: ['https://eleva-consultoria.com/opengraph-image.png'],
   },
   alternates: {
     canonical: 'https://eleva-consultoria.com/sobre-mi',
