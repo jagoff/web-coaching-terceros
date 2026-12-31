@@ -158,11 +158,21 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_ES',
     url: 'https://eleva-consultoria.com',
+    images: [
+      {
+        url: 'https://eleva-consultoria.com/opengraph-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'ELEVA Consultoría: Tenés el equipo. Pero no los resultados.',
+        type: 'image/png',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'ELEVA CONSULTORIA | Coaching & Consultoría Organizacional',
     description: 'Coaching y consultoría organizacional para líderes tech y startups',
+    images: ['https://eleva-consultoria.com/opengraph-image.png'],
   },
   alternates: {
     canonical: 'https://eleva-consultoria.com',

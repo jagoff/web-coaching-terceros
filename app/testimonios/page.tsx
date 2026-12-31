@@ -32,12 +32,22 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_ES',
     url: 'https://eleva-consultoria.com/testimonios',
+    images: [
+      {
+        url: 'https://eleva-consultoria.com/opengraph-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'ELEVA Consultoría: Tenés el equipo. Pero no los resultados.',
+        type: 'image/png',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Testimonios | Casos de Éxito | ELEVA CONSULTORIA',
     description:
       'Descubre los testimonios de clientes y casos de éxito de nuestro coaching profesional.',
+    images: ['https://eleva-consultoria.com/opengraph-image.png'],
   },
   alternates: {
     canonical: 'https://eleva-consultoria.com/testimonios',
